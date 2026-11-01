@@ -1,0 +1,11 @@
+{
+  "title": "Explore, Make & Discover",
+  "description": "Helps rural young people aged 16–24 discover practical activities that fit their interests, abilities, time, budget, and available resources.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
