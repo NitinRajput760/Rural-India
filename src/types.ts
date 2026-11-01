@@ -61,11 +61,7 @@ export interface ActivityVideo {
   verifiedAt?: string
 }
 
-export type MatchCategory =
-  | "ALL_INTERESTS"
-  | "TWO_INTERESTS"
-  | "ONE_INTEREST"
-  | "RESOURCE_FIT"
+export type MatchCategory = "ALL_INTERESTS" | "TWO_INTERESTS" | "ONE_INTEREST" | "RESOURCE_FIT"
 
 export interface ActivityAdaptation {
   missingInterest: string
@@ -260,7 +256,7 @@ export interface CompanionActionPayload {
   stepIndex?: number
   screenPath?: string
   simplify?: boolean
-  adaptations?: Array<{ stepIndex: number, newAction: string }>
+  adaptations?: Array<{ stepIndex: number newAction: string }>
   clarificationTopic?: "budget" | "interests" | "time" | "general"
   generatedActivity?: GeneratedActivity
 }
@@ -275,12 +271,7 @@ export interface CompanionAppAction {
   isExecuted?: boolean
 }
 
-export type AIResponseKind =
-  | "CONVERSATIONAL_EXPLANATION"
-  | "ACTIVITY_RECOMMENDATION"
-  | "PROPOSED_APP_ACTION"
-  | "CLARIFICATION_QUESTION"
-  | "DYNAMIC_ACTIVITY_GENERATION"
+export type AIResponseKind = "CONVERSATIONAL_EXPLANATION" | "ACTIVITY_RECOMMENDATION" | "PROPOSED_APP_ACTION" | "CLARIFICATION_QUESTION" | "DYNAMIC_ACTIVITY_GENERATION"
 
 export interface ImageAttachment {
   mimeType: "image/jpeg" | "image/png" | "image/webp"

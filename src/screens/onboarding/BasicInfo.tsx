@@ -35,21 +35,31 @@ export function BasicInfoScreen() {
     profile.language || language || "English",
   )
 
-  const validateAge = (val: string): { valid: boolean; error?: string; numericAge?: number } => {
+  const validateAge = (val: string): {
+    valid: boolean
+    error?: string
+    numericAge?: number
+  } => {
     const trimmed = val.trim()
     if (!trimmed) {
       return { valid: false, error: "Please enter your age (e.g. 18)." }
     }
     // Reject non-numeric characters, signs, decimals
     if (!/^\d+$/.test(trimmed)) {
-      return { valid: false, error: "Please enter a valid whole number for your age." }
+      return {
+        valid: false,
+        error: "Please enter a valid whole number for your age.",
+      }
     }
     const num = parseInt(trimmed, 10)
     if (isNaN(num)) {
       return { valid: false, error: "Please enter a valid age." }
     }
     if (num < 13) {
-      return { valid: false, error: "EMD is designed for youth aged 13 and above." }
+      return {
+        valid: false,
+        error: "EMD is designed for youth aged 13 and above.",
+      }
     }
     if (num > 40) {
       return { valid: false, error: "Please enter an age between 13 and 40." }
@@ -156,9 +166,7 @@ export function BasicInfoScreen() {
                   : ""
               }`}
             />
-            <span className="text-xs text-[#6F8073]">
-              Targeted for 16–24
-            </span>
+            <span className="text-xs text-[#6F8073]">Targeted for 16–24</span>
           </div>
 
           {ageError && (
@@ -223,9 +231,7 @@ export function BasicInfoScreen() {
         <PrimaryButton onClick={handleContinue}>
           Continue <Icon name="arrow" size={17} />
         </PrimaryButton>
-        <SecondaryButton onClick={handleSkip}>
-          Skip for now
-        </SecondaryButton>
+        <SecondaryButton onClick={handleSkip}>Skip for now</SecondaryButton>
       </div>
     </ScreenShell>
   )

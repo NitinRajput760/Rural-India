@@ -216,7 +216,9 @@ export function ProfileScreen() {
           ))}
           <div>
             <label className="flex min-h-11 items-center justify-between py-2 text-[#35483B]">
-              <span className="font-semibold">Save progress on this device</span>
+              <span className="font-semibold">
+                Save progress on this device
+              </span>
               <input
                 type="checkbox"
                 checked={privacy.saveOnDevice}
@@ -230,7 +232,10 @@ export function ProfileScreen() {
               />
             </label>
             <p className="mt-0.5 text-[11px] leading-relaxed text-[#708275]">
-              Your profile, interests, and project steps are saved only in this browser's local storage. No cloud account is required. Note: Clearing browser history or browsing in private mode will reset local progress.
+              Your profile, interests, and project steps are saved only in this
+              browser's local storage. No cloud account is required. Note:
+              Clearing browser history or browsing in private mode will reset
+              local progress.
             </p>
           </div>
         </div>

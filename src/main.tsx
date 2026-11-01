@@ -4,7 +4,11 @@ import App from "./App"
 import "./index.css"
 
 // Register PWA service worker for offline catalogue caching & installability
-if (typeof window !== "undefined" && "serviceWorker" in navigator && !import.meta.env.DEV) {
+if (
+  typeof window !== "undefined" &&
+  "serviceWorker" in navigator &&
+  !import.meta.env.DEV
+) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("/sw.js")

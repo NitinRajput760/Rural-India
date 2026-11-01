@@ -20,7 +20,7 @@ const VALID_ACTION_TYPES: CompanionActionType[] = [
  */
 export function validateRequestBody(
   body: any,
-): { valid: true, request: CompanionAIRequest } | {
+): { valid: true request: CompanionAIRequest } | {
   valid: false
   error: string
 } {
@@ -258,7 +258,7 @@ export async function callGeminiCompanion(
   apiKey: string,
   modelName: string = "gemini-3.8-flash",
   timeoutMs: number = 15000,
-): Promise<{ success: true, response: CompanionAIResponse } | {
+): Promise<{ success: true response: CompanionAIResponse } | {
   success: false
   error: string
   status?: number
@@ -384,35 +384,70 @@ ${activeProjDesc}${activityHelpDesc}`
 
     // Sanitize generatedActivity if present
     let generatedActivity: any = undefined
-    if (parsed.generatedActivity && typeof parsed.generatedActivity === "object") {
+    if (
+      parsed.generatedActivity &&
+      typeof parsed.generatedActivity === "object"
+    ) {
       const ga = parsed.generatedActivity
-      if (typeof ga.title === "string" && Array.isArray(ga.steps) && ga.steps.length > 0) {
+      if (
+        typeof ga.title === "string" &&
+        Array.isArray(ga.steps) &&
+        ga.steps.length > 0
+      ) {
         generatedActivity = {
           id: typeof ga.id === "string" && ga.id ? ga.id : `gen-${Date.now()}`,
           title: String(ga.title),
-          category: typeof ga.category === "string" ? ga.category : "Explore & Make",
-          eyebrow: typeof ga.eyebrow === "string" ? ga.eyebrow : "Custom Activity",
+          category:
+            typeof ga.category === "string" ? ga.category : "Explore & Make",
+          eyebrow:
+            typeof ga.eyebrow === "string" ? ga.eyebrow : "Custom Activity",
           description: typeof ga.description === "string" ? ga.description : "",
           whyItFits: typeof ga.whyItFits === "string" ? ga.whyItFits : "",
-          learningOutcome: typeof ga.learningOutcome === "string" ? ga.learningOutcome : "",
-          difficulty: ga.difficulty === "Intermediate" ? "Intermediate" : "Beginner",
-          estimatedTime: typeof ga.estimatedTime === "string" ? ga.estimatedTime : "30-45 mins",
-          requiredMaterials: Array.isArray(ga.requiredMaterials) ? ga.requiredMaterials.map(String) : [],
-          costDescription: typeof ga.costDescription === "string" ? ga.costDescription : "Free / household items",
-          availableAlternatives: typeof ga.availableAlternatives === "string" ? ga.availableAlternatives : "",
-          prerequisiteSkills: Array.isArray(ga.prerequisiteSkills) ? ga.prerequisiteSkills.map(String) : [],
-          safetyConsiderations: typeof ga.safetyConsiderations === "string" ? ga.safetyConsiderations : "Standard supervision and care",
+          learningOutcome:
+            typeof ga.learningOutcome === "string" ? ga.learningOutcome : "",
+          difficulty:
+            ga.difficulty === "Intermediate" ? "Intermediate" : "Beginner",
+          estimatedTime:
+            typeof ga.estimatedTime === "string"
+              ? ga.estimatedTime
+              : "30-45 mins",
+          requiredMaterials: Array.isArray(ga.requiredMaterials)
+            ? ga.requiredMaterials.map(String)
+            : [],
+          costDescription:
+            typeof ga.costDescription === "string"
+              ? ga.costDescription
+              : "Free / household items",
+          availableAlternatives:
+            typeof ga.availableAlternatives === "string"
+              ? ga.availableAlternatives
+              : "",
+          prerequisiteSkills: Array.isArray(ga.prerequisiteSkills)
+            ? ga.prerequisiteSkills.map(String)
+            : [],
+          safetyConsiderations:
+            typeof ga.safetyConsiderations === "string"
+              ? ga.safetyConsiderations
+              : "Standard supervision and care",
           steps: ga.steps.map((s: any, idx: number) => ({
             title: typeof s.title === "string" ? s.title : `Step ${idx + 1}`,
             action: typeof s.action === "string" ? s.action : "",
-            materials: typeof s.materials === "string" ? s.materials : undefined,
+            materials:
+              typeof s.materials === "string" ? s.materials : undefined,
             time: typeof s.time === "string" ? s.time : undefined,
-            alternative: typeof s.alternative === "string" ? s.alternative : undefined,
-            safetyWarning: typeof s.safetyWarning === "string" ? s.safetyWarning : undefined,
+            alternative:
+              typeof s.alternative === "string" ? s.alternative : undefined,
+            safetyWarning:
+              typeof s.safetyWarning === "string" ? s.safetyWarning : undefined,
           })),
-          waysToContinueLearning: Array.isArray(ga.waysToContinueLearning) ? ga.waysToContinueLearning.map(String) : [],
+          waysToContinueLearning: Array.isArray(ga.waysToContinueLearning)
+            ? ga.waysToContinueLearning.map(String)
+            : [],
           source: "ai_generated",
-          createdAt: typeof ga.createdAt === "string" ? ga.createdAt : new Date().toISOString(),
+          createdAt:
+            typeof ga.createdAt === "string"
+              ? ga.createdAt
+              : new Date().toISOString(),
         }
       }
     }
@@ -434,7 +469,9 @@ ${activeProjDesc}${activityHelpDesc}`
               label: String(act.label || `Start: ${actGen.title}`),
               ideaId,
               requiresConfirmation: Boolean(act.requiresConfirmation),
-              confirmationPrompt: act.confirmationPrompt ? String(act.confirmationPrompt) : undefined,
+              confirmationPrompt: act.confirmationPrompt
+                ? String(act.confirmationPrompt)
+                : undefined,
               generatedActivity: actGen,
             }
           }
@@ -519,8 +556,14 @@ export function buildPredictableFallbackResponse(
 
   // If in active project or step context
   if (act || activeProj) {
-    const actTitle = act?.activityTitle || activeProj?.title || "your active project"
-    const stepNum = act?.stepIndex !== undefined ? act.stepIndex + 1 : (activeProj ? activeProj.currentStep + 1 : 1)
+    const actTitle =
+      act?.activityTitle || activeProj?.title || "your active project"
+    const stepNum =
+      act?.stepIndex !== undefined
+        ? act.stepIndex + 1
+        : activeProj
+          ? activeProj.currentStep + 1
+          : 1
     const stepTitle = act?.stepTitle || "Current step"
 
     // Inspect full step and activity context
@@ -587,7 +630,8 @@ export function buildPredictableFallbackResponse(
       return {
         kind: "CONVERSATIONAL_EXPLANATION",
         directAnswer: `⚠️ Voltage Warning for Step ${stepNum} ("${stepTitle}"): A 9V battery is NOT automatically safe for small LEDs or delicate circuits. A standard LED operates at 2.0V–3.2V; connecting it directly to a 9V battery will blow out and destroy the LED instantly without a 220Ω–470Ω current-limiting resistor! Safe option: Use a 1.5V AA/AAA battery or a 3V CR2032 coin cell directly. Only use a 9V battery if you have a proper resistor wired in series.`,
-        whyItFits: "Protects your electronic components from burnout and keeps voltages safe.",
+        whyItFits:
+          "Protects your electronic components from burnout and keeps voltages safe.",
         whatIsNeeded: "1.5V AA/AAA battery or 220Ω resistor with 9V battery",
         suggestedFollowUps: [
           "How do I connect a 1.5V battery?",
@@ -616,7 +660,8 @@ export function buildPredictableFallbackResponse(
         return {
           kind: "CONVERSATIONAL_EXPLANATION",
           directAnswer: `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": Safety pins, toothpicks, compass points, and paperclips CANNOT serve as universal substitutes for a sewing needle—they will snag, rip the cloth, and cannot pull thread smoothly. Safe alternative: Use fabric adhesive, double-sided cloth tape, or fold and temporarily secure with closed safety pins under adult supervision. If stitching is required, pause until a proper blunt tapestry or sewing needle is available.`,
-          whyItFits: "Honest, task-appropriate material advice that avoids damaging your project.",
+          whyItFits:
+            "Honest, task-appropriate material advice that avoids damaging your project.",
           whatIsNeeded: "Fabric adhesive, cloth tape, or blunt sewing needle",
           suggestedFollowUps: [
             "How do I use fabric tape instead?",
@@ -667,7 +712,8 @@ export function buildPredictableFallbackResponse(
         return {
           kind: "CONVERSATIONAL_EXPLANATION",
           directAnswer: `For electrical Step ${stepNum} ("${stepTitle}") of "${actTitle}": Do NOT use flour paste, school PVA glue, or wet adhesive on wires or battery contacts, as moisture causes short circuits and stops current flow. Safe substitute: Fasten bare wire contacts tightly against the battery using a tight rubber band, a spring wooden clothespeg, or dry electrical insulation tape.`,
-          whyItFits: "Prevents short-circuits and ensures safe electrical continuity.",
+          whyItFits:
+            "Prevents short-circuits and ensures safe electrical continuity.",
           whatIsNeeded: "Rubber band, wooden clothespeg, or electrical tape",
           suggestedFollowUps: [
             "How should I position the wires?",
@@ -680,7 +726,8 @@ export function buildPredictableFallbackResponse(
       return {
         kind: "CONVERSATIONAL_EXPLANATION",
         directAnswer: `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": You can safely use homemade flour-water paste (2 spoons wheat flour + 1 spoon water mixed into a smooth paste; takes 15 min to dry). Alternative: Interlocking notch-and-slot cuts (cutting small 5mm matching slits into both pieces so they slide together and lock firmly with zero glue!). This makes your mechanism modular and reusable.`,
-        whyItFits: "Zero-cost household adhesive or glue-free interlocking joinery.",
+        whyItFits:
+          "Zero-cost household adhesive or glue-free interlocking joinery.",
         whatIsNeeded: "Wheat flour paste or scissors for notch cuts",
         timeAndCost: "Takes 5–15 minutes",
         suggestedFollowUps: [
@@ -704,7 +751,8 @@ export function buildPredictableFallbackResponse(
         return {
           kind: "CONVERSATIONAL_EXPLANATION",
           directAnswer: `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": Thin cereal box card is too flexible for mechanical linkages and will bend under force. Safe substitute: Corrugated cardboard from shipping boxes or shoe boxes. If only cereal box card is available, glue two layers together first so the arm stays rigid.`,
-          whyItFits: "Ensures the mechanical arm is rigid enough to transmit motion.",
+          whyItFits:
+            "Ensures the mechanical arm is rigid enough to transmit motion.",
           whatIsNeeded: "Corrugated shipping box card or doubled cereal card",
           suggestedFollowUps: [
             "How do I cut thick cardboard safely?",
@@ -729,7 +777,12 @@ export function buildPredictableFallbackResponse(
     }
 
     // Material substitution check: Cutting tools
-    if (q.includes("knife") || q.includes("blade") || q.includes("scissor") || q.includes("cut with")) {
+    if (
+      q.includes("knife") ||
+      q.includes("blade") ||
+      q.includes("scissor") ||
+      q.includes("cut with")
+    ) {
       return {
         kind: "CONVERSATIONAL_EXPLANATION",
         directAnswer: `⚠️ Sharp Tool Safety for "${actTitle}": Never use exposed kitchen chef knives or razor blades for crafting. Safe alternatives: Use rounded-tip safety craft scissors, or score cardboard along a blunt metal ruler and fold-tear cleanly. If a heavy bottle or thick carton must be cut, ask an experienced adult to make the cut for you.`,
@@ -751,11 +804,16 @@ export function buildPredictableFallbackResponse(
       q.includes("burr") ||
       q.includes("rust")
     ) {
-      if (q.includes("sharpen") || q.includes("whetstone") || q.includes("stone")) {
+      if (
+        q.includes("sharpen") ||
+        q.includes("whetstone") ||
+        q.includes("stone")
+      ) {
         return {
           kind: "CONVERSATIONAL_EXPLANATION",
           directAnswer: `⚠️ Adult Supervision Required for "${actTitle}": Do NOT attempt freehand blade sharpening or aggressive grinding on your own. Beginner tool maintenance should focus on safe rust inspection, gentle cleaning with dry sand or cloth, and protective oiling. If a blade genuinely needs edge sharpening, have an experienced adult or blacksmith demonstrate on a proper whetstone.`,
-          whyItFits: "Safety rule: Blade sharpening requires physical mentor supervision.",
+          whyItFits:
+            "Safety rule: Blade sharpening requires physical mentor supervision.",
           whatIsNeeded: "Dry cloth, dry sand, adult supervision",
           suggestedFollowUps: [
             "How do I clean rust safely?",
@@ -767,7 +825,16 @@ export function buildPredictableFallbackResponse(
     }
 
     // Word / Vocabulary explanation
-    if (q.includes("word") || q.includes("mean") || q.includes("what is") || q.includes("friction") || q.includes("honing") || q.includes("bevel") || q.includes("fulcrum") || q.includes("conductive")) {
+    if (
+      q.includes("word") ||
+      q.includes("mean") ||
+      q.includes("what is") ||
+      q.includes("friction") ||
+      q.includes("honing") ||
+      q.includes("bevel") ||
+      q.includes("fulcrum") ||
+      q.includes("conductive")
+    ) {
       let termAnswer = `In Step ${stepNum} ("${stepTitle}"): "Friction-fit" means sliding parts together tightly so they stay connected by friction without needing glue or screws.`
       if (q.includes("honing") || q.includes("bevel")) {
         termAnswer = `In Step ${stepNum} ("${stepTitle}"): "Bevel" is the angled sloping edge of a blade. "Honing" means polishing that edge on a smooth stone or ceramic mug base to remove tiny burrs.`
@@ -780,7 +847,8 @@ export function buildPredictableFallbackResponse(
       return {
         kind: "CONVERSATIONAL_EXPLANATION",
         directAnswer: termAnswer,
-        whyItFits: "Explains technical terms in simple, plain everyday language.",
+        whyItFits:
+          "Explains technical terms in simple, plain everyday language.",
         suggestedFollowUps: [
           "What if the parts are too loose?",
           "Can I use tape to hold them?",
@@ -790,12 +858,15 @@ export function buildPredictableFallbackResponse(
     }
 
     // General step guidance
-    const actionDesc = act?.stepAction || "Follow the step instructions at your own pace."
+    const actionDesc =
+      act?.stepAction || "Follow the step instructions at your own pace."
     return {
       kind: "CONVERSATIONAL_EXPLANATION",
       directAnswer: `Here is practical help for Step ${stepNum} ("${stepTitle}") of "${actTitle}":\n1. What to do: ${actionDesc}\n2. Substitute materials: You can use clean scrap paper, plastic bottles, or cardboard found at home.\n3. Take your time: You set your own pace!`,
       whyItFits: "Grounds your question directly in your active step.",
-      whatIsNeeded: act?.stepMaterials ? `Materials: ${act.stepMaterials}` : "Basic household items",
+      whatIsNeeded: act?.stepMaterials
+        ? `Materials: ${act.stepMaterials}`
+        : "Basic household items",
       suggestedFollowUps: [
         "What can I use if I am missing a tool?",
         "Help me simplify this activity",
@@ -824,7 +895,8 @@ export function buildPredictableFallbackResponse(
   return {
     kind: "ACTIVITY_RECOMMENDATION",
     directAnswer: `For starting at home, I recommend "${firstCat.title}". It takes about ${firstCat.time} and uses simple household items like ${firstCat.needs.slice(0, 3).join(", ")}.`,
-    whyItFits: "Beginner-friendly practical activity using zero purchased equipment.",
+    whyItFits:
+      "Beginner-friendly practical activity using zero purchased equipment.",
     whatIsNeeded: firstCat.needs.join(", "),
     timeAndCost: `${firstCat.time} • ${firstCat.cost}`,
     proposedAction: {
@@ -891,7 +963,8 @@ export async function handleCompanionChatRequest(
       return
     }
 
-    const modelName = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite"
+    const modelName =
+      process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite"
     let result = await callGeminiCompanion(
       validation.request,
       apiKey,
@@ -900,7 +973,11 @@ export async function handleCompanionChatRequest(
     )
 
     // Only retry alternate model on transient 503 service overload or network error (NEVER on 429 quota exhaustion)
-    if (!result.success && result.status !== 429 && modelName !== "gemini-3.5-flash-lite") {
+    if (
+      !result.success &&
+      result.status !== 429 &&
+      modelName !== "gemini-3.5-flash-lite"
+    ) {
       const fallbackResult = await callGeminiCompanion(
         validation.request,
         apiKey,
@@ -916,7 +993,11 @@ export async function handleCompanionChatRequest(
       const isRateLimited = result.status === 429
       // Clean diagnostic logging without API keys, base64 images, or user PII
       console.log(
-        `[CompanionHandler] Gemini API ${isRateLimited ? "quota exceeded (HTTP 429)" : "unavailable (HTTP " + (result.status || 502) + ")"}. Serving grounded predictable fallback response.`,
+        `[CompanionHandler] Gemini API ${
+          isRateLimited
+            ? "quota exceeded (HTTP 429)"
+            : "unavailable (HTTP " + (result.status || 502) + ")"
+        }. Serving grounded predictable fallback response.`,
       )
 
       const fallbackData = buildPredictableFallbackResponse(

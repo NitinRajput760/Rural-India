@@ -8,7 +8,10 @@ import { getCategorizedRecommendations } from "@/services/recommendations"
 import { ideas } from "@/data/ideas"
 import { VideoCard } from "@/components/video/VideoCard"
 import { VideoLearningModal } from "@/components/video/VideoLearningModal"
-import { getVideosForActivity, hasVerifiedVideos } from "@/services/videoService"
+import {
+  getVideosForActivity,
+  hasVerifiedVideos,
+} from "@/services/videoService"
 import type { Idea, ActivityVideo } from "@/types"
 
 export function HomeScreen() {
@@ -30,7 +33,8 @@ export function HomeScreen() {
     openAssistant,
   } = useAppState()
 
-  const [activeVideoModal, setActiveVideoModal] = useState<ActivityVideo | null>(null)
+  const [activeVideoModal, setActiveVideoModal] =
+    useState<ActivityVideo | null>(null)
 
   const recoProfile = getRecommendationProfile()
   const { recommendedForYou } = getCategorizedRecommendations(
@@ -188,7 +192,9 @@ export function HomeScreen() {
       {topRecommendations.length > 0 && (
         <section className="mt-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-[#18261D]">Picks for you</h3>
+            <h3 className="text-base font-bold text-[#18261D]">
+              Picks for you
+            </h3>
             <button
               type="button"
               onClick={() => navigate("/discover")}
@@ -244,9 +250,7 @@ export function HomeScreen() {
       <section className="mt-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <h3 className="text-base font-bold text-[#18261D]">
-              Video Guides
-            </h3>
+            <h3 className="text-base font-bold text-[#18261D]">Video Guides</h3>
             <span className="rounded-full bg-[#EBF3ED] px-2 py-0.5 text-[10px] font-bold text-[#246B49]">
               Live
             </span>
@@ -261,20 +265,22 @@ export function HomeScreen() {
         </div>
 
         <div className="mt-2.5 grid grid-cols-1 gap-3">
-          {getVideosForActivity("bottle-drip-irrigation").slice(0, 1).map((v) => (
-            <VideoCard
-              key={v.id}
-              video={v}
-              situation={situation}
-              onWatch={(vid) => setActiveVideoModal(vid)}
-              onAskCompanion={(vid) => {
-                sendAssistantMessage(
-                  `I'm watching the demonstration "${vid.title}". Can you give me quick tips on doing this at home?`,
-                )
-                openAssistant()
-              }}
-            />
-          ))}
+          {getVideosForActivity("bottle-drip-irrigation")
+            .slice(0, 1)
+            .map((v) => (
+              <VideoCard
+                key={v.id}
+                video={v}
+                situation={situation}
+                onWatch={(vid) => setActiveVideoModal(vid)}
+                onAskCompanion={(vid) => {
+                  sendAssistantMessage(
+                    `I'm watching the demonstration "${vid.title}". Can you give me quick tips on doing this at home?`,
+                  )
+                  openAssistant()
+                }}
+              />
+            ))}
         </div>
       </section>
 
@@ -288,9 +294,7 @@ export function HomeScreen() {
           <Icon name="spark" size={18} />
         </span>
         <div className="flex-1 min-w-0">
-          <span className="block text-sm font-bold">
-            Companion Chat
-          </span>
+          <span className="block text-sm font-bold">Companion Chat</span>
           <span className="mt-0.5 block text-xs text-white/75">
             Ask questions or explore ideas with what you have.
           </span>

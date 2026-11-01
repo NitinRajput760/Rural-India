@@ -15,8 +15,12 @@ import type { ActivityFilters } from "@/types"
 
 export function DiscoverScreen() {
   const navigate = useNavigate()
-  const { getRecommendationProfile, allIdeas, openAssistant, sendAssistantMessage } =
-    useAppState()
+  const {
+    getRecommendationProfile,
+    allIdeas,
+    openAssistant,
+    sendAssistantMessage,
+  } = useAppState()
   const profile = useMemo(
     () => getRecommendationProfile(),
     [getRecommendationProfile],
@@ -64,12 +68,7 @@ export function DiscoverScreen() {
       category: selectedCategory,
       difficulty: selectedDifficulty,
     }),
-    [
-      searchQuery,
-      selectedTime,
-      selectedCategory,
-      selectedDifficulty,
-    ],
+    [searchQuery, selectedTime, selectedCategory, selectedDifficulty],
   )
 
   const filteredIdeas = useMemo(() => {
@@ -118,7 +117,9 @@ export function DiscoverScreen() {
       <div className="mt-3.5 space-y-2.5">
         {/* Row 1: Time Filter */}
         <div className="flex items-center gap-2">
-          <span className="w-11 shrink-0 text-xs font-bold text-[#4B5E50]">Time:</span>
+          <span className="w-11 shrink-0 text-xs font-bold text-[#4B5E50]">
+            Time:
+          </span>
           <div className="flex flex-1 flex-wrap items-center gap-1.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {["All", "15–30 min", "Under 1 hr", "2+ hrs"].map((timeOption) => (
               <button
@@ -139,7 +140,9 @@ export function DiscoverScreen() {
 
         {/* Row 2: Level & Video Guide Toggle */}
         <div className="flex items-center gap-2">
-          <span className="w-11 shrink-0 text-xs font-bold text-[#4B5E50]">Level:</span>
+          <span className="w-11 shrink-0 text-xs font-bold text-[#4B5E50]">
+            Level:
+          </span>
           <div className="flex flex-1 flex-wrap items-center gap-1.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {["All", "Beginner", "Intermediate"].map((diffOption) => (
               <button
@@ -251,7 +254,8 @@ export function DiscoverScreen() {
                 {searchQuery.trim() && (
                   <div className="mt-4 rounded-2xl border border-[#CDE1D2] bg-[#F4F9F5] p-4 text-left">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#246B49]">
-                      <Icon name="spark" size={14} /> Explore "{searchQuery}" with Companion
+                      <Icon name="spark" size={14} /> Explore "{searchQuery}"
+                      with Companion
                     </div>
                     <p className="mt-1 text-xs text-[#445A4B]">
                       The AI Companion can generate a safe, step-by-step custom

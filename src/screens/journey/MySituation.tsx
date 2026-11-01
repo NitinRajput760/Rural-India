@@ -104,9 +104,7 @@ export function MySituationScreen() {
         <PrimaryButton onClick={handleContinue}>
           Review profile <Icon name="arrow" size={17} />
         </PrimaryButton>
-        <SecondaryButton onClick={handleSkip}>
-          Skip for now
-        </SecondaryButton>
+        <SecondaryButton onClick={handleSkip}>Skip for now</SecondaryButton>
       </div>
     </ScreenShell>
   )

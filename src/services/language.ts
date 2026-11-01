@@ -62,7 +62,7 @@ export function detectLanguage(
 /**
  * Common mixed-language terms and spelling corrections dictionary.
  */
-const HINGLISH_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
+const HINGLISH_PATTERNS: Array<{ pattern: RegExp replacement: string }> = [
   // Home
   {
     pattern: /\b(ghar|ghare|ghar pe|ghar par|ghar me|makaan|kamre me)\b/gi,
@@ -117,7 +117,7 @@ const HINGLISH_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
   },
 ]
 
-const PUNJABI_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
+const PUNJABI_PATTERNS: Array<{ pattern: RegExp replacement: string }> = [
   // Home
   { pattern: /\b(ghare|ghar vich|ghare baithe)\b/gi, replacement: "at home" },
   // Short time / quick
@@ -166,7 +166,7 @@ const PUNJABI_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
 /**
  * Native Devanagari Hindi normalization mappings.
  */
-const DEVANAGARI_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
+const DEVANAGARI_PATTERNS: Array<{ pattern: RegExp replacement: string }> = [
   // Home
   { pattern: /(घर पर|घर में|घर पे|घरे|कमरे में|घर)/g, replacement: "at home" },
   // Short time / quick
@@ -227,7 +227,7 @@ const DEVANAGARI_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
 /**
  * Native Gurmukhi Punjabi normalization mappings.
  */
-const GURMUKHI_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
+const GURMUKHI_PATTERNS: Array<{ pattern: RegExp replacement: string }> = [
   // Home
   { pattern: /(ਘਰੇ ਬੈਠੇ|ਘਰੇ|ਘਰ ਵਿਚ|ਘਰ ਵਿੱਚ|ਘਰ)/g, replacement: "at home" },
   // Short time
@@ -278,7 +278,7 @@ const GURMUKHI_PATTERNS: Array<{ pattern: RegExp, replacement: string }> = [
   { pattern: /(ਡ੍ਰਿੱਪ ਸਿੰਚਾਈ|ਬੋਤਲ)/g, replacement: "bottle drip" },
 ]
 
-const COMMON_TYPOS: Array<{ pattern: RegExp, replacement: string }> = [
+const COMMON_TYPOS: Array<{ pattern: RegExp replacement: string }> = [
   {
     pattern: /\b(simplfy|symplify|simplifi|simlify)\b/gi,
     replacement: "simplify",
@@ -463,7 +463,7 @@ export function getLocalizedClarification(
   lang: SupportedLanguage,
   script: ScriptType = "latin",
   params: Record<string, string> = {},
-): { directAnswer: string, prompt: string } | null {
+): { directAnswer: string prompt: string } | null {
   if (lang === "en") return null
 
   if (lang === "hi") {

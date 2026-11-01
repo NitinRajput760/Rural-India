@@ -16,13 +16,20 @@ const items: {
   { id: "profile", to: "/profile", label: "Profile", icon: "user" },
 ]
 
+export function shouldShowBottomNav(pathname: string): boolean {
+  if (pathname === "/" || pathname === "/welcome") return false
+  if (pathname.startsWith("/onboarding")) return false
+  if (pathname.startsWith("/journey")) return false
+  return true
+}
+
 export function BottomNav() {
   const { openCameraHelp } = useAppState()
 
   return (
     <nav
       aria-label="Main navigation"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[430px] border-t border-[#E5EBE2] bg-[#FAF7F0]/95 px-3 pb-[max(.6rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-6px_20px_rgba(25,45,30,0.06)] backdrop-blur-md"
+      className="absolute inset-x-0 bottom-0 z-40 w-full border-t border-[#E5EBE2] bg-[#FAF7F0]/95 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-6px_20px_rgba(25,45,30,0.06)] backdrop-blur-md"
     >
       <div className="grid grid-cols-5 gap-1">
         {items.map((item) => {
@@ -34,7 +41,7 @@ export function BottomNav() {
                 type="button"
                 onClick={() => openCameraHelp()}
                 aria-label="ASK: Capture photo for Companion help"
-                className="flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[11px] font-bold text-[#1C5538] transition-all hover:bg-[#EEF4ED] active:scale-95"
+                className="flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[11px] font-bold text-[#1C5538] transition-all hover:bg-[#EEF4ED] active:scale-95 cursor-pointer"
               >
                 <div className="flex size-7 items-center justify-center rounded-xl bg-[#246B49] text-white shadow-[0_2px_8px_rgba(36,107,73,0.3)]">
                   <Icon name="camera" size={16} />

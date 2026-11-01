@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import { AppProvider, useAppState } from "@/context/AppContext"
 import { ScrollToTop } from "@/components/ScrollToTop"
-import { CompanionLauncher } from "@/components/assistant/CompanionLauncher"
 import { PhoneFrame } from "@/components/layout/PhoneFrame"
 
 // Primary Screens
@@ -45,7 +44,6 @@ export default function App() {
       <AppProvider>
         <ScrollToTop />
         <PhoneFrame>
-          <CompanionLauncher />
           <Routes>
             <Route path="/" element={<RootRedirect />} />
             <Route path="/welcome" element={<WelcomeScreen />} />
@@ -58,7 +56,10 @@ export default function App() {
 
             {/* Onboarding Flow */}
             <Route path="/onboarding/basics" element={<BasicInfoScreen />} />
-            <Route path="/onboarding/review" element={<ProfileReviewScreen />} />
+            <Route
+              path="/onboarding/review"
+              element={<ProfileReviewScreen />}
+            />
 
             {/* Guided Journey (Steps 1 to 7) */}
             <Route path="/journey/1" element={<InterestsAbilitiesScreen />} />

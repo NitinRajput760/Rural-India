@@ -10,7 +10,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
     {
       id: "vid-cg-1",
       videoId: "L1DSRyFZdxg",
-      title: "Plastic Bottle Garden – Grow and Harvest Vegetables Without a Garden",
+      title:
+        "Plastic Bottle Garden – Grow and Harvest Vegetables Without a Garden",
       channelTitle: "Balcony & Garden",
       thumbnailUrl: "https://i.ytimg.com/vi/L1DSRyFZdxg/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/L1DSRyFZdxg?rel=0",
@@ -19,13 +20,16 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English / Visual",
       duration: "6:24",
       stepIndex: 0,
-      relevanceReason: "Shows how to cut and prepare plastic bottles with drainage holes for growing herbs at home.",
-      safetyNote: "Take care when cutting plastic bottles with scissors or a utility knife; ask an adult if needed.",
+      relevanceReason:
+        "Shows how to cut and prepare plastic bottles with drainage holes for growing herbs at home.",
+      safetyNote:
+        "Take care when cutting plastic bottles with scissors or a utility knife; ask an adult if needed.",
     },
     {
       id: "vid-cg-2",
       videoId: "UNdiinNrKAo",
-      title: "DIY Vertical Garden from Plastic Bottles - Grow Lettuce at Home Easily",
+      title:
+        "DIY Vertical Garden from Plastic Bottles - Grow Lettuce at Home Easily",
       channelTitle: "TN Gardening",
       thumbnailUrl: "https://i.ytimg.com/vi/UNdiinNrKAo/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/UNdiinNrKAo?rel=0",
@@ -34,7 +38,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "Visual / Music",
       duration: "5:12",
       stepIndex: 1,
-      relevanceReason: "Demonstrates filling soil and transplanting small green seedlings with good drainage.",
+      relevanceReason:
+        "Demonstrates filling soil and transplanting small green seedlings with good drainage.",
     },
   ],
 
@@ -43,7 +48,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
     {
       id: "vid-bdi-1",
       videoId: "apFmU-Tes7Y",
-      title: "Simple DIY Drip Irrigation System: Stop Watering with Buckets and Hoses!",
+      title:
+        "Simple DIY Drip Irrigation System: Stop Watering with Buckets and Hoses!",
       channelTitle: "Lekovite Biljke",
       thumbnailUrl: "https://i.ytimg.com/vi/apFmU-Tes7Y/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/apFmU-Tes7Y?rel=0",
@@ -52,7 +58,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English / Visual",
       duration: "4:45",
       stepIndex: 0,
-      relevanceReason: "Shows how to pierce the bottle cap with a needle or safety pin and test the drip rate.",
+      relevanceReason:
+        "Shows how to pierce the bottle cap with a needle or safety pin and test the drip rate.",
       safetyNote: "Use caution when heating or pressing pins into bottle caps.",
     },
     {
@@ -67,7 +74,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "5:08",
       stepIndex: 2,
-      relevanceReason: "Demonstrates planting the inverted bottle beside root zones and observing continuous drip flow.",
+      relevanceReason:
+        "Demonstrates planting the inverted bottle beside root zones and observing continuous drip flow.",
     },
   ],
 
@@ -76,7 +84,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
     {
       id: "vid-vb-1",
       videoId: "gOgfoEGUDCA",
-      title: "Passing FUNDAMENTALS - How to PASS Volleyball Tutorial (part 1/6)",
+      title:
+        "Passing FUNDAMENTALS - How to PASS Volleyball Tutorial (part 1/6)",
       channelTitle: "Elevate Yourself",
       thumbnailUrl: "https://i.ytimg.com/vi/gOgfoEGUDCA/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/gOgfoEGUDCA?rel=0",
@@ -85,8 +94,10 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "5:30",
       stepIndex: 0,
-      relevanceReason: "Teaches the fundamental ready position, flat forearm platform, and footwork spacing.",
-      safetyNote: "Ensure open ground is clear of sharp rocks, glass, or uneven holes before running or jumping.",
+      relevanceReason:
+        "Teaches the fundamental ready position, flat forearm platform, and footwork spacing.",
+      safetyNote:
+        "Ensure open ground is clear of sharp rocks, glass, or uneven holes before running or jumping.",
     },
     {
       id: "vid-vb-2",
@@ -100,14 +111,16 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "6:15",
       stepIndex: 1,
-      relevanceReason: "Great visual breakdown on contacting the ball on forearms without swinging the arms wildly.",
+      relevanceReason:
+        "Great visual breakdown on contacting the ball on forearms without swinging the arms wildly.",
     },
   ],
   "volleyball-court": [
     {
       id: "vid-vb-alias",
       videoId: "gOgfoEGUDCA",
-      title: "Passing FUNDAMENTALS - How to PASS Volleyball Tutorial (part 1/6)",
+      title:
+        "Passing FUNDAMENTALS - How to PASS Volleyball Tutorial (part 1/6)",
       channelTitle: "Elevate Yourself",
       thumbnailUrl: "https://i.ytimg.com/vi/gOgfoEGUDCA/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/gOgfoEGUDCA?rel=0",
@@ -116,7 +129,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "5:30",
       stepIndex: 0,
-      relevanceReason: "Teaches the fundamental ready position, flat forearm platform, and footwork spacing.",
+      relevanceReason:
+        "Teaches the fundamental ready position, flat forearm platform, and footwork spacing.",
     },
   ],
 
@@ -134,8 +148,10 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "7:12",
       stepIndex: 0,
-      relevanceReason: "Demonstrates extracting vivid golden yellow watercolor paint directly from household turmeric.",
-      safetyNote: "Turmeric easily stains clothes and hands; work on scrap paper or wear an apron.",
+      relevanceReason:
+        "Demonstrates extracting vivid golden yellow watercolor paint directly from household turmeric.",
+      safetyNote:
+        "Turmeric easily stains clothes and hands; work on scrap paper or wear an apron.",
     },
     {
       id: "vid-np-2",
@@ -149,7 +165,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "8:05",
       stepIndex: 1,
-      relevanceReason: "Shows how to mix natural pigment pastes with water and apply them with twig brushes or feathers.",
+      relevanceReason:
+        "Shows how to mix natural pigment pastes with water and apply them with twig brushes or feathers.",
     },
   ],
 
@@ -167,7 +184,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "7:45",
       stepIndex: 0,
-      relevanceReason: "Shows how to safely clean rust, scrub dirt, and sharpen hand tools using basic household files.",
+      relevanceReason:
+        "Shows how to safely clean rust, scrub dirt, and sharpen hand tools using basic household files.",
       safetyNote: "Wear sturdy gloves when handling blade edges or steel wool.",
     },
     {
@@ -182,7 +200,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "6:10",
       stepIndex: 1,
-      relevanceReason: "Demonstrates wiping down metal surfaces with a drop of cooking or machine oil to prevent rust.",
+      relevanceReason:
+        "Demonstrates wiping down metal surfaces with a drop of cooking or machine oil to prevent rust.",
     },
   ],
 
@@ -200,8 +219,10 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "6:50",
       stepIndex: 0,
-      relevanceReason: "Step-by-step assembly of cardboard flap, aluminum foil reflector, and plastic wrap seal.",
-      safetyNote: "Solar ovens can reach high temperatures; use a cloth or potholder when retrieving items.",
+      relevanceReason:
+        "Step-by-step assembly of cardboard flap, aluminum foil reflector, and plastic wrap seal.",
+      safetyNote:
+        "Solar ovens can reach high temperatures; use a cloth or potholder when retrieving items.",
     },
   ],
   "solar-cooker": [
@@ -217,7 +238,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "6:50",
       stepIndex: 0,
-      relevanceReason: "Step-by-step assembly of cardboard flap, aluminum foil reflector, and plastic wrap seal.",
+      relevanceReason:
+        "Step-by-step assembly of cardboard flap, aluminum foil reflector, and plastic wrap seal.",
     },
   ],
 
@@ -235,7 +257,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "Hindi",
       duration: "8:10",
       stepIndex: 0,
-      relevanceReason: "Explains vocal pitch, voice recording, and steady voice modulation for beginners.",
+      relevanceReason:
+        "Explains vocal pitch, voice recording, and steady voice modulation for beginners.",
     },
     {
       id: "vid-sr-2",
@@ -249,7 +272,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "5:20",
       stepIndex: 1,
-      relevanceReason: "Simple 5-minute auditory ear-to-voice coordination routine for beginners.",
+      relevanceReason:
+        "Simple 5-minute auditory ear-to-voice coordination routine for beginners.",
     },
   ],
   "vocal-pitch": [
@@ -265,7 +289,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "Hindi",
       duration: "8:10",
       stepIndex: 0,
-      relevanceReason: "Explains vocal pitch matching for beginners without classical training.",
+      relevanceReason:
+        "Explains vocal pitch matching for beginners without classical training.",
     },
   ],
 
@@ -283,7 +308,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "8:05",
       stepIndex: 0,
-      relevanceReason: "Shows how to write, illustrate, and preserve family recipes onto durable cards.",
+      relevanceReason:
+        "Shows how to write, illustrate, and preserve family recipes onto durable cards.",
     },
   ],
 
@@ -292,7 +318,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
     {
       id: "vid-el-1",
       videoId: "SHbkigTX2aI",
-      title: "How to make simple circuit of led Light and 9v Battery and switch",
+      title:
+        "How to make simple circuit of led Light and 9v Battery and switch",
       channelTitle: "How to create",
       thumbnailUrl: "https://i.ytimg.com/vi/SHbkigTX2aI/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/SHbkigTX2aI?rel=0",
@@ -301,13 +328,16 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "Visual / English",
       duration: "3:40",
       stepIndex: 1,
-      relevanceReason: "Shows how to connect low-voltage battery terminals to LED legs to form a closed loop.",
-      safetyNote: "SAFETY: Use low-voltage DC batteries (1.5V-9V) only. NEVER connect any wire to household 220V wall sockets.",
+      relevanceReason:
+        "Shows how to connect low-voltage battery terminals to LED legs to form a closed loop.",
+      safetyNote:
+        "SAFETY: Use low-voltage DC batteries (1.5V-9V) only. NEVER connect any wire to household 220V wall sockets.",
     },
     {
       id: "vid-el-2",
       videoId: "nxeKne9rKhs",
-      title: "Experimenting with Electrical Circuits, Switches, Conductors and Insulators",
+      title:
+        "Experimenting with Electrical Circuits, Switches, Conductors and Insulators",
       channelTitle: "LaFountaine of Knowledge",
       thumbnailUrl: "https://i.ytimg.com/vi/nxeKne9rKhs/hqdefault.jpg",
       embedUrl: "https://www.youtube-nocookie.com/embed/nxeKne9rKhs?rel=0",
@@ -316,7 +346,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "7:15",
       stepIndex: 2,
-      relevanceReason: "Demonstrates using an open-ended probe to test conductivity of household objects (keys, spoons, plastic).",
+      relevanceReason:
+        "Demonstrates using an open-ended probe to test conductivity of household objects (keys, spoons, plastic).",
     },
   ],
 
@@ -334,7 +365,8 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
       language: "English",
       duration: "6:15",
       stepIndex: 2,
-      relevanceReason: "Focuses on rhythmic footwork and steady repetition timing for ball contact.",
+      relevanceReason:
+        "Focuses on rhythmic footwork and steady repetition timing for ball contact.",
     },
   ],
 }
@@ -345,7 +377,10 @@ export const VERIFIED_ACTIVITY_VIDEOS: Record<string, ActivityVideo[]> = {
 export function hasVerifiedVideos(activityId: string): boolean {
   if (VERIFIED_ACTIVITY_VIDEOS[activityId]?.length > 0) return true
   for (const [key, list] of Object.entries(VERIFIED_ACTIVITY_VIDEOS)) {
-    if ((activityId.includes(key) || key.includes(activityId)) && list.length > 0) {
+    if (
+      (activityId.includes(key) || key.includes(activityId)) &&
+      list.length > 0
+    ) {
       return true
     }
   }
@@ -384,7 +419,9 @@ export function getVideosForActivity(
 /**
  * Validates and retrieves live oEmbed metadata from the server or YouTube API.
  */
-export async function verifyVideoOnline(videoId: string): Promise<{
+export async function verifyVideoOnline(
+  videoId: string,
+): Promise<{
   verified: boolean
   title?: string
   authorName?: string
@@ -393,7 +430,9 @@ export async function verifyVideoOnline(videoId: string): Promise<{
   error?: string
 }> {
   try {
-    const res = await fetch(`/api/videos/oembed?videoId=${encodeURIComponent(videoId)}`)
+    const res = await fetch(
+      `/api/videos/oembed?videoId=${encodeURIComponent(videoId)}`,
+    )
     if (res.ok) {
       return (await res.json()) as any
     }
@@ -428,5 +467,10 @@ export async function verifyVideoOnline(videoId: string): Promise<{
 export function isLowBandwidth(situation?: UserSituation): boolean {
   if (!situation) return false
   const net = (situation.internet || "").toLowerCase()
-  return net.includes("low") || net.includes("intermittent") || net.includes("offline") || net.includes("none")
+  return (
+    net.includes("low") ||
+    net.includes("intermittent") ||
+    net.includes("offline") ||
+    net.includes("none")
+  )
 }

@@ -14,7 +14,11 @@ export function InterestVisual({
   const getIcon = (): ReactNode => {
     const key = name.toLowerCase()
 
-    if (key.includes("sport") || key.includes("cricket") || key.includes("drill")) {
+    if (
+      key.includes("sport") ||
+      key.includes("cricket") ||
+      key.includes("drill")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -51,20 +55,8 @@ export function InterestVisual({
           className="size-5"
         >
           <path d="M9 18V5l12-2v13" />
-          <circle
-            cx="6"
-            cy="18"
-            r="3"
-            fill="currentColor"
-            fillOpacity="0.2"
-          />
-          <circle
-            cx="18"
-            cy="16"
-            r="3"
-            fill="currentColor"
-            fillOpacity="0.2"
-          />
+          <circle cx="6" cy="18" r="3" fill="currentColor" fillOpacity="0.2" />
+          <circle cx="18" cy="16" r="3" fill="currentColor" fillOpacity="0.2" />
         </svg>
       )
     }
@@ -87,7 +79,12 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("draw") || key.includes("design") || key.includes("art") || key.includes("paint")) {
+    if (
+      key.includes("draw") ||
+      key.includes("design") ||
+      key.includes("art") ||
+      key.includes("paint")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -148,7 +145,12 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("farm") || key.includes("garden") || key.includes("plant") || key.includes("grow")) {
+    if (
+      key.includes("farm") ||
+      key.includes("garden") ||
+      key.includes("plant") ||
+      key.includes("grow")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -174,7 +176,12 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("help") || key.includes("teach") || key.includes("care") || key.includes("people")) {
+    if (
+      key.includes("help") ||
+      key.includes("teach") ||
+      key.includes("care") ||
+      key.includes("people")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -194,7 +201,12 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("make") || key.includes("craft") || key.includes("build") || key.includes("wood")) {
+    if (
+      key.includes("make") ||
+      key.includes("craft") ||
+      key.includes("build") ||
+      key.includes("wood")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -214,7 +226,11 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("photo") || key.includes("camera") || key.includes("video")) {
+    if (
+      key.includes("photo") ||
+      key.includes("camera") ||
+      key.includes("video")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -231,7 +247,11 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("write") || key.includes("book") || key.includes("story")) {
+    if (
+      key.includes("write") ||
+      key.includes("book") ||
+      key.includes("story")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"

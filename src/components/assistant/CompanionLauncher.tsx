@@ -4,7 +4,11 @@ import { Icon } from "@/components/ui/Icon"
 import { CompanionDrawer } from "./CompanionDrawer"
 import { CameraCaptureModal } from "@/components/camera/CameraCaptureModal"
 
-export function CompanionLauncher() {
+export function CompanionLauncher({
+  hasBottomNav = true,
+}: {
+  hasBottomNav?: boolean
+}) {
   const location = useLocation()
   let appState: ReturnType<typeof useAppState> | null = null
 
@@ -33,20 +37,24 @@ export function CompanionLauncher() {
     <>
       {/* Floating Companion button (opens AI chat directly) */}
       {!isDedicatedAIScreen && !isWelcomeScreen && !isAssistantOpen && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-22 z-40 mx-auto max-w-[430px] px-4">
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={openAssistant}
-              aria-label="Open AI Companion chat"
-              className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#30704E] bg-[#246B49] py-2.5 pr-4 pl-3.5 text-xs font-bold text-white shadow-[0_6px_20px_rgba(36,107,73,0.35)] transition-transform hover:scale-105 active:scale-95"
-            >
-              <div className="flex size-5 items-center justify-center rounded-full bg-white/20">
-                <Icon name="spark" size={13} />
-              </div>
-              <span>Companion</span>
-            </button>
-          </div>
+        <div
+          className={`pointer-events-none absolute right-4 z-40 transition-all duration-200 ${
+            hasBottomNav
+              ? "bottom-[calc(max(0.6rem,env(safe-area-inset-bottom))+4.5rem)]"
+              : "bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+1.25rem)]"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={openAssistant}
+            aria-label="Open AI Companion chat"
+            className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#30704E] bg-[#246B49] py-2.5 pr-4 pl-3.5 text-xs font-bold text-white shadow-[0_6px_20px_rgba(36,107,73,0.35)] transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <div className="flex size-5 items-center justify-center rounded-full bg-white/20">
+              <Icon name="spark" size={13} />
+            </div>
+            <span>Companion</span>
+          </button>
         </div>
       )}
 
@@ -54,7 +62,7 @@ export function CompanionLauncher() {
       {isAssistantOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] transition-opacity"
+            className="absolute inset-0 z-50 bg-black/40 backdrop-blur-[2px] transition-opacity"
             onClick={closeAssistant}
             aria-hidden="true"
           />

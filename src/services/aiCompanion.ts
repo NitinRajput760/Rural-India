@@ -130,7 +130,8 @@ export function validateProposedAction(
     const gen = proposedAction.generatedActivity || fallbackGeneratedActivity
     return {
       id: `action_ai_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      label: proposedAction.label || `Start "${gen?.title || "Custom Activity"}"`,
+      label:
+        proposedAction.label || `Start "${gen?.title || "Custom Activity"}"`,
       type: "START_GENERATED_ACTIVITY",
       payload: {
         ideaId: gen?.id,
@@ -258,7 +259,8 @@ export async function sendCompanionAIQuery(
     activityContext?: CompanionAIRequest["activityContext"]
   } = {},
 ): Promise<AICompanionResult> {
-  const timeoutMs = options.timeoutMs ?? (options.imageAttachment ? 12000 : 10000) // Generous timeout for multimodal & activity generation
+  const timeoutMs =
+    options.timeoutMs ?? (options.imageAttachment ? 12000 : 10000) // Generous timeout for multimodal & activity generation
   const endpoint = options.endpointUrl ?? "/api/companion/chat"
 
   const requestPayload = buildCompanionAIRequest(query, context, {

@@ -17,8 +17,8 @@ export function ScreenShell({
   children: ReactNode
 }) {
   return (
-    <main className="min-h-dvh bg-[#FAF7F0] text-[#16231A]">
-      <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-[#FAF7F0] pb-16">
+    <main className="min-h-full bg-[#FAF7F0] text-[#16231A]">
+      <div className="mx-auto w-full max-w-[430px] bg-[#FAF7F0] pb-28">
         {/* Sticky Warm Header */}
         <header className="sticky top-0 z-20 border-b border-[#E7ECE4] bg-[#FAF7F0]/95 px-5 pb-3.5 pt-4 backdrop-blur-md">
           <div className="flex items-center justify-between">
@@ -26,7 +26,7 @@ export function ScreenShell({
               type="button"
               onClick={onBack}
               aria-label="Go back"
-              className="-ml-2 flex size-11 items-center justify-center rounded-2xl text-[#2F4234] transition-colors hover:bg-[#EAEFE8] active:scale-95"
+              className="-ml-2 flex size-11 items-center justify-center rounded-2xl text-[#2F4234] transition-colors hover:bg-[#EAEFE8] active:scale-95 cursor-pointer"
             >
               <Icon name="back" size={20} />
             </button>

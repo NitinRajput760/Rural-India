@@ -129,7 +129,9 @@ export function RecommendationCard({ item }: RecommendationCardProps) {
         </div>
         <div className="flex items-center gap-1.5 font-medium">
           <Icon name="folder" size={14} />
-          <span>{idea.needs ? `${idea.needs.length} materials` : "Home items"}</span>
+          <span>
+            {idea.needs ? `${idea.needs.length} materials` : "Home items"}
+          </span>
         </div>
         <button
           type="button"

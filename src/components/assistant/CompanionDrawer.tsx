@@ -177,7 +177,7 @@ export function CompanionDrawer({
     <div
       className={`flex flex-col bg-[#FBFAF5] ${
         isModal
-          ? "fixed inset-x-0 bottom-0 z-50 mx-auto h-[88dvh] max-w-[430px] rounded-t-[28px] border-t border-[#D5DDD6] shadow-[0_-12px_40px_rgba(0,0,0,0.18)]"
+          ? "absolute inset-x-0 bottom-0 z-50 w-full h-[88%] max-h-[88%] rounded-t-[28px] border-t border-[#D5DDD6] shadow-[0_-12px_40px_rgba(0,0,0,0.18)]"
           : "h-full w-full"
       }`}
       role="dialog"
@@ -495,44 +495,81 @@ export function CompanionDrawer({
                             {/* Tags: Difficulty, Time */}
                             <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px]">
                               <span className="rounded-md bg-white border border-[#D5E4D8] px-2 py-0.5 font-semibold text-[#29563B]">
-                                ⏱ {msg.action.payload.generatedActivity.estimatedTime}
+                                ⏱{" "}
+                                {
+                                  msg.action.payload.generatedActivity
+                                    .estimatedTime
+                                }
                               </span>
                               <span className="rounded-md bg-white border border-[#D5E4D8] px-2 py-0.5 font-semibold text-[#29563B]">
-                                ⚡ {msg.action.payload.generatedActivity.difficulty}
+                                ⚡{" "}
+                                {
+                                  msg.action.payload.generatedActivity
+                                    .difficulty
+                                }
                               </span>
                             </div>
 
                             {/* Safety Callout */}
-                            {msg.action.payload.generatedActivity.safetyConsiderations && (
+                            {msg.action.payload.generatedActivity
+                              .safetyConsiderations && (
                               <div className="mt-2.5 rounded-xl border border-[#F2D79E] bg-[#FFF8EB] p-2.5 text-[11px] text-[#7A5016]">
-                                <span className="font-bold">⚠️ Safety check: </span>
-                                <span>{msg.action.payload.generatedActivity.safetyConsiderations}</span>
+                                <span className="font-bold">
+                                  ⚠️ Safety check:{" "}
+                                </span>
+                                <span>
+                                  {
+                                    msg.action.payload.generatedActivity
+                                      .safetyConsiderations
+                                  }
+                                </span>
                               </div>
                             )}
 
                             {/* Required Materials */}
-                            {msg.action.payload.generatedActivity.requiredMaterials.length > 0 && (
+                            {msg.action.payload.generatedActivity
+                              .requiredMaterials.length > 0 && (
                               <div className="mt-2.5 text-[11px] text-[#42584A]">
-                                <span className="font-bold text-[#234531]">Materials needed: </span>
-                                <span>{msg.action.payload.generatedActivity.requiredMaterials.join(", ")}</span>
+                                <span className="font-bold text-[#234531]">
+                                  Materials needed:{" "}
+                                </span>
+                                <span>
+                                  {msg.action.payload.generatedActivity.requiredMaterials.join(
+                                    ", ",
+                                  )}
+                                </span>
                               </div>
                             )}
 
                             {/* Steps Preview */}
-                            {msg.action.payload.generatedActivity.steps.length > 0 && (
+                            {msg.action.payload.generatedActivity.steps.length >
+                              0 && (
                               <div className="mt-3 border-t border-[#D9E6DC] pt-2.5">
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#4E6756]">
-                                  Activity Steps ({msg.action.payload.generatedActivity.steps.length}):
+                                  Activity Steps (
+                                  {
+                                    msg.action.payload.generatedActivity.steps
+                                      .length
+                                  }
+                                  ):
                                 </p>
                                 <ol className="mt-1.5 space-y-1 text-[11px] text-[#2F4435]">
-                                  {msg.action.payload.generatedActivity.steps.map((st, sIdx) => (
-                                    <li key={sIdx} className="flex items-start gap-1.5">
-                                      <span className="font-bold text-[#246B49]">{sIdx + 1}.</span>
-                                      <span>
-                                        <strong>{st.title}:</strong> {st.action}
-                                      </span>
-                                    </li>
-                                  ))}
+                                  {msg.action.payload.generatedActivity.steps.map(
+                                    (st, sIdx) => (
+                                      <li
+                                        key={sIdx}
+                                        className="flex items-start gap-1.5"
+                                      >
+                                        <span className="font-bold text-[#246B49]">
+                                          {sIdx + 1}.
+                                        </span>
+                                        <span>
+                                          <strong>{st.title}:</strong>{" "}
+                                          {st.action}
+                                        </span>
+                                      </li>
+                                    ),
+                                  )}
                                 </ol>
                               </div>
                             )}
@@ -541,7 +578,8 @@ export function CompanionDrawer({
                             <div className="mt-3.5">
                               {msg.action.isExecuted ? (
                                 <div className="flex items-center justify-center gap-1.5 rounded-xl bg-[#246B49] py-2 text-xs font-bold text-white">
-                                  <Icon name="check" size={14} /> Activity Started & Loaded
+                                  <Icon name="check" size={14} /> Activity
+                                  Started & Loaded
                                 </div>
                               ) : (
                                 <button
@@ -551,7 +589,10 @@ export function CompanionDrawer({
                                   }
                                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#246B49] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#1A5338]"
                                 >
-                                  <span>{msg.action.label || "Start this custom activity"}</span>
+                                  <span>
+                                    {msg.action.label ||
+                                      "Start this custom activity"}
+                                  </span>
                                   <Icon name="arrow" size={14} />
                                 </button>
                               )}

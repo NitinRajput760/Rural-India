@@ -464,8 +464,10 @@ function matchesDomain(userInterest: string, idea: Idea): boolean {
     idea.eyebrow || "",
     idea.category || "",
     idea.title || "",
-    ...(idea.skills || [])
-  ].join(" ").toLowerCase()
+    ...(idea.skills || []),
+  ]
+    .join(" ")
+    .toLowerCase()
 
   const wordsInTarget = textToSearch.split(/[\s+,/–—\-_.:;()]+/)
   const hasWord = (w: string) => wordsInTarget.includes(w)
@@ -711,7 +713,9 @@ export function scoreAndMatchActivity(
 
   // Match skills / abilities
   const matchedSkills: string[] = []
-  const userAbilitiesLower = (profile.abilities || []).map((a) => a.toLowerCase())
+  const userAbilitiesLower = (profile.abilities || []).map((a) =>
+    a.toLowerCase(),
+  )
   if (idea.skills && idea.skills.length > 0) {
     for (const skill of idea.skills) {
       if (
@@ -831,7 +835,11 @@ export function scoreAndMatchActivity(
     }.`
   } else if (combinedUserInterests.length === 1) {
     matchReason = `Matches your interest in ${combinedUserInterests[0]}${
-      matchedSkills.length > 0 ? ` and uses your skill in ${matchedSkills[0]}` : reasons.length > 0 ? ` and ${reasons[0]}` : ""
+      matchedSkills.length > 0
+        ? ` and uses your skill in ${matchedSkills[0]}`
+        : reasons.length > 0
+          ? ` and ${reasons[0]}`
+          : ""
     }.`
   } else if (matchedSkills.length > 0) {
     matchReason = `Builds on your ability in ${matchedSkills[0]}${
@@ -958,12 +966,23 @@ export function filterActivities(
         ) {
           return false
         }
-      } else if (filters.time === "Under 1 hour" || filters.time === "Under 1 hr") {
-        if (idea.time.includes("hours") || idea.time.includes("days") || idea.time.includes("2+")) {
+      } else if (
+        filters.time === "Under 1 hour" ||
+        filters.time === "Under 1 hr"
+      ) {
+        if (
+          idea.time.includes("hours") ||
+          idea.time.includes("days") ||
+          idea.time.includes("2+")
+        ) {
           return false
         }
       } else if (filters.time === "2+ hrs" || filters.time === "A few hours") {
-        if (!idea.time.includes("hours") && !idea.time.includes("days") && !idea.time.includes("2+")) {
+        if (
+          !idea.time.includes("hours") &&
+          !idea.time.includes("days") &&
+          !idea.time.includes("2+")
+        ) {
           return false
         }
       }

@@ -39,7 +39,10 @@ export function VideoLearningModal({
         <div className="flex items-center justify-between border-b border-[#E6EFE8] px-4 py-3 bg-[#F8FAF8]">
           <div className="min-w-0 flex-1 pr-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#246B49]">
-              {activityTitle} {stepIndex !== undefined ? `• Step ${stepIndex + 1}` : "• Demonstration"}
+              {activityTitle}{" "}
+              {stepIndex !== undefined
+                ? `• Step ${stepIndex + 1}`
+                : "• Demonstration"}
             </span>
             <h3
               id="video-modal-title"
@@ -61,7 +64,9 @@ export function VideoLearningModal({
         {/* Video Player (Responsive aspect-video with youtube-nocookie) */}
         <div className="relative aspect-video w-full bg-black">
           <iframe
-            src={`${video.embedUrl}${video.embedUrl.includes("?") ? "&" : "?"}autoplay=1`}
+            src={`${video.embedUrl}${
+              video.embedUrl.includes("?") ? "&" : "?"
+            }autoplay=1`}
             title={video.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -73,9 +78,13 @@ export function VideoLearningModal({
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {/* Pedagogical disclaimer */}
           <div className="rounded-xl border border-[#CDE1D2] bg-[#F3F9F5] p-3 text-[11px] text-[#294B34] leading-relaxed">
-            <span className="font-bold text-[#1E5737]">Hands-on learning: </span>
+            <span className="font-bold text-[#1E5737]">
+              Hands-on learning:{" "}
+            </span>
             <span>
-              Watching this demonstration helps you see the physical technique. To master the skill, return to the activity and test it with real materials!
+              Watching this demonstration helps you see the physical technique.
+              To master the skill, return to the activity and test it with real
+              materials!
             </span>
           </div>
 
@@ -89,8 +98,12 @@ export function VideoLearningModal({
           {/* Quick Companion Help */}
           <div className="flex items-center justify-between rounded-xl bg-[#F4F6F4] p-3">
             <div className="text-xs">
-              <p className="font-bold text-[#1A2E20]">Confused by something in the video?</p>
-              <p className="text-[11px] text-[#55695B]">Ask Companion to clarify tools or actions</p>
+              <p className="font-bold text-[#1A2E20]">
+                Confused by something in the video?
+              </p>
+              <p className="text-[11px] text-[#55695B]">
+                Ask Companion to clarify tools or actions
+              </p>
             </div>
             <button
               type="button"
@@ -120,4 +133,3 @@ export function VideoLearningModal({
     </div>
   )
 }
-

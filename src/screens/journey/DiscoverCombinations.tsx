@@ -52,7 +52,13 @@ export function DiscoverCombinationsScreen() {
       <div className="mt-6 space-y-4">
         {matchedActivities.map(
           (
-            { idea, matchReason, matchCategory, matchCategoryLabel, adaptationOption },
+            {
+              idea,
+              matchReason,
+              matchCategory,
+              matchCategoryLabel,
+              adaptationOption,
+            },
             index,
           ) => (
             <article
@@ -105,7 +111,9 @@ export function DiscoverCombinationsScreen() {
                   <div className="flex items-center justify-between text-[#246B49] font-bold">
                     <span className="flex items-center gap-1">
                       <Icon name="spark" size={12} />
-                      <span>Want to include {adaptationOption.missingInterest}?</span>
+                      <span>
+                        Want to include {adaptationOption.missingInterest}?
+                      </span>
                     </span>
                     <span className="text-[10px] font-normal text-[#5A7463]">
                       {adaptationOption.estimatedTime}
@@ -124,24 +132,30 @@ export function DiscoverCombinationsScreen() {
                 </div>
               )}
 
-            <div className="mt-3.5 grid grid-cols-2 gap-2 text-xs text-[#5D6F62]">
-              <InfoRow icon="clock" label={idea.time} />
-              <InfoRow icon="folder" label={idea.needs ? `${idea.needs.length} materials` : "Home items"} />
-              <div className="col-span-2">
-                <InfoRow icon="pin" label={idea.place} />
+              <div className="mt-3.5 grid grid-cols-2 gap-2 text-xs text-[#5D6F62]">
+                <InfoRow icon="clock" label={idea.time} />
+                <InfoRow
+                  icon="folder"
+                  label={
+                    idea.needs ? `${idea.needs.length} materials` : "Home items"
+                  }
+                />
+                <div className="col-span-2">
+                  <InfoRow icon="pin" label={idea.place} />
+                </div>
               </div>
-            </div>
 
-            <button
-              type="button"
-              onClick={() => handleOpenIdea(idea)}
-              className="mt-4 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#246B49] text-xs font-bold text-white shadow-xs transition hover:bg-[#1B5237]"
-            >
-              <span>Explore this idea</span>
-              <Icon name="arrow" size={15} />
-            </button>
-          </article>
-        ))}
+              <button
+                type="button"
+                onClick={() => handleOpenIdea(idea)}
+                className="mt-4 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#246B49] text-xs font-bold text-white shadow-xs transition hover:bg-[#1B5237]"
+              >
+                <span>Explore this idea</span>
+                <Icon name="arrow" size={15} />
+              </button>
+            </article>
+          ),
+        )}
       </div>
 
       <div className="mt-6 space-y-2.5">

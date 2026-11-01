@@ -19,13 +19,8 @@ const quickReactions = [
 export function ReflectScreen() {
   const { ideaId } = useParams<{ ideaId: string }>()
   const navigate = useNavigate()
-  const {
-    reflections,
-    updateReflection,
-    selectedIdea,
-    openIdea,
-    getIdea,
-  } = useAppState()
+  const { reflections, updateReflection, selectedIdea, openIdea, getIdea } =
+    useAppState()
 
   const currentIdea = (ideaId ? getIdea(ideaId) : undefined) || selectedIdea
 
@@ -40,7 +35,9 @@ export function ReflectScreen() {
       updateReflection("enjoyed", updated)
     } else {
       // Append
-      const updated = currentEnjoyed ? `${currentEnjoyed}, ${reaction}` : reaction
+      const updated = currentEnjoyed
+        ? `${currentEnjoyed}, ${reaction}`
+        : reaction
       updateReflection("enjoyed", updated)
     }
   }
@@ -79,9 +76,7 @@ export function ReflectScreen() {
       </p>
       {/* Quick Reaction Chips */}
       <section className="mt-6 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
-        <h3 className="text-sm font-bold text-[#18261D]">
-          Quick impressions
-        </h3>
+        <h3 className="text-sm font-bold text-[#18261D]">Quick impressions</h3>
         <p className="mt-0.5 text-xs text-[#6F8073]">
           Tap any that match how it went:
         </p>
@@ -155,7 +150,9 @@ export function ReflectScreen() {
         <p className="text-[11px] font-bold tracking-wider text-[#4B785E] uppercase">
           Your reflection
         </p>
-        <h2 className="mt-1.5 text-base font-bold text-[#142318]">{currentIdea.title}</h2>
+        <h2 className="mt-1.5 text-base font-bold text-[#142318]">
+          {currentIdea.title}
+        </h2>
         <dl className="mt-3.5 space-y-2.5 text-xs leading-relaxed">
           <div>
             <dt className="font-bold text-[#1E2D23]">I enjoyed</dt>

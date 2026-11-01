@@ -10,7 +10,12 @@ interface VideoCardProps {
   onAskCompanion?: (video: ActivityVideo) => void
 }
 
-export function VideoCard({ video, situation, onWatch, onAskCompanion }: VideoCardProps) {
+export function VideoCard({
+  video,
+  situation,
+  onWatch,
+  onAskCompanion,
+}: VideoCardProps) {
   const [imageError, setImageError] = useState(false)
   const lowData = isLowBandwidth(situation)
 
@@ -91,7 +96,9 @@ export function VideoCard({ video, situation, onWatch, onAskCompanion }: VideoCa
         {lowData && (
           <div className="mt-2 flex items-center gap-1 text-[10px] text-[#74887A]">
             <Icon name="clock" size={11} />
-            <span>Low-bandwidth profile detected. Stream quality will adapt.</span>
+            <span>
+              Low-bandwidth profile detected. Stream quality will adapt.
+            </span>
           </div>
         )}
 
@@ -122,4 +129,3 @@ export function VideoCard({ video, situation, onWatch, onAskCompanion }: VideoCa
     </div>
   )
 }
-

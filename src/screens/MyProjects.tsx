@@ -16,7 +16,9 @@ export function MyProjectsScreen() {
   } = useAppState()
 
   const [statusFilter, setStatusFilter] = useState<"all" | ProjectStatus>("all")
-  const [projectToDelete, setProjectToDelete] = useState<UserProject | null>(null)
+  const [projectToDelete, setProjectToDelete] = useState<UserProject | null>(
+    null,
+  )
 
   const projectList: UserProject[] = Object.values(projects).sort((a, b) => {
     const score = (p: UserProject) =>
@@ -249,8 +251,11 @@ export function MyProjectsScreen() {
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[#5C6E61]">
               Are you sure you want to delete{" "}
-              <strong className="text-[#142318]">"{projectToDelete.title}"</strong>?
-              Your step progress will be cleared. This activity will always remain available in Discover.
+              <strong className="text-[#142318]">
+                "{projectToDelete.title}"
+              </strong>
+              ? Your step progress will be cleared. This activity will always
+              remain available in Discover.
             </p>
             {projectToDelete.status === "completed" && (
               <p className="mt-2 text-[11px] font-semibold text-[#8C3434]">

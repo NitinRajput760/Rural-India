@@ -323,9 +323,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     text: string
   }[]>(initialData.chatMessages)
 
-  const [generatedActivities, setGeneratedActivities] = useState<
-    Record<string, GeneratedActivity>
-  >(initialData.generatedActivities || {})
+  const [generatedActivities, setGeneratedActivities] =
+    useState<Record<string, GeneratedActivity>>(
+      initialData.generatedActivities || {},
+    )
 
   const allIdeas = useMemo(() => {
     const custom = Object.values(generatedActivities).map(
@@ -342,16 +343,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [allIdeas],
   )
 
-  const saveGeneratedActivity = useCallback(
-    (ga: GeneratedActivity): Idea => {
-      setGeneratedActivities((prev) => ({
-        ...prev,
-        [ga.id]: ga,
-      }))
-      return generatedActivityToIdea(ga)
-    },
-    [],
-  )
+  const saveGeneratedActivity = useCallback((ga: GeneratedActivity): Idea => {
+    setGeneratedActivities((prev) => ({
+      ...prev,
+      [ga.id]: ga,
+    }))
+    return generatedActivityToIdea(ga)
+  }, [])
 
   const [language, setLanguage] = useState<string>(
     initialData.preferences.language,
@@ -481,9 +479,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
       } else {
         const defaultPlan =
-          idea.plan && idea.plan.length > 0
-            ? idea.plan
-            : planForIdea(idea.id)
+          idea.plan && idea.plan.length > 0 ? idea.plan : planForIdea(idea.id)
         project = {
           ideaId: idea.id,
           title: idea.title,
@@ -577,38 +573,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
     )
   }, [])
 
-  const deleteProject = useCallback((ideaId: string) => {
-    setProjects((current) => {
-      const updated = { ...current }
-      delete updated[ideaId]
-      return updated
-    })
-    setCompletedProjectIds((current) => current.filter((id) => id !== ideaId))
-    setActiveProjectId((current) => (current === ideaId ? null : current))
-    if (activeProjectId === ideaId) {
-      setHasStartedProject(false)
-    }
-  }, [activeProjectId])
-
-  const archiveProject = useCallback((ideaId: string) => {
-    const now = new Date().toISOString()
-    setProjects((current) => {
-      const existing = current[ideaId]
-      if (!existing) return current
-      return {
-        ...current,
-        [ideaId]: {
-          ...existing,
-          status: "paused" as const,
-          lastUpdatedAt: now,
-        },
+  const deleteProject = useCallback(
+    (ideaId: string) => {
+      setProjects((current) => {
+        const updated = { ...current }
+        delete updated[ideaId]
+        return updated
+      })
+      setCompletedProjectIds((current) => current.filter((id) => id !== ideaId))
+      setActiveProjectId((current) => (current === ideaId ? null : current))
+      if (activeProjectId === ideaId) {
+        setHasStartedProject(false)
       }
-    })
-    if (activeProjectId === ideaId) {
-      setActiveProjectId(null)
-      setHasStartedProject(false)
-    }
-  }, [activeProjectId])
+    },
+    [activeProjectId],
+  )
+
+  const archiveProject = useCallback(
+    (ideaId: string) => {
+      const now = new Date().toISOString()
+      setProjects((current) => {
+        const existing = current[ideaId]
+        if (!existing) return current
+        return {
+          ...current,
+          [ideaId]: {
+            ...existing,
+            status: "paused" as const,
+            lastUpdatedAt: now,
+          },
+        }
+      })
+      if (activeProjectId === ideaId) {
+        setActiveProjectId(null)
+        setHasStartedProject(false)
+      }
+    },
+    [activeProjectId],
+  )
 
   // Update step progress for a specific project
   const updateProjectStep = useCallback((ideaId: string, step: number) => {

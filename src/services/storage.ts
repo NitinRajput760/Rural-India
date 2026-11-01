@@ -367,7 +367,8 @@ export function validateAndMigrateData(raw: unknown): StoredAppData {
   }
 
   // Schema v1 migration: if user had active project in v1 but no projects map
-  const v1HasStarted = Boolean(obj.hasStartedProject) || Boolean(obj.activeIdeaId)
+  const v1HasStarted =
+    Boolean(obj.hasStartedProject) || Boolean(obj.activeIdeaId)
   const rawActiveIdeaId =
     typeof obj.activeIdeaId === "string" ? obj.activeIdeaId : null
 
@@ -641,8 +642,10 @@ export function validateAndMigrateData(raw: unknown): StoredAppData {
     : []
 
   // Generated Activities validation
-  const rawGenActivities = (obj.generatedActivities as Record<string, unknown>) || {}
-  const generatedActivities: Record<string, import("@/types").GeneratedActivity> = {}
+  const rawGenActivities =
+    obj.generatedActivities as Record<string, unknown> || {}
+  const generatedActivities: Record<string, import("@/types").GeneratedActivity> =
+    {}
   if (rawGenActivities && typeof rawGenActivities === "object") {
     for (const [gId, rawAct] of Object.entries(rawGenActivities)) {
       if (!rawAct || typeof rawAct !== "object") continue

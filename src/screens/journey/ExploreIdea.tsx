@@ -27,7 +27,8 @@ export function ExploreIdeaScreen() {
   } = useAppState()
 
   const currentIdea = (ideaId ? getIdea(ideaId) : undefined) || selectedIdea
-  const [activeVideoModal, setActiveVideoModal] = useState<ActivityVideo | null>(null)
+  const [activeVideoModal, setActiveVideoModal] =
+    useState<ActivityVideo | null>(null)
 
   const activityVideos = useMemo(
     () => getVideosForActivity(currentIdea.id),
@@ -75,7 +76,9 @@ export function ExploreIdeaScreen() {
       <div className="mt-5 space-y-5">
         <section>
           <FieldLabel>Why it fits you</FieldLabel>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#5D685F]">{currentIdea.fit}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#5D685F]">
+            {currentIdea.fit}
+          </p>
         </section>
         <section>
           <FieldLabel>What you need</FieldLabel>
@@ -93,23 +96,30 @@ export function ExploreIdeaScreen() {
         <section className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl border border-[#E0E3DC] bg-white p-4">
             <InfoRow icon="clock" label="Estimated time" />
-            <p className="mt-2 text-sm font-bold text-[#142318]">{currentIdea.time}</p>
+            <p className="mt-2 text-sm font-bold text-[#142318]">
+              {currentIdea.time}
+            </p>
           </div>
           <div className="rounded-2xl border border-[#E0E3DC] bg-white p-4">
             <InfoRow icon="folder" label="Materials" />
-            <p className="mt-2 text-sm font-bold text-[#142318]">{currentIdea.needs ? `${currentIdea.needs.length} item${currentIdea.needs.length === 1 ? "" : "s"}` : "Home items"}</p>
+            <p className="mt-2 text-sm font-bold text-[#142318]">
+              {currentIdea.needs
+                ? `${currentIdea.needs.length} item${
+                    currentIdea.needs.length === 1 ? "" : "s"
+                  }`
+                : "Home items"}
+            </p>
           </div>
         </section>
-        {currentIdea.reusableMaterials && currentIdea.reusableMaterials.length > 0 && (
-          <section className="rounded-2xl border border-[#E0E3DC] bg-white p-4 text-xs leading-5">
-            <p className="font-bold text-[#2A3B30]">
-              Household Items Reused
-            </p>
-            <p className="mt-1 text-[#556358]">
-              {currentIdea.reusableMaterials.join(", ")}
-            </p>
-          </section>
-        )}
+        {currentIdea.reusableMaterials &&
+          currentIdea.reusableMaterials.length > 0 && (
+            <section className="rounded-2xl border border-[#E0E3DC] bg-white p-4 text-xs leading-5">
+              <p className="font-bold text-[#2A3B30]">Household Items Reused</p>
+              <p className="mt-1 text-[#556358]">
+                {currentIdea.reusableMaterials.join(", ")}
+              </p>
+            </section>
+          )}
         <section className="rounded-[22px] border border-[#CFE0D3] bg-white p-5">
           <p className="text-xs font-bold tracking-[.12em] text-[#4B785E] uppercase">
             First experiment

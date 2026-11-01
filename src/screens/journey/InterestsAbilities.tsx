@@ -98,9 +98,7 @@ export function InterestsAbilitiesScreen() {
       {/* Interests Selection Section */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#18261D]">
-            Interests
-          </h2>
+          <h2 className="text-sm font-bold text-[#18261D]">Interests</h2>
           <span className="text-[11px] font-semibold text-[#4F7A5F]">
             {selectedInterests.length} selected
           </span>
@@ -215,9 +213,7 @@ export function InterestsAbilitiesScreen() {
       {/* Everyday Abilities Section */}
       <section className="mt-4 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#18261D]">
-            Everyday skills
-          </h2>
+          <h2 className="text-sm font-bold text-[#18261D]">Everyday skills</h2>
           <span className="text-[11px] font-semibold text-[#4F7A5F]">
             {selectedAbilities.length} selected
           </span>
@@ -255,9 +251,7 @@ export function InterestsAbilitiesScreen() {
         <PrimaryButton onClick={handleContinue}>
           Continue <Icon name="arrow" size={17} />
         </PrimaryButton>
-        <SecondaryButton onClick={handleSkip}>
-          Skip for now
-        </SecondaryButton>
+        <SecondaryButton onClick={handleSkip}>Skip for now</SecondaryButton>
       </div>
     </ScreenShell>
   )

@@ -12,7 +12,10 @@ export interface VerifiedVideoOembedResponse {
   error?: string
 }
 
-const memoryOembedCache = new Map<string, { data: VerifiedVideoOembedResponse; timestamp: number }>()
+const memoryOembedCache = new Map<string, {
+  data: VerifiedVideoOembedResponse
+  timestamp: number
+}>()
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6 // 6 hours
 
 /**
@@ -25,9 +28,15 @@ export function isValidYouTubeId(id: string): boolean {
 /**
  * Fetches verified oEmbed metadata directly from YouTube's official public API.
  */
-export async function fetchYouTubeOembed(videoId: string): Promise<VerifiedVideoOembedResponse> {
+export async function fetchYouTubeOembed(
+  videoId: string,
+): Promise<VerifiedVideoOembedResponse> {
   if (!isValidYouTubeId(videoId)) {
-    return { verified: false, videoId, error: "Invalid YouTube video ID format" }
+    return {
+      verified: false,
+      videoId,
+      error: "Invalid YouTube video ID format",
+    }
   }
 
   // Check memory cache
@@ -59,9 +68,16 @@ export async function fetchYouTubeOembed(videoId: string): Promise<VerifiedVideo
     const result: VerifiedVideoOembedResponse = {
       verified: true,
       videoId,
-      title: typeof data.title === "string" ? data.title : "Educational Demonstration",
-      authorName: typeof data.author_name === "string" ? data.author_name : "YouTube Creator",
-      authorUrl: typeof data.author_url === "string" ? data.author_url : undefined,
+      title:
+        typeof data.title === "string"
+          ? data.title
+          : "Educational Demonstration",
+      authorName:
+        typeof data.author_name === "string"
+          ? data.author_name
+          : "YouTube Creator",
+      authorUrl:
+        typeof data.author_url === "string" ? data.author_url : undefined,
       thumbnailUrl:
         typeof data.thumbnail_url === "string"
           ? data.thumbnail_url
@@ -77,7 +93,10 @@ export async function fetchYouTubeOembed(videoId: string): Promise<VerifiedVideo
     return {
       verified: false,
       videoId,
-      error: err.name === "AbortError" ? "Verification timed out" : err.message || "Failed to reach YouTube",
+      error:
+        err.name === "AbortError"
+          ? "Verification timed out"
+          : err.message || "Failed to reach YouTube",
     }
   }
 }
@@ -85,22 +104,40 @@ export async function fetchYouTubeOembed(videoId: string): Promise<VerifiedVideo
 /**
  * HTTP Middleware handler for `GET /api/videos/oembed`.
  */
-export async function handleVideoOembedRequest(req: IncomingMessage, res: ServerResponse): Promise<void> {
+export async function handleVideoOembedRequest(
+  req: IncomingMessage,
+  res: ServerResponse,
+): Promise<void> {
   res.setHeader("Content-Type", "application/json")
   res.setHeader("Cache-Control", "public, max-age=3600")
 
   if (req.method !== "GET") {
     res.statusCode = 405
-    res.end(JSON.stringify({ error: "METHOD_NOT_ALLOWED", message: "Only GET supported" }))
+    res.end(
+      JSON.stringify({
+        error: "METHOD_NOT_ALLOWED",
+        message: "Only GET supported",
+      }),
+    )
     return
   }
 
-  const parsedUrl = new URL(req.url || "", `http://${req.headers.host || "localhost"}`)
-  const videoId = String((req as any).query?.videoId || parsedUrl.searchParams.get("videoId") || "").trim()
+  const parsedUrl = new URL(
+    req.url || "",
+    `http://${req.headers.host || "localhost"}`,
+  )
+  const videoId = String(
+    (req as any).query?.videoId || parsedUrl.searchParams.get("videoId") || "",
+  ).trim()
 
   if (!videoId) {
     res.statusCode = 400
-    res.end(JSON.stringify({ error: "BAD_REQUEST", message: "Missing videoId parameter" }))
+    res.end(
+      JSON.stringify({
+        error: "BAD_REQUEST",
+        message: "Missing videoId parameter",
+      }),
+    )
     return
   }
 
@@ -108,4 +145,3 @@ export async function handleVideoOembedRequest(req: IncomingMessage, res: Server
   res.statusCode = result.verified ? 200 : 404
   res.end(JSON.stringify(result))
 }
-

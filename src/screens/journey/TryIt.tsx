@@ -9,7 +9,11 @@ import { CameraCaptureModal } from "@/components/camera/CameraCaptureModal"
 import { VideoCard } from "@/components/video/VideoCard"
 import { VideoLearningModal } from "@/components/video/VideoLearningModal"
 import { getVideosForActivity } from "@/services/videoService"
-import type { ImageAttachment, ActivityHelpContext, ActivityVideo } from "@/types"
+import type {
+  ImageAttachment,
+  ActivityHelpContext,
+  ActivityVideo,
+} from "@/types"
 
 export function TryItScreen() {
   const { ideaId } = useParams<{ ideaId: string }>()
@@ -35,7 +39,8 @@ export function TryItScreen() {
   const currentIdea = (ideaId ? getIdea(ideaId) : undefined) || selectedIdea
   const [tryMessage, setTryMessage] = useState("")
   const [isCameraModalOpen, setIsCameraModalOpen] = useState(false)
-  const [activeVideoModal, setActiveVideoModal] = useState<ActivityVideo | null>(null)
+  const [activeVideoModal, setActiveVideoModal] =
+    useState<ActivityVideo | null>(null)
 
   useEffect(() => {
     if (ideaId) {
@@ -160,7 +165,9 @@ export function TryItScreen() {
 
         {activeStep.safetyWarning && (
           <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F59E0B]/30 bg-[#FFFBEB] p-3 text-xs leading-5 text-[#92400E]">
-            <span className="text-sm leading-none shrink-0" aria-hidden="true">⚠️</span>
+            <span className="text-sm leading-none shrink-0" aria-hidden="true">
+              ⚠️
+            </span>
             <div>
               <span className="font-bold">Safety Note: </span>
               {activeStep.safetyWarning}

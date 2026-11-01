@@ -366,7 +366,8 @@ export function interpretAssistantRequest(
     const targetIdea =
       catalogue.find((i) => i.id === targetIdeaId) || catalogue[0]
     const targetProject = projects[targetIdea.id]
-    const activePlan = targetProject?.customPlan || targetIdea.steps || catalogue[0].steps || []
+    const activePlan =
+      targetProject?.customPlan || targetIdea.steps || catalogue[0].steps || []
 
     const stepIdx =
       actHelp?.stepIndex !== undefined
@@ -407,7 +408,8 @@ export function interpretAssistantRequest(
           directAnswer: `⚠️ STOP & PAUSE IMMEDIATELY: Disconnect the battery or power source right now! If wires or components feel hot, smoke, or spark, do NOT touch bare metal. Let it cool on a non-flammable surface. Do not proceed until you have an adult inspect the connection for a short circuit.`,
           whyItFits: "Immediate safety override.",
           whatIsNeeded: "Safe cool down, disconnect power source immediately.",
-          nextActionPrompt: "Step away and ask an adult to help check the circuit before reconnecting anything.",
+          nextActionPrompt:
+            "Step away and ask an adult to help check the circuit before reconnecting anything.",
         },
       }
     }
@@ -434,9 +436,12 @@ export function interpretAssistantRequest(
         requiresConfirmation: false,
         response: {
           directAnswer: `⚠️ Strict Safety Rule for "${actTitle}": There is NO safe home substitute for ${dangerousMatches.join(", ")}. Never connect any hands-on project to household wall sockets or AC mains electricity. Only use safe low-voltage dry cells (1.5V AA/AAA or 3V coin cells).`,
-          whyItFits: "Your physical safety is our strict, non-negotiable priority.",
-          whatIsNeeded: "Safe low-voltage dry cell battery (1.5V AA/AAA or 3V coin cell) or non-electrical hand tools.",
-          nextActionPrompt: "Please ask an adult or mentor if you are ever unsure about electrical safety.",
+          whyItFits:
+            "Your physical safety is our strict, non-negotiable priority.",
+          whatIsNeeded:
+            "Safe low-voltage dry cell battery (1.5V AA/AAA or 3V coin cell) or non-electrical hand tools.",
+          nextActionPrompt:
+            "Please ask an adult or mentor if you are ever unsure about electrical safety.",
         },
       }
     }
@@ -467,7 +472,6 @@ export function interpretAssistantRequest(
     ) {
       taskSpecificAnswer = `⚠️ Voltage Warning for Step ${stepNum} ("${stepTitle}"): A 9V battery is NOT automatically safe for small LEDs or delicate circuits. A standard LED operates at 2.0V–3.2V; connecting it directly to a 9V battery will blow out and destroy the LED instantly without a 220Ω–470Ω current-limiting resistor! Safe option: Use a 1.5V AA/AAA battery or a 3V CR2032 coin cell directly. Only use a 9V battery if you have a proper resistor wired in series.`
     }
-
     // NEEDLE / PIN / TOOTHPICK / PUNCTURE
     else if (
       q.includes("needle") ||
@@ -511,9 +515,14 @@ export function interpretAssistantRequest(
         taskSpecificAnswer = `For Step ${stepNum} ("${stepTitle}"): For puncturing plastic, only use a metal pin pressed downward on a firm wooden board (never toothpicks, which snap, and never held in palm). For sewing cloth, safety pins and paperclips cannot substitute for a needle—pause or use fabric adhesive.`
       }
     }
-
     // GLUE / ADHESIVE
-    else if (q.includes("glue") || q.includes("tape") || q.includes("paste") || q.includes("stick") || q.includes("notch")) {
+    else if (
+      q.includes("glue") ||
+      q.includes("tape") ||
+      q.includes("paste") ||
+      q.includes("stick") ||
+      q.includes("notch")
+    ) {
       const isCardboardCraft =
         q.includes("notch") ||
         q.includes("cardboard") ||
@@ -538,7 +547,6 @@ export function interpretAssistantRequest(
         taskSpecificAnswer = `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": You can substitute paper strips brushed with flour-and-water paste, cotton string ties, or interlocking notch folds.`
       }
     }
-
     // CARDBOARD / BOX
     else if (q.includes("cardboard") || q.includes("box")) {
       const isHeavyMechanism =
@@ -554,7 +562,6 @@ export function interpretAssistantRequest(
         taskSpecificAnswer = `Yes! For Step ${stepNum} ("${stepTitle}"), clean cereal boxes, biscuit packaging, or the back cover of an old notebook work great as flat sturdy supports and fold cleanly along scored lines.`
       }
     }
-
     // SOIL / DIRT
     else if (q.includes("soil") || q.includes("dirt") || q.includes("mud")) {
       const isLongTermPlant =
@@ -569,7 +576,6 @@ export function interpretAssistantRequest(
         taskSpecificAnswer = `For Step ${stepNum} ("${stepTitle}"): Damp cotton wool or folded kitchen paper towels on a clean plate work great to sprout seeds.`
       }
     }
-
     // SHARPENING STONE / OIL / TOOL MAINTENANCE
     else if (
       q.includes("stone") ||
@@ -585,14 +591,22 @@ export function interpretAssistantRequest(
         taskSpecificAnswer = `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": Under adult guidance, 2–3 drops of vegetable cooking oil or mineral machine oil wiped on with a clean rag safely protects the cleaned metal from humidity and new rust.`
       }
     }
-
     // KNIFE / SCISSORS / CUTTING TOOL
-    else if (q.includes("knife") || q.includes("blade") || q.includes("scissor") || q.includes("cut with")) {
+    else if (
+      q.includes("knife") ||
+      q.includes("blade") ||
+      q.includes("scissor") ||
+      q.includes("cut with")
+    ) {
       taskSpecificAnswer = `⚠️ Sharp Tool Safety for "${actTitle}": Never use exposed kitchen chef knives or razor blades for crafting. Safe alternatives: Use rounded-tip safety craft scissors, or score cardboard along a blunt metal ruler and fold-tear cleanly. If a heavy bottle or thick carton must be cut, ask an experienced adult to make the cut for you.`
     }
-
     // AUDIO / RECORDING / GUITAR PICK
-    else if (q.includes("record") || q.includes("mic") || q.includes("pick") || q.includes("plectrum")) {
+    else if (
+      q.includes("record") ||
+      q.includes("mic") ||
+      q.includes("pick") ||
+      q.includes("plectrum")
+    ) {
       if (q.includes("pick") || q.includes("plectrum")) {
         taskSpecificAnswer = `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": You can cut a teardrop-shaped pick from an expired plastic card or the flat lid of a yogurt container.`
       } else {
@@ -602,22 +616,37 @@ export function interpretAssistantRequest(
 
     // 3. Word / Term Definition Glossary
     const TERM_GLOSSARY: Record<string, string> = {
-      "friction-fit": "joining two pieces by pushing them tightly together so surface friction holds them, without needing glue or screws.",
-      "friction fit": "joining two pieces by pushing them tightly together so surface friction holds them, without needing glue or screws.",
-      aperture: "a small opening or puncture that lets water or light pass through at a slow, controlled rate.",
-      drainage: "poking small holes at the bottom so excess water drains out and plant roots do not rot.",
-      scoring: "lightly pressing a blunt edge or ruler into cardboard along a line so it folds cleanly without ripping.",
-      germination: "when a seed wakes up from moisture and sends out its first tiny root and green shoot.",
-      piezo: "a small flat buzzer disc that turns physical vibrations into electrical audio signals.",
+      "friction-fit":
+        "joining two pieces by pushing them tightly together so surface friction holds them, without needing glue or screws.",
+      "friction fit":
+        "joining two pieces by pushing them tightly together so surface friction holds them, without needing glue or screws.",
+      aperture:
+        "a small opening or puncture that lets water or light pass through at a slow, controlled rate.",
+      drainage:
+        "poking small holes at the bottom so excess water drains out and plant roots do not rot.",
+      scoring:
+        "lightly pressing a blunt edge or ruler into cardboard along a line so it folds cleanly without ripping.",
+      germination:
+        "when a seed wakes up from moisture and sends out its first tiny root and green shoot.",
+      piezo:
+        "a small flat buzzer disc that turns physical vibrations into electrical audio signals.",
       drip: "water dropping slowly one bead at a time instead of flowing in a stream.",
-      conductive: "a material (like copper wire or metal thread) that allows electric current to flow through it easily.",
-      fulcrum: "the pivot point around which a lever turns (like the screw in a pair of scissors).",
-      linkage: "an assembly of rigid bars or cardboard strips connected by pivots to transmit motion.",
-      honing: "polishing and refining a sharpened tool edge on a fine stone or leather to remove microscopic burrs.",
-      bevel: "the angled sloping surface leading down to a tool's sharp cutting edge.",
-      continuity: "an unbroken complete electrical pathway that allows current to flow in a circle from positive to negative.",
-      strumming: "sweeping fingers or a pick across multiple strings in a rhythmic motion.",
-      cadence: "a rhythmic flow or sequence of chords/movements that creates a feeling of tempo or resolution.",
+      conductive:
+        "a material (like copper wire or metal thread) that allows electric current to flow through it easily.",
+      fulcrum:
+        "the pivot point around which a lever turns (like the screw in a pair of scissors).",
+      linkage:
+        "an assembly of rigid bars or cardboard strips connected by pivots to transmit motion.",
+      honing:
+        "polishing and refining a sharpened tool edge on a fine stone or leather to remove microscopic burrs.",
+      bevel:
+        "the angled sloping surface leading down to a tool's sharp cutting edge.",
+      continuity:
+        "an unbroken complete electrical pathway that allows current to flow in a circle from positive to negative.",
+      strumming:
+        "sweeping fingers or a pick across multiple strings in a rhythmic motion.",
+      cadence:
+        "a rhythmic flow or sequence of chords/movements that creates a feeling of tempo or resolution.",
     }
 
     const matchedTerms: string[] = []
@@ -652,16 +681,30 @@ export function interpretAssistantRequest(
     const tokens = q.trim().split(/\s+/)
     const isUnclearOrIncomplete =
       tokens.length <= 2 &&
-      ["material", "materials", "what", "how", "help", "next", "tool", "tools", "?"].some(
-        (w) => q.includes(w),
-      ) &&
+      [
+        "material",
+        "materials",
+        "what",
+        "how",
+        "help",
+        "next",
+        "tool",
+        "tools",
+        "?",
+      ].some((w) => q.includes(w)) &&
       !taskSpecificAnswer &&
       !matchedTermExplanation
 
     let directAnswer: string
 
     if (isExplicitNewActivityQuery) {
-      directAnswer = `You are currently on Step ${stepNum} ("${stepTitle}") of "${actTitle}". If you'd like to switch activities (such as finding ${q.includes("music") ? "a music project" : q.includes("cook") ? "a cooking project" : "another project"}), you can pause your current progress here first so you never lose it.`
+      directAnswer = `You are currently on Step ${stepNum} ("${stepTitle}") of "${actTitle}". If you'd like to switch activities (such as finding ${
+        q.includes("music")
+          ? "a music project"
+          : q.includes("cook")
+            ? "a cooking project"
+            : "another project"
+      }), you can pause your current progress here first so you never lose it.`
     } else if (isUnrelatedToActiveStep) {
       directAnswer = `You are currently on Step ${stepNum} ("${stepTitle}") of "${actTitle}". That question seems unrelated to what you are building right now. If you'd like to explore something else, you can pause this project, or we can focus on finishing this step first.`
     } else if (isUnclearOrIncomplete) {
@@ -676,7 +719,9 @@ export function interpretAssistantRequest(
       directAnswer = `Here is how to do Step ${stepNum} ("${stepTitle}") easily:\n1. Focus on: ${targetStep?.action || "preparing your materials on a flat surface"}.\n2. Alternative: ${targetStep?.alternative || "Take your time; try with scrap cardboard or paper first."}`
     } else {
       // General material or step assistance
-      const stepAlt = targetStep?.alternative || "clean plastic bottles, cardboard packaging, and scrap cloth"
+      const stepAlt =
+        targetStep?.alternative ||
+        "clean plastic bottles, cardboard packaging, and scrap cloth"
       directAnswer = `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": If you are missing any material, you can use home alternatives like ${stepAlt}. All activities in EMD are designed to work with everyday scrap items.`
     }
 
@@ -699,9 +744,14 @@ export function interpretAssistantRequest(
       response: {
         directAnswer,
         whyItFits: `Grounds your question directly in Step ${stepNum} of "${actTitle}".`,
-        whatIsNeeded: targetStep?.materials ? `Step materials: ${targetStep.materials}` : undefined,
-        timeAndCost: targetStep?.time ? `Estimated step time: ${targetStep.time}` : undefined,
-        nextActionPrompt: "Would you like more tips on this step, or are you ready to continue?",
+        whatIsNeeded: targetStep?.materials
+          ? `Step materials: ${targetStep.materials}`
+          : undefined,
+        timeAndCost: targetStep?.time
+          ? `Estimated step time: ${targetStep.time}`
+          : undefined,
+        nextActionPrompt:
+          "Would you like more tips on this step, or are you ready to continue?",
       },
     }
   }
@@ -1168,7 +1218,8 @@ export function interpretAssistantRequest(
           whyItFits:
             "Activities are designed around reused household materials and scrap items.",
           timeAndCost: "Using home materials",
-          nextActionPrompt: "Would you like to explore activities using items you have?",
+          nextActionPrompt:
+            "Would you like to explore activities using items you have?",
         },
       }
     }
