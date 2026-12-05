@@ -20,7 +20,7 @@ const VALID_ACTION_TYPES: CompanionActionType[] = [
  */
 export function validateRequestBody(
   body: any,
-): { valid: true request: CompanionAIRequest } | {
+): { valid: true; request: CompanionAIRequest } | {
   valid: false
   error: string
 } {
@@ -50,11 +50,25 @@ export function validateRequestBody(
       ? {
           time: String(body.situation.time || ""),
           budget: String(body.situation.budget || ""),
+          devices: body.situation.devices
+            ? String(body.situation.devices)
+            : "",
           tools: String(body.situation.tools || ""),
+          resources: Array.isArray(body.situation.resources)
+            ? body.situation.resources.map(String).slice(0, 10)
+            : [],
           internet: String(body.situation.internet || ""),
           place: String(body.situation.place || ""),
         }
-      : { time: "", budget: "", tools: "", internet: "", place: "" }
+      : {
+          time: "",
+          budget: "",
+          devices: "",
+          tools: "",
+          resources: [],
+          internet: "",
+          place: "",
+        }
 
   const selectedInterests = Array.isArray(body.selectedInterests)
     ? body.selectedInterests.map(String).slice(0, 10)
@@ -187,7 +201,10 @@ CORE PRINCIPLES & GUIDELINES:
    - When users combine two or more interests (e.g. "coding and guitar", "volleyball and guitar", "sewing and business"):
      * Synthesize a meaningful, creative project (e.g. coding + guitar -> sound physics / frequency exploration; volleyball + guitar -> rhythm training tool or DIY musical instrument made from scrap; sewing + business -> upcycled cloth produce bags).
 
-4. GROUNDING IN RURAL REALITY:
+4. EXPLORATION PARTNER & CIRCUMSTANCE ADAPTATION:
+   - You are a creative exploration companion, NOT a rigid teacher, job portal, or paid course platform.
+   - Keep INTERESTS (what the user enjoys), EXISTING ABILITIES (what they can already do), and SKILLS TO PRACTISE (what an experiment develops) strictly separate. Never claim the user already has a skill just because they like an interest.
+   - Adapt suggestions directly to the user's circumstances: if they only have a smartphone, suggest phone-friendly starts; if time is 10–15 min, suggest a small first step; if budget is free, use zero-cost household substitutes; if mostly offline, suggest offline-first steps.
    - Never assume professional labs, soldering irons, 3D printers, or expensive kits. Focus on repurposed materials, scrap cardboard, bottles, wire, rubber bands, and household items.
    - Do NOT invent external certifications, employment guarantees, job placements, or commercial prices.
 
@@ -258,7 +275,7 @@ export async function callGeminiCompanion(
   apiKey: string,
   modelName: string = "gemini-3.8-flash",
   timeoutMs: number = 15000,
-): Promise<{ success: true response: CompanionAIResponse } | {
+): Promise<{ success: true; response: CompanionAIResponse } | {
   success: false
   error: string
   status?: number
@@ -281,12 +298,16 @@ Step Action: "${request.activityContext.stepAction || ""}"
 Step Materials: "${request.activityContext.stepMaterials || ""}"`
     : ""
 
+  const resourcesSummary =
+    request.situation.resources && request.situation.resources.length > 0
+      ? request.situation.resources.join(", ")
+      : request.situation.tools || "Not specified"
   const userContextPrompt = `USER REQUEST: "${request.query}"
 Preferred Language: ${request.languagePreference} | Script: ${request.script}
 Current Screen: ${request.currentScreen}
-User Interests: ${request.selectedInterests.join(", ") || "None specified"}
-User Abilities: ${request.selectedAbilities.join(", ") || "None specified"}
-Situation: Time=${request.situation.time || "Not specified"}, Budget=${request.situation.budget || "Not specified"}, Tools=${request.situation.tools || "Not specified"}, Internet=${request.situation.internet || "Not specified"}, Place=${request.situation.place || "Not specified"}
+User Interests (what they enjoy): ${request.selectedInterests.join(", ") || "None specified"}
+User Existing Abilities (what they can already do): ${request.selectedAbilities.join(", ") || "None specified"}
+Situation: Time=${request.situation.time || "Not specified"}, Budget=${request.situation.budget || "Not specified"}, Device=${request.situation.devices || "Not specified"}, Resources=${resourcesSummary}, Internet=${request.situation.internet || "Not specified"}, Place=${request.situation.place || "Not specified"}
 ${activeProjDesc}${activityHelpDesc}`
 
   const userParts: any[] = [{ text: userContextPrompt }]
@@ -553,6 +574,20 @@ export function buildPredictableFallbackResponse(
   const q = request.query.toLowerCase()
   const act = request.activityContext
   const activeProj = request.activeProject
+
+  // Honest handling when an image was attached but vision AI is unavailable
+  if (request.imageAttachment) {
+    return {
+      kind: "CONVERSATIONAL_EXPLANATION",
+      directAnswer:
+        "Image analysis is temporarily unavailable, so I have not inspected your photo. Tell me in a few words what objects or materials you see, and I will suggest a realistic free experiment or adaptation.",
+      suggestedFollowUps: [
+        "I have cardboard, bottles, and tape.",
+        "I only have paper, pen, and a smartphone.",
+        "Suggest a 15-minute free experiment.",
+      ],
+    }
+  }
 
   // If in active project or step context
   if (act || activeProj) {

@@ -6,17 +6,21 @@ import { OptionGroup } from "@/components/ui/OptionGroup"
 import { Icon } from "@/components/ui/Icon"
 import { InterestVisual } from "@/components/ui/InterestVisual"
 import {
-  interests,
-  abilities,
+  broadInterestCategories,
+  everydayAbilityExamples,
+  circumstanceOptions,
   getDisplayInterestName,
   getDisplayAbilityName,
 } from "@/data/ideas"
 import { languages } from "@/screens/onboarding/BasicInfo"
+import { useTranslation } from "@/services/i18n"
 
 export function ProfileScreen() {
   const navigate = useNavigate()
+  const { t, isHindi } = useTranslation()
   const {
     profile,
+    updateProfile,
     selectedInterests,
     setSelectedInterests,
     selectedAbilities,
@@ -24,6 +28,7 @@ export function ProfileScreen() {
     toggleItem,
     situation,
     updateSituation,
+    toggleSituationResource,
     language,
     setLanguage,
     accessibility,
@@ -34,7 +39,7 @@ export function ProfileScreen() {
   } = useAppState()
 
   return (
-    <MainShell title="Profile" eyebrow="Preferences on this device">
+    <MainShell title={t("profile.title")} eyebrow={t("profile.eyebrow")}>
       {/* User Information Card */}
       <section className="rounded-[26px] border border-[#DEE7DD] bg-white p-5 shadow-[0_3px_14px_rgba(25,45,30,0.03)]">
         <div className="flex items-center justify-between">
@@ -43,8 +48,8 @@ export function ProfileScreen() {
               <Icon name="user" size={24} />
             </div>
             <div>
-              <p className="text-[11px] font-bold tracking-wider text-[#356B48] uppercase">
-                Your Profile
+              <p className="text-[11px] font-bold tracking-wider text-[#2E5E40] uppercase">
+                {t("profile.yourProfile")}
               </p>
               <h2 className="text-xl font-bold text-[#142318] leading-tight">
                 {profile.name ? profile.name : "Explorer"}
@@ -80,17 +85,25 @@ export function ProfileScreen() {
       {/* Interests Section */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-[#18261D]">Your interests</h3>
-          <span className="text-xs font-semibold text-[#4F7A5F]">
-            {selectedInterests.length} selected
-          </span>
+          <div>
+            <h3 className="text-base font-bold text-[#18261D]">
+              {t("profile.whatEnjoy")}
+            </h3>
+            <p className="text-xs text-[#6F8073]">
+              Interests & curiosities ({selectedInterests.length} selected)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/setup/interests")}
+            className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
+          >
+            Edit all
+          </button>
         </div>
-        <p className="mt-0.5 text-xs text-[#6F8073]">
-          Tap to add or remove interests.
-        </p>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
-          {interests.slice(0, 8).map((interest) => {
+          {broadInterestCategories.slice(0, 6).map((interest) => {
             const isSelected = selectedInterests.includes(interest)
             return (
               <ChoiceButton
@@ -108,97 +121,166 @@ export function ProfileScreen() {
         </div>
       </section>
 
-      {/* Abilities Section */}
+      {/* Abilities Section (Strictly separate from interests) */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-[#18261D]">
-            Everyday skills
-          </h3>
-          <span className="text-xs font-semibold text-[#4F7A5F]">
-            {selectedAbilities.length} selected
-          </span>
+          <div>
+            <h3 className="text-base font-bold text-[#18261D]">
+              {t("profile.whatCanDo")}
+            </h3>
+            <p className="text-xs text-[#6F8073]">
+              Existing abilities ({selectedAbilities.length} selected)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/setup/abilities")}
+            className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
+          >
+            Edit all
+          </button>
         </div>
-        <p className="mt-0.5 text-xs text-[#6F8073]">
-          Skills and strengths you feel comfortable using.
-        </p>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
-          {abilities.map((ability) => (
-            <ChoiceButton
-              key={ability}
-              selected={selectedAbilities.includes(ability)}
-              onClick={() =>
-                toggleItem(ability, selectedAbilities, setSelectedAbilities)
-              }
-            >
-              {getDisplayAbilityName(ability)}
-            </ChoiceButton>
-          ))}
+          {everydayAbilityExamples.slice(0, 6).map((ability) => {
+            const isSelected = selectedAbilities.includes(ability)
+            return (
+              <ChoiceButton
+                key={ability}
+                selected={isSelected}
+                icon={<InterestVisual name={ability} selected={isSelected} />}
+                onClick={() =>
+                  toggleItem(ability, selectedAbilities, setSelectedAbilities)
+                }
+              >
+                {getDisplayAbilityName(ability)}
+              </ChoiceButton>
+            )
+          })}
         </div>
       </section>
 
-      {/* Situation Preferences */}
+      {/* Personal Circumstances */}
       <section className="mt-5 space-y-3.5">
+        <div className="flex items-center justify-between px-1">
+          <h3 className="text-base font-bold text-[#18261D]">
+            {t("profile.circumstances")}
+          </h3>
+          <button
+            type="button"
+            onClick={() => navigate("/setup/circumstances")}
+            className="text-xs font-bold text-[#246B49] hover:underline cursor-pointer"
+          >
+            Edit all
+          </button>
+        </div>
         <OptionGroup
-          label="Time preference"
+          label="Available time"
           icon={<Icon name="clock" size={17} />}
-          options={["15–30 min", "About 1 hour", "A few hours", "Not sure"]}
+          options={circumstanceOptions.time}
           value={situation.time}
           onChange={(value) => updateSituation("time", value)}
         />
         <OptionGroup
-          label="Available materials"
-          icon={<Icon name="folder" size={17} />}
-          options={[
-            "Basic home items",
-            "Paper & stationery",
-            "Some tools",
-            "None available",
-          ]}
-          value={situation.tools}
-          onChange={(value) => updateSituation("tools", value)}
+          label="Budget"
+          icon={<Icon name="wallet" size={17} />}
+          options={circumstanceOptions.budget}
+          value={situation.budget}
+          onChange={(value) => updateSituation("budget", value)}
         />
+        <OptionGroup
+          label="Device access"
+          icon={<Icon name="sliders" size={17} />}
+          options={circumstanceOptions.devices}
+          value={situation.devices || ""}
+          onChange={(value) => updateSituation("devices", value)}
+        />
+        <OptionGroup
+          label="Internet"
+          icon={<Icon name="globe" size={17} />}
+          options={circumstanceOptions.internet}
+          value={situation.internet}
+          onChange={(value) => updateSituation("internet", value)}
+        />
+
+        <div className="rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#18261D]">
+            <Icon name="folder" size={17} />
+            <span>Resources available</span>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {circumstanceOptions.resources.map((res) => {
+              const selected = Boolean(situation.resources?.includes(res))
+              return (
+                <button
+                  key={res}
+                  type="button"
+                  onClick={() => toggleSituationResource(res)}
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    selected
+                      ? "border-[#246B49] bg-[#E6F2E9] text-[#1D5739]"
+                      : "border-[#DCE4DA] bg-[#FAFCF9] text-[#435548] hover:bg-[#EFF5EE]"
+                  }`}
+                >
+                  {res}
+                </button>
+              )
+            })}
+          </div>
+        </div>
       </section>
 
-      {/* Language Preference */}
+      {/* Language Preference (Instant English / Hindi switch) */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
-        <label
-          htmlFor="language"
-          className="flex items-center gap-2 text-sm font-bold text-[#18261D]"
-        >
+        <div className="flex items-center gap-2 text-sm font-bold text-[#18261D]">
           <Icon name="globe" size={17} />
-          <span>Language preference</span>
-        </label>
-        <select
-          id="language"
-          value={language}
-          onChange={(event) => setLanguage(event.target.value)}
-          className="field mt-2.5 text-sm font-medium"
-        >
-          {languages.map((lang) => (
-            <option key={lang} value={lang}>
-              {lang}
-            </option>
-          ))}
-        </select>
+          <span>{t("profile.languageLabel")}</span>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {[
+            { value: "English", label: "English" },
+            { value: "Hindi", label: "हिन्दी (Hindi)" },
+          ].map((opt) => {
+            const active =
+              opt.value === "Hindi" ? isHindi : !isHindi
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setLanguage(opt.value)
+                  updateProfile({ language: opt.value })
+                }}
+                className={`min-h-11 rounded-xl border px-3 text-xs font-bold transition cursor-pointer ${
+                  active
+                    ? "border-[#246B49] bg-[#E6F2E9] text-[#1C5538] shadow-2xs"
+                    : "border-[#DCE4DA] bg-[#FAFCF9] text-[#435548] hover:bg-[#EFF5EE]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            )
+          })}
+        </div>
       </section>
 
       {/* Accessibility & Privacy Toggles */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
         <div className="flex items-center gap-2 text-sm font-bold text-[#18261D]">
           <Icon name="sliders" size={17} />
-          <span>Device Settings</span>
+          <span>{t("profile.deviceSettings")}</span>
         </div>
 
         <div className="mt-2.5 divide-y divide-[#EDF2EB] text-xs">
           {[
-            ["largerText", "Larger text"],
-            ["reducedMotion", "Reduce motion"],
-            ["simpleLanguage", "Prefer simple language"],
+            ["largerText", t("profile.largerText")],
+            ["reducedMotion", t("profile.reducedMotion")],
+            ["simpleLanguage", t("profile.simpleLanguage")],
           ].map(([key, label]) => (
             <label
               key={key}
-              className="flex min-h-11 items-center justify-between py-2 text-[#35483B]"
+              className="flex min-h-11 items-center justify-between py-2 text-[#2A3B2F] cursor-pointer"
             >
               <span className="font-semibold">{label}</span>
               <input
@@ -214,10 +296,10 @@ export function ProfileScreen() {
               />
             </label>
           ))}
-          <div>
-            <label className="flex min-h-11 items-center justify-between py-2 text-[#35483B]">
+          <div className="pt-2">
+            <label className="flex min-h-11 items-center justify-between py-1 text-[#2A3B2F] cursor-pointer">
               <span className="font-semibold">
-                Save progress on this device
+                {t("profile.saveOnDevice")}
               </span>
               <input
                 type="checkbox"
@@ -231,12 +313,12 @@ export function ProfileScreen() {
                 className="size-4.5 rounded accent-[#246B49]"
               />
             </label>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-[#708275]">
-              Your profile, interests, and project steps are saved only in this
-              browser's local storage. No cloud account is required. Note:
-              Clearing browser history or browsing in private mode will reset
-              local progress.
-            </p>
+            <div className="mt-2 rounded-xl bg-[#F6FAF5] p-3 text-[11px] leading-relaxed text-[#425748]">
+              <p className="font-bold text-[#1F4A31]">
+                {t("profile.privacyTitle")}
+              </p>
+              <p className="mt-1">{t("profile.privacyBody")}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -270,7 +352,7 @@ export function ProfileScreen() {
       >
         <span className="flex items-center justify-center gap-1.5">
           <Icon name="trash" size={15} />
-          <span>Reset progress on this device</span>
+          <span>{t("profile.reset")}</span>
         </span>
       </button>
     </MainShell>

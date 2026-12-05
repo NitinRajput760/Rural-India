@@ -5,10 +5,12 @@ import { Icon } from "@/components/ui/Icon"
 import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { EMDLogo } from "@/components/ui/EMDLogo"
 import { WelcomeIllustration } from "@/components/ui/WarmIllustration"
+import { useTranslation } from "@/services/i18n"
 
 export function WelcomeScreen() {
   const navigate = useNavigate()
   const { profile } = useAppState()
+  const { t } = useTranslation()
 
   const enterApp = () => {
     window.localStorage.setItem("emd-entered", "true")
@@ -20,9 +22,9 @@ export function WelcomeScreen() {
     if (profile.hasCompletedOnboarding) {
       navigate("/home")
     } else if (profile.onboardingStep === 2) {
-      navigate("/journey/1")
+      navigate("/setup/interests")
     } else if (profile.onboardingStep === 3) {
-      navigate("/journey/2")
+      navigate("/setup/circumstances")
     } else if (profile.onboardingStep >= 4) {
       navigate("/onboarding/review")
     } else {
@@ -49,8 +51,8 @@ export function WelcomeScreen() {
         <div className="my-auto py-8 text-center">
           <WelcomeIllustration className="mb-6 mx-auto max-w-[280px]" />
 
-          <h1 className="text-[38px] font-bold leading-[1.1] tracking-[-.04em] text-[#142218]">
-            Start with what you have.
+          <h1 className="text-[34px] sm:text-[38px] font-bold leading-[1.12] tracking-[-.04em] text-[#142218]">
+            {t("welcome.headline")}
           </h1>
         </div>
 
@@ -58,10 +60,8 @@ export function WelcomeScreen() {
         <div className="space-y-3">
           <PrimaryButton onClick={handleStartOrResume}>
             {profile.hasCompletedOnboarding
-              ? "Continue exploring"
-              : profile.onboardingStep > 1
-                ? `Continue onboarding (Step ${profile.onboardingStep} of 4)`
-                : "Let's explore"}{" "}
+              ? t("welcome.continue")
+              : t("welcome.cta")}{" "}
             <Icon name="arrow" size={18} />
           </PrimaryButton>
 
@@ -69,9 +69,9 @@ export function WelcomeScreen() {
             <button
               type="button"
               onClick={enterApp}
-              className="rounded-xl py-2 px-4 text-center text-xs font-semibold text-[#2F6443] underline decoration-[#B9CEBF] underline-offset-4 transition-colors hover:text-[#18462D]"
+              className="rounded-xl py-2 px-4 text-center text-xs font-semibold text-[#26583A] underline decoration-[#B9CEBF] underline-offset-4 transition-colors hover:text-[#18462D] cursor-pointer"
             >
-              Browse as guest
+              {t("welcome.guest")}
             </button>
           </div>
         </div>

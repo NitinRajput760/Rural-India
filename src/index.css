@@ -43,9 +43,11 @@
   }
 
   button:focus-visible,
+  a:focus-visible,
   input:focus-visible,
-  textarea:focus-visible {
-    outline: 3px solid rgba(57, 118, 85, 0.28);
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #246b49;
     outline-offset: 2px;
   }
 
@@ -69,7 +71,7 @@
   }
 
   .field::placeholder {
-    color: #8a948c;
+    color: #606e63;
   }
 
   .field:focus {
@@ -108,5 +110,15 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }

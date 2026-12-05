@@ -86,7 +86,7 @@ export function ProfileReviewScreen() {
             </span>
             <button
               type="button"
-              onClick={() => navigate("/journey/1")}
+              onClick={() => navigate("/setup/interests")}
               className="rounded-lg px-2.5 py-1 text-xs font-bold text-[#246B49] hover:bg-[#EEF4ED]"
             >
               Edit
@@ -123,9 +123,18 @@ export function ProfileReviewScreen() {
           </div>
 
           <div className="mt-3.5 border-t border-[#EDF2EB] pt-3">
-            <span className="text-xs font-bold text-[#556758]">
-              Things You Can Do:
-            </span>
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#556758]">
+                Things You Can Already Do:
+              </span>
+              <button
+                type="button"
+                onClick={() => navigate("/setup/abilities")}
+                className="rounded-lg px-2 py-0.5 text-xs font-bold text-[#246B49] hover:bg-[#EEF4ED]"
+              >
+                Edit
+              </button>
+            </div>
             {selectedAbilities.length > 0 ? (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {selectedAbilities.map((ability) => (
@@ -156,7 +165,7 @@ export function ProfileReviewScreen() {
             </span>
             <button
               type="button"
-              onClick={() => navigate("/journey/2")}
+              onClick={() => navigate("/setup/circumstances")}
               className="rounded-lg px-2.5 py-1 text-xs font-bold text-[#246B49] hover:bg-[#EEF4ED]"
             >
               Edit
@@ -167,31 +176,33 @@ export function ProfileReviewScreen() {
             <div className="rounded-xl bg-[#F6FAF5] p-2.5">
               <span className="text-[#6D7F72]">Time:</span>
               <p className="font-bold text-[#1E2D22]">
-                {situation.time || "Not sure"}
+                {situation.time || "Optional"}
               </p>
             </div>
             <div className="rounded-xl bg-[#F6FAF5] p-2.5">
-              <span className="text-[#6D7F72]">Materials:</span>
+              <span className="text-[#6D7F72]">Budget:</span>
               <p className="font-bold text-[#1E2D22]">
-                {situation.tools || "Basic home items"}
+                {situation.budget || "Optional"}
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#F6FAF5] p-2.5">
+              <span className="text-[#6D7F72]">Devices:</span>
+              <p className="font-bold text-[#1E2D22]">
+                {situation.devices || "Optional"}
               </p>
             </div>
             <div className="rounded-xl bg-[#F6FAF5] p-2.5">
               <span className="text-[#6D7F72]">Internet:</span>
               <p className="font-bold text-[#1E2D22]">
-                {situation.internet || "Not sure"}
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#F6FAF5] p-2.5">
-              <span className="text-[#6D7F72]">Location:</span>
-              <p className="font-bold text-[#1E2D22]">
-                {situation.place || "At home"}
+                {situation.internet || "Optional"}
               </p>
             </div>
             <div className="col-span-2 rounded-xl bg-[#F6FAF5] p-2.5">
-              <span className="text-[#6D7F72]">Help:</span>
+              <span className="text-[#6D7F72]">Resources:</span>
               <p className="font-bold text-[#1E2D22]">
-                {situation.help || "Self / None"}
+                {situation.resources && situation.resources.length > 0
+                  ? situation.resources.join(", ")
+                  : situation.tools || "Optional"}
               </p>
             </div>
           </div>

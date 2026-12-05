@@ -1,6 +1,69 @@
 import type { Idea, PlanStep } from "@/types"
 import { combinationIdeas } from "./combinationIdeas"
 
+export const broadInterestCategories = [
+  "Music and performing arts",
+  "Sports and physical activities",
+  "Art, drawing and design",
+  "Technology and coding",
+  "Gaming and digital creativity",
+  "Making, building and repairing",
+  "Nature and outdoor activities",
+  "Communication and storytelling",
+  "Business and entrepreneurship",
+  "Other interests",
+]
+
+export const everydayAbilityExamples = [
+  "Playing an instrument",
+  "Singing or dancing",
+  "Video editing",
+  "Drawing",
+  "Explaining things to others",
+  "Problem-solving",
+  "Organising activities",
+  "Using digital tools",
+  "Working with hands",
+  "Sports and physical coordination",
+  "Writing and communication",
+]
+
+export const circumstanceOptions = {
+  time: [
+    "10–15 minutes",
+    "30 minutes",
+    "1 hour",
+    "A few hours per week",
+    "Flexible / varies",
+  ],
+  budget: [
+    "Prefer completely free activities",
+    "Very limited budget",
+    "Small budget available",
+    "Flexible",
+  ],
+  devices: [
+    "Smartphone",
+    "Computer or laptop",
+    "Tablet",
+    "Shared device",
+    "No personal digital device",
+  ],
+  internet: [
+    "Reliable internet",
+    "Limited or slow internet",
+    "Occasional access",
+    "Mostly offline",
+  ],
+  resources: [
+    "Basic household materials",
+    "Tools and equipment",
+    "Creative materials",
+    "Access to a workspace",
+    "Local people or places to learn from",
+  ],
+}
+
 export const interests = [
   "Sports",
   "Singing & music",

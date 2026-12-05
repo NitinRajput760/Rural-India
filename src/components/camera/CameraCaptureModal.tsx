@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { Icon } from "@/components/ui/Icon"
+import { useTranslation } from "@/services/i18n"
 import type { ImageAttachment } from "@/types"
 
 interface CameraCaptureModalProps {
@@ -17,11 +18,13 @@ export function CameraCaptureModal({
   activityTitle,
   stepTitle,
 }: CameraCaptureModalProps) {
+  const { t } = useTranslation()
   const [stream, setStream] = useState<MediaStream | null>(null)
   const [isCameraActive, setIsCameraActive] = useState(false)
   const [cameraError, setCameraError] = useState<string | null>(null)
   const [previewAttachment, setPreviewAttachment] =
     useState<ImageAttachment | null>(null)
+  const [hasConsent, setHasConsent] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
 
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -38,6 +41,7 @@ export function CameraCaptureModal({
     if (!isOpen) {
       stopCamera()
       setPreviewAttachment(null)
+      setHasConsent(false)
       setCameraError(null)
       setIsProcessing(false)
     }
@@ -249,8 +253,15 @@ export function CameraCaptureModal({
 
   const handleRetake = () => {
     setPreviewAttachment(null)
+    setHasConsent(false)
     setCameraError(null)
     startCamera()
+  }
+
+  const handleRemovePreview = () => {
+    setPreviewAttachment(null)
+    setHasConsent(false)
+    setCameraError(null)
   }
 
   if (!isOpen) return null
@@ -350,7 +361,7 @@ export function CameraCaptureModal({
           </div>
         )}
 
-        {/* Image Preview Mode */}
+            {/* Image Preview Mode */}
         {previewAttachment && (
           <div className="mt-4">
             <div className="relative overflow-hidden rounded-2xl border border-[#D5E1D3] bg-black/5 shadow-inner">
@@ -359,39 +370,58 @@ export function CameraCaptureModal({
                 alt="Captured preview"
                 className="max-h-72 w-full object-contain"
               />
+              <button
+                type="button"
+                onClick={handleRemovePreview}
+                aria-label={t("camera.remove")}
+                className="absolute top-2.5 right-2.5 rounded-full bg-black/70 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-xs hover:bg-black/85 cursor-pointer"
+              >
+                {t("camera.remove")}
+              </button>
             </div>
 
-            <p className="mt-2 text-center text-[11px] text-[#697C6F]">
-              Ready to send with your current activity step
-            </p>
+            {/* Explicit Consent Before Sending */}
+            <label className="mt-3 flex items-start gap-2.5 rounded-2xl border border-[#D5E2D7] bg-white p-3 text-xs leading-relaxed text-[#2C4736] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={hasConsent}
+                onChange={(e) => setHasConsent(e.target.checked)}
+                className="mt-0.5 size-4.5 shrink-0 rounded accent-[#246B49]"
+              />
+              <span>{t("camera.consentLabel")}</span>
+            </label>
 
-            {/* Three Actions: Retake, Choose Another, Ask Companion */}
-            <div className="mt-4 space-y-2.5">
+            {/* Actions: Use Photo (Requires Consent), Retake, Choose File */}
+            <div className="mt-3 space-y-2.5">
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#246B49] px-4 font-bold text-white shadow-[0_4px_14px_rgba(36,107,73,0.22)] transition hover:bg-[#1B553A] active:scale-[.99]"
+                disabled={!hasConsent}
+                className="flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#246B49] px-4 font-bold text-white shadow-[0_4px_14px_rgba(36,107,73,0.22)] transition hover:bg-[#1B553A] active:scale-[.99] disabled:opacity-45 cursor-pointer"
               >
                 <Icon name="spark" size={17} />
-                <span>Ask Companion</span>
+                <span>{t("camera.usePhoto")}</span>
               </button>
 
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#DCE4DA] bg-white text-xs font-bold text-[#35483B] hover:bg-[#F2F6F1]"
+                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#DCE4DA] bg-white text-xs font-bold text-[#35483B] hover:bg-[#F2F6F1] cursor-pointer"
                 >
                   <Icon name="camera" size={14} />
-                  <span>Retake</span>
+                  <span>{t("camera.retake")}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#DCE4DA] bg-white text-xs font-bold text-[#35483B] hover:bg-[#F2F6F1]"
+                  onClick={() => {
+                    setHasConsent(false)
+                    fileInputRef.current?.click()
+                  }}
+                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#DCE4DA] bg-white text-xs font-bold text-[#35483B] hover:bg-[#F2F6F1] cursor-pointer"
                 >
                   <Icon name="folder" size={14} />
-                  <span>Choose file</span>
+                  <span>{t("camera.chooseFile")}</span>
                 </button>
               </div>
             </div>

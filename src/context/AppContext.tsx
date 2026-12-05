@@ -91,6 +91,7 @@ export interface AppState {
   // Situation
   situation: UserSituation
   updateSituation: (key: keyof UserSituation, value: string) => void
+  toggleSituationResource: (resource: string) => void
 
   // Multi-Project Management
   projects: Record<string, UserProject>
@@ -862,6 +863,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [],
   )
 
+  const toggleSituationResource = useCallback((resource: string) => {
+    setSituation((current) => {
+      const prev = current.resources || []
+      const nextResources = prev.includes(resource)
+        ? prev.filter((item) => item !== resource)
+        : [...prev, resource]
+
+      // Keep legacy `tools` summary synced for existing recommendation engine compatibility
+      let derivedTools = current.tools
+      if (nextResources.includes("Tools and equipment")) {
+        derivedTools = "Some tools"
+      } else if (nextResources.includes("Creative materials")) {
+        derivedTools = "Paper & stationery"
+      } else if (nextResources.includes("Basic household materials")) {
+        derivedTools = "Basic home items"
+      } else if (nextResources.length === 0) {
+        derivedTools = ""
+      }
+
+      return {
+        ...current,
+        resources: nextResources,
+        tools: derivedTools,
+      }
+    })
+  }, [])
+
   const updateReflection = useCallback(
     (key: keyof UserReflections, value: string) => {
       setReflections((current) => {
@@ -1111,6 +1139,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             cleanText,
             effectiveContext,
             projects,
+            Boolean(attachment),
           )
 
           assistantMsg = {
@@ -1135,6 +1164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           cleanText,
           effectiveContext,
           projects,
+          Boolean(attachment),
         )
 
         assistantMsg = {
@@ -1274,7 +1304,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const ideaId = action.payload?.ideaId
           const match = allIdeas.find((i) => i.id === ideaId)
           if (match) {
-            openIdea(match)
+            setSelectedIdea(match)
           }
           return true
         }
@@ -1352,8 +1382,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const openAssistant = useCallback(() => setIsAssistantOpen(true), [])
   const closeAssistant = useCallback(() => {
     setIsAssistantOpen(false)
-    setStagedAttachment(null)
-    setStagedActivityContext(null)
   }, [])
 
   const openCameraHelp = useCallback(
@@ -1402,6 +1430,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setAbilityNote,
     situation,
     updateSituation,
+    toggleSituationResource,
     projects,
     activeProjectId,
     activeProject,

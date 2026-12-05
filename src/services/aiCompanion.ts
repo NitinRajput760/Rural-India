@@ -54,7 +54,9 @@ export function buildCompanionAIRequest(
   const situation = {
     time: context.userProfile?.situation.time || "",
     budget: context.userProfile?.situation.budget || "",
+    devices: context.userProfile?.situation.devices || "",
     tools: context.userProfile?.situation.tools || "",
+    resources: context.userProfile?.situation.resources || [],
     internet: context.userProfile?.situation.internet || "",
     place: context.userProfile?.situation.place || "",
   }
@@ -310,6 +312,14 @@ export async function sendCompanionAIQuery(
     }
 
     const aiResponse: CompanionAIResponse = data.data
+    if (data.isFallback) {
+      return {
+        success: false,
+        source: "basic",
+        error: "AI service temporarily unavailable; using basic helper.",
+      }
+    }
+
     const validatedAction = validateProposedAction(
       aiResponse.proposedAction,
       projects,

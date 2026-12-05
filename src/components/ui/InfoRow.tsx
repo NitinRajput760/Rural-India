@@ -1,10 +1,11 @@
 import { Icon } from "@/components/ui/Icon"
+import type { IconName } from "@/types"
 
 export function InfoRow({
   icon,
   label,
 }: {
-  icon: "clock" | "wallet" | "pin" | "folder"
+  icon: IconName
   label: string
 }) {
   return (

@@ -5,11 +5,12 @@ import { ScreenShell } from "@/components/layout/ScreenShell"
 import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
 import { Icon } from "@/components/ui/Icon"
-import { ideas } from "@/data/ideas"
+import { useTranslation } from "@/services/i18n"
 
 export function MakePlanScreen() {
   const { ideaId } = useParams<{ ideaId: string }>()
   const navigate = useNavigate()
+  const { t, localizeIdea } = useTranslation()
   const {
     plan,
     simplified,
@@ -20,7 +21,8 @@ export function MakePlanScreen() {
     getIdea,
   } = useAppState()
 
-  const currentIdea = (ideaId ? getIdea(ideaId) : undefined) || selectedIdea
+  const rawIdea = (ideaId ? getIdea(ideaId) : undefined) || selectedIdea
+  const currentIdea = localizeIdea(rawIdea)
   const [editingStep, setEditingStep] = useState<number | null>(null)
   const [saved, setSaved] = useState(false)
 
@@ -58,14 +60,13 @@ export function MakePlanScreen() {
 
   return (
     <ScreenShell
-      step={5}
-      eyebrow="Small steps"
-      title="See the steps"
+      step={2}
+      maxSteps={4}
+      eyebrow={t("plan.eyebrow")}
+      title={`${t("plan.title")}: ${currentIdea.title}`}
       onBack={() => navigate(`/journey/4/${currentIdea.id}`)}
     >
-      <p className="mt-3 leading-6 text-[#5D685F]">
-        Change any step to make this work with what you have.
-      </p>
+      <p className="mt-3 leading-6 text-[#5D685F]">{t("plan.subtitle")}</p>
       <div className="mt-7 space-y-4">
         {visiblePlan.map((step, index) => (
           <article
@@ -86,7 +87,7 @@ export function MakePlanScreen() {
                     }
                     className="min-h-10 shrink-0 px-2 text-sm font-semibold text-[#397655]"
                   >
-                    {editingStep === index ? "Done" : "Edit"}
+                    {editingStep === index ? t("plan.done") : t("plan.edit")}
                   </button>
                 </div>
                 {editingStep === index ? (
@@ -109,26 +110,26 @@ export function MakePlanScreen() {
             <dl className="mt-4 space-y-2 border-t border-[#ECEDE8] pt-4 text-sm">
               <div className="flex gap-2">
                 <dt className="w-20 shrink-0 font-semibold text-[#303D34]">
-                  Materials
+                  {t("plan.materials")}
                 </dt>
                 <dd className="text-[#667068]">{step.materials}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="w-20 shrink-0 font-semibold text-[#303D34]">
-                  Time
+                  {t("plan.time")}
                 </dt>
                 <dd className="text-[#667068]">{step.time}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="w-20 shrink-0 font-semibold text-[#303D34]">
-                  If missing
+                  {t("plan.ifMissing")}
                 </dt>
                 <dd className="text-[#667068]">{step.alternative}</dd>
               </div>
               {step.safetyWarning && (
                 <div className="flex gap-2 rounded-xl border border-[#F59E0B]/30 bg-[#FFFBEB] p-2 text-xs text-[#92400E]">
                   <dt className="w-20 shrink-0 font-bold text-[#B45309]">
-                    ⚠️ Safety
+                    ⚠️ {t("plan.safety")}
                   </dt>
                   <dd className="leading-relaxed">{step.safetyWarning}</dd>
                 </div>
@@ -140,21 +141,21 @@ export function MakePlanScreen() {
       <button
         type="button"
         onClick={handleToggleSimplified}
-        className="mt-4 min-h-13 w-full rounded-2xl border border-dashed border-[#89A291] bg-[#F5F8F4] px-4 font-semibold text-[#356447]"
+        className="mt-4 min-h-13 w-full rounded-2xl border border-dashed border-[#89A291] bg-[#F5F8F4] px-4 font-semibold text-[#356447] cursor-pointer"
       >
-        {simplified ? "Show full plan" : "Simplify into fewer steps"}
+        {simplified ? t("plan.showFull") : t("plan.simplify")}
       </button>
       {simplified && (
         <p className="mt-2 text-center text-sm text-[#667068]">
-          The plan now focuses on two starter steps.
+          {t("plan.simplifiedNote")}
         </p>
       )}
       <div className="mt-8 space-y-3">
         <SecondaryButton onClick={handleSavePlan}>
-          {saved ? "Plan saved on this device" : "Save plan"}
+          {saved ? t("plan.planSaved") : t("plan.savePlan")}
         </SecondaryButton>
         <PrimaryButton onClick={() => navigate(`/journey/6/${currentIdea.id}`)}>
-          Start trying <Icon name="arrow" />
+          {t("plan.startTrying")} <Icon name="arrow" />
         </PrimaryButton>
       </div>
     </ScreenShell>

@@ -1,4 +1,4 @@
-export type MainDestination = "home" | "discover" | "ai" | "saved" | "profile"
+export type MainDestination = "home" | "explore" | "projects" | "profile"
 
 export type IconName = "arrow" | "back" | "check" | "clock" | "wallet" | "pin" | "spark" | "pause" | "help" | "home" | "search" | "chat" | "bookmark" | "user" | "folder" | "trash" | "sliders" | "globe" | "access" | "lock" | "send" | "camera"
 
@@ -142,7 +142,9 @@ export interface UserRecommendationProfile {
 export interface UserSituation {
   time: string
   budget: string
+  devices?: string
   tools: string
+  resources?: string[]
   internet: string
   place: string
   help: string
@@ -256,7 +258,7 @@ export interface CompanionActionPayload {
   stepIndex?: number
   screenPath?: string
   simplify?: boolean
-  adaptations?: Array<{ stepIndex: number newAction: string }>
+  adaptations?: Array<{ stepIndex: number; newAction: string }>
   clarificationTopic?: "budget" | "interests" | "time" | "general"
   generatedActivity?: GeneratedActivity
 }
@@ -296,7 +298,9 @@ export interface CompanionAIRequest {
   situation: {
     time: string
     budget: string
+    devices?: string
     tools: string
+    resources?: string[]
     internet: string
     place: string
   }

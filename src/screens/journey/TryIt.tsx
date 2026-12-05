@@ -9,6 +9,7 @@ import { CameraCaptureModal } from "@/components/camera/CameraCaptureModal"
 import { VideoCard } from "@/components/video/VideoCard"
 import { VideoLearningModal } from "@/components/video/VideoLearningModal"
 import { getVideosForActivity } from "@/services/videoService"
+import { useTranslation } from "@/services/i18n"
 import type {
   ImageAttachment,
   ActivityHelpContext,
@@ -18,6 +19,7 @@ import type {
 export function TryItScreen() {
   const { ideaId } = useParams<{ ideaId: string }>()
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const {
     simplified,
     plan,
@@ -135,16 +137,20 @@ export function TryItScreen() {
 
   return (
     <ScreenShell
-      step={6}
-      eyebrow="One thing at a time"
-      title="Try it"
+      step={3}
+      maxSteps={4}
+      eyebrow={t("try.eyebrow")}
+      title={t("try.title")}
       onBack={handleBack}
     >
       <div className="mt-5 flex items-center justify-between text-sm text-[#667068]">
         <span>
-          Step {Math.min(currentStep + 1, totalSteps)} of {totalSteps}
+          {t("shell.stepOf", {
+            step: Math.min(currentStep + 1, totalSteps),
+            max: totalSteps,
+          })}
         </span>
-        <span>You set the pace</span>
+        <span>{t("try.pace")}</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#E1E6DF]">
         <div
@@ -156,7 +162,7 @@ export function TryItScreen() {
       </div>
       <article className="mt-6 rounded-[26px] border border-[#DCE3DB] bg-white p-6 shadow-[0_8px_28px_rgba(42,62,48,.07)]">
         <span className="text-xs font-bold tracking-[.13em] text-[#4B785E] uppercase">
-          Current step
+          {t("try.currentStep")}
         </span>
         <h2 className="mt-3 text-2xl font-bold tracking-[-.025em]">
           {activeStep.title}
@@ -169,7 +175,7 @@ export function TryItScreen() {
               ⚠️
             </span>
             <div>
-              <span className="font-bold">Safety Note: </span>
+              <span className="font-bold">{t("try.safetyNote")} </span>
               {activeStep.safetyWarning}
             </div>
           </div>
@@ -177,11 +183,11 @@ export function TryItScreen() {
 
         <div className="mt-5 space-y-2 rounded-2xl bg-[#F5F7F2] p-4 text-sm">
           <p>
-            <span className="font-bold">You may need: </span>
+            <span className="font-bold">{t("try.mayNeed")} </span>
             {activeStep.materials}
           </p>
           <p>
-            <span className="font-bold">Example time: </span>
+            <span className="font-bold">{t("try.exampleTime")} </span>
             {activeStep.time}
           </p>
         </div>
@@ -226,17 +232,17 @@ export function TryItScreen() {
           }}
         >
           <Icon name="check" />
-          {isLastStep ? "I tried this step" : "Mark complete & continue"}
+          {isLastStep ? t("try.triedStep") : t("try.markComplete")}
         </PrimaryButton>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button
           type="button"
           onClick={() => setIsCameraModalOpen(true)}
-          className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#246B49] bg-[#F1F7F3] px-4 py-3 text-sm font-bold text-[#1C593C] shadow-xs transition hover:bg-[#E3EFE6] active:scale-[0.99]"
+          className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#246B49] bg-[#F1F7F3] px-4 py-3 text-sm font-bold text-[#1C593C] shadow-xs transition hover:bg-[#E3EFE6] active:scale-[0.99] cursor-pointer"
         >
           <Icon name="camera" size={18} />
-          <span>Ask with Photo</span>
+          <span>{t("try.askPhoto")}</span>
         </button>
         <button
           type="button"
@@ -244,7 +250,7 @@ export function TryItScreen() {
           className="support-button"
         >
           <Icon name="pause" size={18} />
-          {projectPaused ? "Resume" : "Pause"}
+          {projectPaused ? t("projects.resume") : t("projects.pause")}
         </button>
         <button
           type="button"
@@ -255,7 +261,7 @@ export function TryItScreen() {
           }
           className="support-button"
         >
-          <Icon name="help" size={18} /> Ask for help
+          <Icon name="help" size={18} /> {t("try.askHelp")}
         </button>
         <button
           type="button"
@@ -264,7 +270,7 @@ export function TryItScreen() {
           }
           className="support-button col-span-2"
         >
-          Alternative option
+          {t("try.alternative")}
         </button>
       </div>
       {tryMessage && (
@@ -282,8 +288,8 @@ export function TryItScreen() {
           </button>
         </div>
       )}
-      <p className="mt-5 text-center text-xs text-[#7A847D]">
-        Mark step complete after trying it in the real world.
+      <p className="mt-5 text-center text-xs text-[#55675A]">
+        {t("try.footerHint")}
       </p>
 
       {/* Camera Capture Modal */}

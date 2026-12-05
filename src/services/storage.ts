@@ -59,7 +59,9 @@ export function getSafeDefaultData(): StoredAppData {
     situation: {
       time: "",
       budget: "",
+      devices: "",
       tools: "",
+      resources: [],
       internet: "",
       place: "",
       help: "",
@@ -180,7 +182,14 @@ export function validateAndMigrateData(raw: unknown): StoredAppData {
   const situation: UserSituation = {
     time: typeof rawSituation.time === "string" ? rawSituation.time : "",
     budget: typeof rawSituation.budget === "string" ? rawSituation.budget : "",
+    devices:
+      typeof rawSituation.devices === "string" ? rawSituation.devices : "",
     tools: typeof rawSituation.tools === "string" ? rawSituation.tools : "",
+    resources: Array.isArray(rawSituation.resources)
+      ? rawSituation.resources.filter(
+          (item): item is string => typeof item === "string",
+        )
+      : [],
     internet:
       typeof rawSituation.internet === "string" ? rawSituation.internet : "",
     place: typeof rawSituation.place === "string" ? rawSituation.place : "",
@@ -723,7 +732,11 @@ export function buildRecommendationProfile(
   // Find sample matched activity IDs based on available time & budget
   const sampleMatchedIdeaIds = ideas
     .filter((idea) => {
-      if (data.situation.budget === "Free only" && !/free/i.test(idea.cost)) {
+      if (
+        /free/i.test(data.situation.budget) &&
+        !/free/i.test(idea.cost) &&
+        idea.costCategory !== "FREE_TO_START"
+      ) {
         return false
       }
       return true

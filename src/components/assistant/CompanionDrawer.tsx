@@ -4,20 +4,41 @@ import { useAppState } from "@/context/AppContext"
 import { Icon } from "@/components/ui/Icon"
 import { ideas } from "@/data/ideas"
 import { getContextualPrompts } from "@/services/assistant"
+import { getIdeaCircumstanceFit } from "@/services/adaptability"
+import { useTranslation } from "@/services/i18n"
 import { CameraCaptureModal } from "@/components/camera/CameraCaptureModal"
 import type { AssistantContext } from "@/types"
 
 interface CompanionDrawerProps {
   isModal?: boolean
   onClose?: () => void
+  onBack?: () => void
+  contextPath?: string
 }
 
 export function CompanionDrawer({
-  isModal = true,
+  isModal = false,
   onClose,
+  onBack,
+  contextPath,
 }: CompanionDrawerProps) {
   const navigate = useNavigate()
   const location = useLocation()
+  const { t, lang, localizeIdea } = useTranslation()
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== "undefined" ? navigator.onLine : true,
+  )
+
+  useEffect(() => {
+    const onOffline = () => setIsOnline(false)
+    const onOnline = () => setIsOnline(true)
+    window.addEventListener("offline", onOffline)
+    window.addEventListener("online", onOnline)
+    return () => {
+      window.removeEventListener("offline", onOffline)
+      window.removeEventListener("online", onOnline)
+    }
+  }, [])
   const {
     conversations,
     activeConversationId,
@@ -39,7 +60,10 @@ export function CompanionDrawer({
     activeProjectId,
     projects,
     completedProjectIds,
-    openIdea,
+    setSelectedIdea,
+    startOrResumeProject,
+    toggleSavedIdea,
+    allIdeas,
     executeCompanionAction,
     cancelCompanionAction,
   } = useAppState()
@@ -49,10 +73,12 @@ export function CompanionDrawer({
   const [isCameraModalOpen, setIsCameraModalOpen] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
+  const effectivePath = contextPath || location.pathname
+
   // Current screen context
   const currentContext: AssistantContext = useMemo(
     () => ({
-      currentScreen: location.pathname,
+      currentScreen: effectivePath,
       userProfile: {
         name: profile.name,
         language: profile.language,
@@ -65,7 +91,7 @@ export function CompanionDrawer({
       completedProjectsCount: completedProjectIds.length,
     }),
     [
-      location.pathname,
+      effectivePath,
       profile.name,
       selectedInterests,
       selectedAbilities,
@@ -121,12 +147,23 @@ export function CompanionDrawer({
   }
 
   const handleOpenActivity = (ideaId: string) => {
-    const match = ideas.find((i) => i.id === ideaId)
+    const pool = allIdeas.length > 0 ? allIdeas : ideas
+    const match = pool.find((i) => i.id === ideaId)
     if (match) {
-      openIdea(match)
+      setSelectedIdea(match)
       if (onClose) onClose()
       navigate(`/journey/4/${match.id}`)
     }
+  }
+
+  const handleAddOrContinueProject = (ideaId: string) => {
+    const pool = allIdeas.length > 0 ? allIdeas : ideas
+    const match = pool.find((i) => i.id === ideaId)
+    if (!match) return
+    const existing = projects[ideaId]
+    startOrResumeProject(match)
+    if (onClose) onClose()
+    navigate(existing ? `/journey/6/${match.id}` : `/journey/5/${match.id}`)
   }
 
   const handleExecuteAction = async (
@@ -162,16 +199,98 @@ export function CompanionDrawer({
 
   // Friendly human screen name
   const screenName = useMemo(() => {
-    const p = location.pathname
+    const p = effectivePath
     if (p.includes("/journey/5")) return "Make a Plan"
     if (p.includes("/journey/6")) return "Try It"
     if (p.includes("/journey/4")) return "Activity Details"
-    if (p.includes("/projects")) return "My Projects"
-    if (p.includes("/discover")) return "Discover"
+    if (p.includes("/journey/7")) return "Reflect"
+    if (p.includes("/projects")) return "Projects"
+    if (p.includes("/explore") || p.includes("/discover")) return "Explore"
     if (p.includes("/saved")) return "Saved Works"
     if (p.includes("/profile")) return "Profile"
     return "Home"
-  }, [location.pathname])
+  }, [effectivePath])
+
+  const activeProj = activeProjectId ? projects[activeProjectId] || null : null
+
+  const starterActions: Array<{
+    id: string
+    title: string
+    subtitle: string
+    icon: import("@/types").IconName
+    accent: string
+    onClick: () => void
+  }> = [
+    {
+      id: "discover-try",
+      title: "Discover something I could try",
+      subtitle: "Find a realistic, low-cost experiment to explore",
+      icon: "spark",
+      accent: "bg-[#E7F3EA] text-[#1F6442]",
+      onClick: () =>
+        handleSend(
+          "Suggest an interesting, low-cost activity I could try today based on my available time and tools.",
+        ),
+    },
+    {
+      id: "combine-interests",
+      title: "Connect two of my interests",
+      subtitle: "Remix what you enjoy into a new experiment",
+      icon: "sliders",
+      accent: "bg-[#EDF4FA] text-[#1D5A91]",
+      onClick: () =>
+        handleSend(
+          selectedInterests.length >= 2
+            ? `Connect ${selectedInterests.slice(0, 2).join(" and ")} into a playful experiment that fits my situation.`
+            : "Suggest a creative experiment that connects two different interests without assuming prior expertise.",
+        ),
+    },
+    {
+      id: "adapt-idea",
+      title: "Help me adapt an idea",
+      subtitle: "Adjust time, budget, device, or materials",
+      icon: "wallet",
+      accent: "bg-[#FEF5E6] text-[#8B5A19]",
+      onClick: () =>
+        handleSend(
+          `Help me adapt an activity to my current setup (Time: ${situation.time || "flexible"}, Budget: ${situation.budget || "free/low"}, Device: ${situation.devices || "smartphone"}, Internet: ${situation.internet || "limited"}).`,
+        ),
+    },
+    {
+      id: "what-i-have",
+      title: "What could I make with what I have?",
+      subtitle: "Start from everyday items around you",
+      icon: "folder",
+      accent: "bg-[#EBF2EA] text-[#2B5D3E]",
+      onClick: () =>
+        handleSend(
+          "What can I explore or make using everyday household items and zero budget?",
+        ),
+    },
+    {
+      id: "photo-make",
+      title: "Explore something using a photo",
+      subtitle: "Snap objects, tools or surroundings around you",
+      icon: "camera",
+      accent: "bg-[#F1ECFA] text-[#5B3B93]",
+      onClick: () => setIsCameraModalOpen(true),
+    },
+    {
+      id: "help-current",
+      title: "Help me with my current project",
+      subtitle: activeProj
+        ? `Continue "${activeProj.title}" or think through a step`
+        : `Get unstuck or decide what to try next (${screenName})`,
+      icon: "help",
+      accent: "bg-[#F3F6F2] text-[#355240]",
+      onClick: () =>
+        handleSend(
+          activeProj
+            ? `I am working on "${activeProj.title}" (Step ${activeProj.currentStep + 1} of ${activeProj.totalSteps}). Help me think through this step or try a simpler version.`
+            : `I came from ${screenName}. What is a gentle first experiment I can try right now?`,
+        ),
+    },
+  ]
 
   return (
     <div
@@ -180,10 +299,10 @@ export function CompanionDrawer({
           ? "absolute inset-x-0 bottom-0 z-50 w-full h-[88%] max-h-[88%] rounded-t-[28px] border-t border-[#D5DDD6] shadow-[0_-12px_40px_rgba(0,0,0,0.18)]"
           : "h-full w-full"
       }`}
-      role="dialog"
-      aria-label="Discovery Companion"
+      role={isModal ? "dialog" : undefined}
+      aria-label="Exploration Companion"
     >
-      {/* Drawer Drag handle for mobile */}
+      {/* Drawer Drag handle for mobile modal */}
       {isModal && (
         <div className="flex justify-center pt-2.5 pb-1">
           <div className="h-1.5 w-12 rounded-full bg-[#D1D8D2]" />
@@ -191,31 +310,38 @@ export function CompanionDrawer({
       )}
 
       {/* Header */}
-      <header className="flex items-center justify-between border-b border-[#E8EDE9] px-4 py-3">
-        <div className="flex items-center gap-2">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-[#246B49] text-white">
+      <header className="flex items-center justify-between border-b border-[#E7ECE4] bg-[#FAF7F0]/95 px-4 py-3 backdrop-blur-md">
+        <div className="flex min-w-0 items-center gap-2.5">
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Go back"
+              className="-ml-1 flex size-10 shrink-0 items-center justify-center rounded-2xl text-[#2F4234] transition-colors hover:bg-[#EAEFE8] active:scale-95 cursor-pointer"
+            >
+              <Icon name="back" size={20} />
+            </button>
+          )}
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#246B49] text-white shadow-2xs">
             <Icon name="spark" size={17} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-[#17231C]">Companion</h2>
-              <span className="rounded-full bg-[#EBF3ED] px-2 py-0.5 text-[10px] font-semibold text-[#296D4B]">
-                Rule-based
-              </span>
-            </div>
-            <p className="text-[11px] text-[#69786E]">
-              Assisting on: {screenName}
+          <div className="min-w-0">
+            <h1 className="truncate text-base font-bold text-[#142318]">
+              {t("companion.title")}
+            </h1>
+            <p className="truncate text-[11px] font-medium text-[#55675A]">
+              {t("companion.subtitle", { screen: screenName })}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() => setShowHistory((prev) => !prev)}
             aria-label="Toggle chat history"
             title="Chat history"
-            className={`flex size-9 items-center justify-center rounded-xl border text-xs font-semibold transition-colors ${
+            className={`flex size-9 items-center justify-center rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
               showHistory
                 ? "border-[#246B49] bg-[#EBF3ED] text-[#246B49]"
                 : "border-[#D7DFD8] bg-white text-[#556459] hover:bg-[#F2F6F3]"
@@ -232,7 +358,7 @@ export function CompanionDrawer({
             }}
             aria-label="Start new conversation"
             title="New conversation"
-            className="flex size-9 items-center justify-center rounded-xl border border-[#D7DFD8] bg-white text-[#556459] hover:bg-[#F2F6F3]"
+            className="flex size-9 items-center justify-center rounded-xl border border-[#D7DFD8] bg-white text-[#556459] hover:bg-[#F2F6F3] cursor-pointer"
           >
             <span className="text-base font-bold">+</span>
           </button>
@@ -242,7 +368,7 @@ export function CompanionDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close companion"
-              className="ml-1 flex size-9 items-center justify-center rounded-xl text-[#6B796F] hover:bg-[#EAEFEA]"
+              className="ml-1 flex size-9 items-center justify-center rounded-xl text-[#6B796F] hover:bg-[#EAEFEA] cursor-pointer"
             >
               ✕
             </button>
@@ -320,37 +446,69 @@ export function CompanionDrawer({
         /* Messages Thread */
         <div className="flex-1 overflow-y-auto px-4 py-4">
           {activeMessages.length === 0 ? (
-            /* Friendly Empty State */
-            <div className="py-6 text-center">
-              <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#E6F0E8] text-[#246B49]">
-                <Icon name="spark" size={26} />
-              </div>
-              <h3 className="mt-3 text-lg font-bold text-[#17231C]">
-                How can I help your journey?
-              </h3>
-              <p className="mx-auto mt-1 max-w-[280px] text-xs leading-5 text-[#5D6B61]">
-                Ask for suggestions, simplify steps, or explore ideas that match
-                what you have at home.
-              </p>
-
-              <div className="mt-6 text-left">
-                <p className="text-[11px] font-bold tracking-wider text-[#576A5D] uppercase">
-                  Suggested questions:
-                </p>
-                <div className="mt-2.5 space-y-2">
-                  {suggestedPrompts.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => handleSend(prompt)}
-                      className="flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#D9DFDA] bg-white px-3.5 py-2.5 text-left text-xs font-semibold text-[#2C4A38] shadow-[0_2px_6px_rgba(0,0,0,0.02)] transition-colors hover:bg-[#F4F8F5]"
-                    >
-                      <span>{prompt}</span>
-                      <Icon name="arrow" size={14} />
-                    </button>
-                  ))}
+            /* Creative Exploration Partner Empty State */
+            <div className="py-3">
+              <div className="rounded-[24px] border border-[#DFEAE0] bg-gradient-to-br from-[#EAF4EB] to-[#FAF7F0] p-4 shadow-2xs">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#246B49] text-white shadow-xs">
+                    <Icon name="spark" size={21} />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-bold text-[#142318]">
+                      {t("companion.heroTitle")}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#4B5F51]">
+                      {t("companion.heroSub")}
+                    </p>
+                  </div>
                 </div>
               </div>
+
+              <div className="mt-4 space-y-2.5">
+                {starterActions.map((action) => (
+                  <button
+                    key={action.id}
+                    type="button"
+                    onClick={action.onClick}
+                    className="flex w-full items-center gap-3 rounded-2xl border border-[#E1E9E0] bg-white p-3 text-left shadow-[0_2px_8px_rgba(20,40,25,0.02)] transition-all hover:border-[#BFD5C2] hover:bg-[#F7FBF7] active:scale-[.99] cursor-pointer"
+                  >
+                    <span
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${action.accent}`}
+                    >
+                      <Icon name={action.icon} size={18} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold text-[#17251C]">
+                        {action.title}
+                      </span>
+                      <span className="block truncate text-xs text-[#5E7063]">
+                        {action.subtitle}
+                      </span>
+                    </div>
+                    <Icon name="arrow" size={15} />
+                  </button>
+                ))}
+              </div>
+
+              {suggestedPrompts.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-[11px] font-bold tracking-wider text-[#5A6D60] uppercase">
+                    Quick sparks for {screenName}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {suggestedPrompts.slice(0, 3).map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => handleSend(prompt)}
+                        className="rounded-full border border-[#D4E0D6] bg-white px-3 py-1.5 text-xs font-medium text-[#2A543B] transition-colors hover:bg-[#EFF5F0] cursor-pointer"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             /* Message list */
@@ -600,10 +758,85 @@ export function CompanionDrawer({
                           </div>
                         )}
 
-                      {/* Direct Action Button (Standard actions) */}
+                      {/* Actionable Idea Card when Companion references a catalogue activity */}
+                      {(() => {
+                        const targetIdeaId =
+                          msg.relatedIdeaId || msg.action?.payload?.ideaId
+                        const pool = allIdeas.length > 0 ? allIdeas : ideas
+                        const rawMatched = targetIdeaId
+                          ? pool.find((i) => i.id === targetIdeaId)
+                          : undefined
+                        if (!rawMatched) return null
+                        const matchedIdea = localizeIdea(rawMatched)
+                        const isSaved = savedIdeaIds.includes(matchedIdea.id)
+                        const existingProj = projects[matchedIdea.id]
+                        const fit = getIdeaCircumstanceFit(
+                          rawMatched,
+                          situation,
+                          lang,
+                        )
+                        return (
+                          <div className="mt-3 rounded-2xl border border-[#DCE8DD] bg-[#F6FAF6] p-3 text-xs">
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <span className="text-[10px] font-bold tracking-wider text-[#2F6443] uppercase">
+                                  {matchedIdea.eyebrow}
+                                </span>
+                                <p className="font-bold text-[#142318]">
+                                  {matchedIdea.title}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => toggleSavedIdea(matchedIdea.id)}
+                                aria-label={
+                                  isSaved
+                                    ? `Remove ${matchedIdea.title} from saved`
+                                    : `Save ${matchedIdea.title} for later`
+                                }
+                                className={`rounded-lg px-2 py-1 text-[10px] font-bold cursor-pointer ${
+                                  isSaved
+                                    ? "bg-[#E0EFE3] text-[#1E5638]"
+                                    : "bg-white text-[#526658] border border-[#DCE4DA]"
+                                }`}
+                              >
+                                {isSaved ? "Saved ✓" : "Save"}
+                              </button>
+                            </div>
+                            <p className="mt-1 text-[11px] text-[#516356]">
+                              ⏱ {matchedIdea.time} • {fit.costLabel}
+                            </p>
+                            <div className="mt-2.5 flex flex-wrap gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleOpenActivity(matchedIdea.id)
+                                }
+                                className="flex-1 rounded-xl bg-[#246B49] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#1B5338] cursor-pointer"
+                              >
+                                Explore this idea
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleAddOrContinueProject(matchedIdea.id)
+                                }
+                                className="rounded-xl border border-[#C6DEC9] bg-white px-2.5 py-2 text-[11px] font-bold text-[#205739] hover:bg-[#EBF4ED] cursor-pointer"
+                              >
+                                {existingProj
+                                  ? "Continue project"
+                                  : "Add to project"}
+                              </button>
+                            </div>
+                          </div>
+                        )
+                      })()}
+
+                      {/* Direct Action Button (Non-activity navigation/plan actions) */}
                       {msg.action &&
                         !msg.requiresConfirmation &&
-                        msg.action.type !== "START_GENERATED_ACTIVITY" && (
+                        msg.action.type !== "START_GENERATED_ACTIVITY" &&
+                        msg.action.type !== "NAVIGATE_TO_ACTIVITY" && (
                           <div className="mt-3 border-t border-[#EEF2EE] pt-2.5">
                             {msg.action.isExecuted ? (
                               <div className="flex items-center gap-1.5 rounded-xl bg-[#E8F2EC] px-3 py-1.5 text-xs font-semibold text-[#236B48]">
@@ -615,7 +848,7 @@ export function CompanionDrawer({
                                 onClick={() =>
                                   handleExecuteAction(msg.action!, msg.id)
                                 }
-                                className="flex w-full items-center justify-between rounded-xl bg-[#246B49] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#1E573B]"
+                                className="flex w-full items-center justify-between rounded-xl bg-[#246B49] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#1E573B] cursor-pointer"
                               >
                                 <span>{msg.action.label}</span>
                                 <Icon name="arrow" size={14} />
@@ -623,22 +856,6 @@ export function CompanionDrawer({
                             )}
                           </div>
                         )}
-
-                      {/* Fallback embedded activity link if action not already present */}
-                      {!msg.action && msg.relatedIdeaId && (
-                        <div className="mt-3 border-t border-[#EEF2EE] pt-2.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleOpenActivity(msg.relatedIdeaId!)
-                            }
-                            className="flex w-full items-center justify-between rounded-xl bg-[#E8F2EB] px-3 py-2 text-xs font-bold text-[#1E5638] transition-colors hover:bg-[#D7EBDD]"
-                          >
-                            <span>Open recommended activity</span>
-                            <Icon name="arrow" size={14} />
-                          </button>
-                        </div>
-                      )}
                     </div>
 
                     <div className="mt-1 flex items-center gap-1.5 px-1 text-[10px] text-[#7E8C82]">
@@ -750,13 +967,13 @@ export function CompanionDrawer({
               </button>
             </div>
 
-            {/* Quick Question Chips */}
+            {/* Quick Photo Prompt Chips */}
             <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#DDECE1] pt-2">
               {[
-                "What am I doing wrong?",
-                "Why is this not working?",
-                "What should I do next?",
-                "Can I do this without this material?",
+                "What could I make using this?",
+                "Can this object help me explore a new skill?",
+                "What can I experiment with using these materials?",
+                "Can you suggest a simple project using what you see?",
               ].map((q) => (
                 <button
                   key={q}
@@ -795,7 +1012,7 @@ export function CompanionDrawer({
             placeholder={
               stagedAttachment
                 ? "Add a question, or tap Send to inspect..."
-                : "Ask companion anything..."
+                : t("companion.inputPlaceholder")
             }
             disabled={isAssistantThinking}
             className="flex-1 rounded-2xl border border-[#D5DED7] bg-[#FAFAF7] px-4 py-3 text-sm text-[#18261E] placeholder-[#819085] focus:border-[#246B49] focus:bg-white focus:outline-none"
@@ -811,9 +1028,29 @@ export function CompanionDrawer({
             <Icon name="send" size={17} />
           </button>
         </form>
-        <p className="mt-1.5 text-center text-[10px] text-[#7A887E]">
-          Connected to Gemini AI • Grounded in verified catalogue
-        </p>
+        {!isOnline ? (
+          <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl bg-[#FFF6E5] px-3 py-1.5 text-[11px] font-medium text-[#6E4912]">
+            <span>{t("companion.offlineNote")}</span>
+            {activeMessages.some((m) => m.role === "user") && (
+              <button
+                type="button"
+                onClick={() => {
+                  const lastUserMsg = [...activeMessages]
+                    .reverse()
+                    .find((m) => m.role === "user")
+                  if (lastUserMsg) handleSend(lastUserMsg.text)
+                }}
+                className="shrink-0 rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#6E4912] border border-[#E5CFA3] cursor-pointer"
+              >
+                {t("companion.retry")}
+              </button>
+            )}
+          </div>
+        ) : (
+          <p className="mt-1.5 text-center text-[10px] text-[#56685B]">
+            AI Companion online • Offline basic helper when disconnected
+          </p>
+        )}
 
         {/* In-drawer Camera Capture Modal */}
         <CameraCaptureModal

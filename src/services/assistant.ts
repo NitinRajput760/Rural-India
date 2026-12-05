@@ -46,13 +46,13 @@ export function getContextualPrompts(context: AssistantContext): string[] {
     ]
   }
 
-  // Screen-specific prompts for Discover
-  if (path.includes("/discover")) {
+  // Screen-specific prompts for Explore
+  if (path.includes("/explore") || path.includes("/discover")) {
     return [
-      "Show me activities I can finish in 30 minutes.",
-      "Find something I can make at home.",
-      "Can I combine two of my interests?",
-      "What beginner projects cost nothing?",
+      "What can I try in 15–30 minutes?",
+      "Connect two of my interests.",
+      "What beginner experiments cost nothing?",
+      "Adapt an idea to my phone and tools.",
     ]
   }
 
@@ -74,30 +74,24 @@ export function generateSimulatedResponse(
   userText: string,
   context: AssistantContext,
   projects: Record<string, UserProject> = {},
+  hasImageAttachment = false,
 ): AssistantResponsePayload {
-  // If user explicitly sent a photo inspection request without specific question in offline mode
-  if (context.activityHelpContext && userText.includes("inspect this photo")) {
+  // Honest handling when an image was attached while offline / without vision AI
+  if (hasImageAttachment) {
     const ctx = context.activityHelpContext
-    const stepNum =
-      ctx.stepIndex !== undefined ? `Step ${ctx.stepIndex + 1}` : "this step"
-    const stepName = ctx.stepTitle ? ` ("${ctx.stepTitle}")` : ""
-
-    const text = [
-      `I can see you're working on "${ctx.activityTitle}" at ${stepNum}${stepName}.`,
-      `Here is practical troubleshooting guidance for this step:`,
-      `1. What to check: Inspect your ${ctx.stepMaterials || "materials"} to ensure everything is aligned, dry, and secure.`,
-      `2. What might be going wrong: Loose joins, uneven folds, or air gaps are the most common snags here.`,
-      `3. What you can try: Use scrap twine, rubber bands, or repurposed cardboard to reinforce any loose parts.`,
-      `4. What to do next: ${ctx.stepAction || "Carefully re-test the fit and proceed with the step."}`,
-    ].join("\n\n")
-
+    const contextHint = ctx
+      ? ` for "${ctx.activityTitle}"`
+      : ""
     return {
-      text,
-      relatedIdeaId: ctx.ideaId,
+      text: [
+        `Image analysis is not available right now (you are offline or the vision AI service is unavailable), so I have not inspected your photo${contextHint}.`,
+        `You can still tell me in a few words what objects, tools, or materials are in the photo, and I will suggest realistic things to try or ways to adapt your step.`,
+      ].join("\n\n"),
+      relatedIdeaId: ctx?.ideaId,
       suggestions: [
-        "Help me simplify this activity.",
-        "What can I use if I do not have all materials?",
-        "Can I try an easier alternative?",
+        "I have cardboard, bottles, and tape.",
+        "I only have paper, pen, and a smartphone.",
+        "Suggest a free 15-minute experiment.",
       ],
     }
   }
