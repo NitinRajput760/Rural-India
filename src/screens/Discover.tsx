@@ -226,7 +226,7 @@ export function DiscoverScreen() {
       </div>
 
       {/* Quick Circumstance Filter Chips */}
-      <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+      <div className="mt-3 flex flex-wrap gap-1.5">
         {[
           { id: "all", label: t("explore.filterAll") },
           { id: "free", label: t("explore.filterFree") },
@@ -367,7 +367,7 @@ export function DiscoverScreen() {
                 {t("explore.combineSub")}
               </p>
 
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                 <select
                   aria-label="First interest to combine"
                   value={mixA}

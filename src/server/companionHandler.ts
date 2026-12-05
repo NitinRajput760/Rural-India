@@ -177,7 +177,7 @@ function buildSystemInstruction(
     )
     .join("\n")
 
-  return `You are the official conversational companion for "Explore, Make & Discover" (EMD), an informal hands-on learning and activity app designed for youth and families in rural and regional India.
+  return `You are the official conversational companion for "CURIO", an informal hands-on learning and activity app designed for youth and families in rural and regional India.
 
 CORE PRINCIPLES & GUIDELINES:
 1. OPEN-ENDED SKILL & ACTIVITY EXPLORATION (EXPANDED CAPABILITY):

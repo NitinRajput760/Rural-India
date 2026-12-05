@@ -788,7 +788,7 @@ export function loadStoredData(): StoredAppData {
     return validateAndMigrateData(parsed)
   } catch (error) {
     console.warn(
-      "[Explore, Make & Discover] Could not read local storage, using safe defaults:",
+      "[CURIO] Could not read local storage, using safe defaults:",
       error,
     )
     return getSafeDefaultData()
@@ -848,7 +848,7 @@ export function saveStoredData(data: StoredAppData): boolean {
     return true
   } catch (error) {
     console.warn(
-      "[Explore, Make & Discover] Failed to save state to localStorage:",
+      "[CURIO] Failed to save state to localStorage:",
       error,
     )
     return false
@@ -868,7 +868,7 @@ export function clearStoredData(): void {
     window.localStorage.removeItem("emd-entered")
   } catch (error) {
     console.warn(
-      "[Explore, Make & Discover] Failed to clear localStorage:",
+      "[CURIO] Failed to clear localStorage:",
       error,
     )
   }

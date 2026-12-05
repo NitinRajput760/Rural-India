@@ -481,7 +481,7 @@ export function CompanionDrawer({
                       <span className="block text-sm font-bold text-[#17251C]">
                         {action.title}
                       </span>
-                      <span className="block truncate text-xs text-[#5E7063]">
+                      <span className="block text-xs leading-snug text-[#5E7063]">
                         {action.subtitle}
                       </span>
                     </div>
@@ -523,7 +523,7 @@ export function CompanionDrawer({
                     }`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-[20px] px-4 py-3 text-sm leading-6 ${
+                      className={`max-w-[85%] min-w-0 break-words rounded-[20px] px-4 py-3 text-sm leading-6 ${
                         isUser
                           ? "rounded-br-sm bg-[#246B49] text-white shadow-sm"
                           : "rounded-bl-sm border border-[#DFE4E0] bg-white text-[#213127] shadow-[0_2px_8px_rgba(0,0,0,0.03)]"

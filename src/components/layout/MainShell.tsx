@@ -49,7 +49,7 @@ export function MainShell({
                     {eyebrow}
                   </p>
                 )}
-                <h1 className="truncate text-[24px] sm:text-[26px] leading-tight font-bold tracking-[-.03em] text-[#142318]">
+                <h1 className="break-words text-[22px] sm:text-[26px] leading-tight font-bold tracking-[-.03em] text-[#142318]">
                   {title}
                 </h1>
               </div>

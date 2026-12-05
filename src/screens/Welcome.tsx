@@ -43,9 +43,6 @@ export function WelcomeScreen() {
         {/* Top App Identity */}
         <header className="flex items-center justify-between">
           <EMDLogo size={46} showText={true} />
-          <span className="rounded-full border border-[#DCE4DA] bg-white/70 px-3 py-1 text-[11px] font-semibold text-[#446650]">
-            Free & Offline
-          </span>
         </header>
 
         {/* Central Visual Composition */}

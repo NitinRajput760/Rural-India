@@ -12,7 +12,6 @@ import {
   getDisplayInterestName,
   getDisplayAbilityName,
 } from "@/data/ideas"
-import { languages } from "@/screens/onboarding/BasicInfo"
 import { useTranslation } from "@/services/i18n"
 
 export function ProfileScreen() {
@@ -42,16 +41,16 @@ export function ProfileScreen() {
     <MainShell title={t("profile.title")} eyebrow={t("profile.eyebrow")}>
       {/* User Information Card */}
       <section className="rounded-[26px] border border-[#DEE7DD] bg-white p-5 shadow-[0_3px_14px_rgba(25,45,30,0.03)]">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="flex size-13 items-center justify-center rounded-2xl bg-[#E6F1E8] text-[#246B49] shadow-xs">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <div className="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-[#E6F1E8] text-[#246B49] shadow-xs">
               <Icon name="user" size={24} />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] font-bold tracking-wider text-[#2E5E40] uppercase">
                 {t("profile.yourProfile")}
               </p>
-              <h2 className="text-xl font-bold text-[#142318] leading-tight">
+              <h2 className="break-words text-xl font-bold text-[#142318] leading-tight">
                 {profile.name ? profile.name : "Explorer"}
               </h2>
               <p className="text-xs text-[#687C6F]">
@@ -68,7 +67,7 @@ export function ProfileScreen() {
             onClick={() =>
               navigate("/onboarding/basics", { state: { from: "/profile" } })
             }
-            className="rounded-xl border border-[#D5E1D3] bg-[#F7FAF6] px-3 py-1.5 text-xs font-bold text-[#246B49] transition hover:bg-[#EBF2EA] cursor-pointer"
+            className="shrink-0 rounded-xl border border-[#D5E1D3] bg-[#F7FAF6] px-3 py-1.5 text-xs font-bold text-[#246B49] transition hover:bg-[#EBF2EA] cursor-pointer"
           >
             {t("profile.edit")}
           </button>
@@ -78,8 +77,8 @@ export function ProfileScreen() {
 
       {/* Interests Section */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <h3 className="text-base font-bold text-[#18261D]">
               {t("profile.whatEnjoy")}
             </h3>
@@ -92,13 +91,13 @@ export function ProfileScreen() {
             onClick={() =>
               navigate("/setup/about", { state: { from: "/profile" } })
             }
-            className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
+            className="shrink-0 rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
           >
             {t("profile.editAll")}
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {broadInterestCategories.slice(0, 6).map((interest) => {
             const isSelected = selectedInterests.includes(interest)
             return (
@@ -148,8 +147,8 @@ export function ProfileScreen() {
 
       {/* Abilities Section (Strictly separate from interests) */}
       <section className="mt-5 rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <h3 className="text-base font-bold text-[#18261D]">
               {t("profile.whatCanDo")}
             </h3>
@@ -162,13 +161,13 @@ export function ProfileScreen() {
             onClick={() =>
               navigate("/setup/about", { state: { from: "/profile" } })
             }
-            className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
+            className="shrink-0 rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
           >
             {t("profile.editAll")}
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {everydayAbilityExamples.slice(0, 6).map((ability) => {
             const isSelected = selectedAbilities.includes(ability)
             return (

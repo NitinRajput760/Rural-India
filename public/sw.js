@@ -1,4 +1,4 @@
-// Explore, Make & Discover (EMD) — Progressive Web App Service Worker
+// CURIO — Progressive Web App Service Worker
 const CACHE_NAME = "emd-pwa-cache-v1"
 
 // Core application shell assets cached immediately upon installation

@@ -722,7 +722,7 @@ export function interpretAssistantRequest(
       const stepAlt =
         targetStep?.alternative ||
         "clean plastic bottles, cardboard packaging, and scrap cloth"
-      directAnswer = `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": If you are missing any material, you can use home alternatives like ${stepAlt}. All activities in EMD are designed to work with everyday scrap items.`
+      directAnswer = `For Step ${stepNum} ("${stepTitle}") of "${actTitle}": If you are missing any material, you can use home alternatives like ${stepAlt}. All activities in CURIO are designed to work with everyday scrap items.`
     }
 
     return {

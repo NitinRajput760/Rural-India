@@ -5,7 +5,7 @@ interface EMDLogoProps {
 }
 
 /**
- * Official EMD vector logo combining a sprouting seed,
+ * Official CURIO vector logo combining a sprouting seed,
  * an exploratory winding pathway, and a bright spark of discovery.
  */
 export function EMDLogo({
@@ -55,11 +55,11 @@ export function EMDLogo({
 
       {showText && (
         <div>
-          <span className="block text-[15px] font-bold tracking-tight text-[#142218] leading-tight">
-            Explore, Make & Discover
+          <span className="block text-[18px] font-extrabold tracking-wide text-[#142218] leading-tight">
+            CURIO
           </span>
-          <span className="block text-[11px] font-semibold tracking-wider text-[#497A5B] uppercase">
-            Start with what you have
+          <span className="block text-[11px] font-semibold tracking-wide text-[#497A5B]">
+            Stay curious. Discover more.
           </span>
         </div>
       )}

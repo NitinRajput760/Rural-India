@@ -17,15 +17,15 @@ export function ChoiceButton({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`group relative flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-3 text-left text-sm font-semibold transition-all duration-150 active:scale-[.985] ${
+      className={`group relative flex min-h-[52px] w-full min-w-0 items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 text-left text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-[.985] cursor-pointer ${
         selected
           ? "border-[#246B49] bg-[#E9F3EB] text-[#16432A] shadow-[0_3px_12px_rgba(36,107,73,0.1)]"
           : "border-[#DFE4DD] bg-white text-[#2C3B30] shadow-[0_2px_6px_rgba(0,0,0,0.015)] hover:border-[#CAD4CA] hover:bg-[#FAFCFA]"
       }`}
     >
-      <span className="flex items-center gap-2.5 min-w-0">
+      <span className="flex min-w-0 flex-1 items-center gap-2">
         {icon}
-        <span className="truncate leading-snug">{children}</span>
+        <span className="min-w-0 break-words leading-snug">{children}</span>
       </span>
 
       <span

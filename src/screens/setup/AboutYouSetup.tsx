@@ -120,7 +120,7 @@ export function AboutYouSetupScreen() {
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {broadInterestCategories.map((interest) => {
             const isSelected = selectedInterests.includes(interest)
             return (
@@ -222,7 +222,7 @@ export function AboutYouSetupScreen() {
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {everydayAbilityExamples.map((ability) => {
             const isSelected = selectedAbilities.includes(ability)
             return (

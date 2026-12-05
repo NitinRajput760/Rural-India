@@ -129,7 +129,7 @@ export function ExploreIdeaScreen() {
           </section>
         )}
 
-        <section className="grid grid-cols-2 gap-3">
+        <section className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
           <div className="rounded-2xl border border-[#E0E3DC] bg-white p-3.5">
             <InfoRow icon="clock" label={t("idea.timeLabel")} />
             <p className="mt-1.5 text-sm font-bold text-[#142318]">

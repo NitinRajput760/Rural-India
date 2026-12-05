@@ -13,10 +13,10 @@ if (
     navigator.serviceWorker
       .register("/sw.js")
       .then((reg) => {
-        console.log("[EMD PWA] Service Worker registered:", reg.scope)
+        console.log("[CURIO PWA] Service Worker registered:", reg.scope)
       })
       .catch((err) => {
-        console.warn("[EMD PWA] Service Worker registration failed:", err)
+        console.warn("[CURIO PWA] Service Worker registration failed:", err)
       })
   })
 }

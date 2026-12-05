@@ -39,8 +39,8 @@ const translations: Record<string, { en: string; hi: string }> = {
   // Home
   "home.title": { en: "Home", hi: "होम" },
   "home.eyebrow": {
-    en: "Explore, Make & Discover",
-    hi: "Explore, Make & Discover",
+    en: "CURIO",
+    hi: "CURIO",
   },
   "home.welcomeGeneric": { en: "Welcome, Explorer", hi: "स्वागत है, खोजी" },
   "home.welcomeUser": { en: "Hi, {name}", hi: "नमस्ते, {name}" },

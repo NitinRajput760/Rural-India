@@ -1,7 +1,7 @@
 {
-  "name": "Explore, Make & Discover",
-  "short_name": "EMD",
-  "description": "Helps rural young people discover practical hands-on activities that fit their interests, time, and available resources.",
+  "name": "CURIO",
+  "short_name": "CURIO",
+  "description": "Stay curious. Discover more. Helps rural young people discover practical hands-on activities that fit their interests, time, and available resources.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

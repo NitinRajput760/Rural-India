@@ -2,27 +2,11 @@ import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { ScreenShell } from "@/components/layout/ScreenShell"
-import { ChoiceButton } from "@/components/ui/ChoiceButton"
 import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
 import { Icon } from "@/components/ui/Icon"
 
-export const ageRanges = ["16–18", "19–21", "22–24"]
-
-export const languages = [
-  "English",
-  "Hindi",
-  "Bengali",
-  "Marathi",
-  "Telugu",
-  "Tamil",
-  "Gujarati",
-  "Urdu",
-  "Kannada",
-  "Odia",
-  "Malayalam",
-  "Punjabi",
-]
+export const languages = ["English", "Hindi"]
 
 export function BasicInfoScreen() {
   const navigate = useNavigate()
@@ -35,19 +19,17 @@ export function BasicInfoScreen() {
   const [age, setAge] = useState(profile.age || "")
   const [ageError, setAgeError] = useState("")
   const [selectedLang, setSelectedLang] = useState(
-    profile.language || language || "English",
+    profile.language === "Hindi" || language === "Hindi" ? "Hindi" : "English",
   )
 
-  const validateAge = (val: string): {
+  const validateAge = (
+    val: string,
+  ): {
     valid: boolean
     error?: string
     numericAge?: number
   } => {
     const trimmed = val.trim()
-    if (!trimmed) {
-      return { valid: false, error: "Please enter your age (e.g. 18)." }
-    }
-    // Reject non-numeric characters, signs, decimals
     if (!/^\d+$/.test(trimmed)) {
       return {
         valid: false,
@@ -61,7 +43,7 @@ export function BasicInfoScreen() {
     if (num < 13) {
       return {
         valid: false,
-        error: "EMD is designed for youth aged 13 and above.",
+        error: "CURIO is designed for youth aged 13 and above.",
       }
     }
     if (num > 40) {
@@ -72,8 +54,8 @@ export function BasicInfoScreen() {
 
   const handleContinue = () => {
     const trimmedAge = age.trim()
-    let derivedRange = profile.ageRange || ""
-    let validatedAge = profile.age || ""
+    let derivedRange = ""
+    let validatedAge = ""
 
     if (trimmedAge) {
       const check = validateAge(trimmedAge)
@@ -106,13 +88,6 @@ export function BasicInfoScreen() {
     navigate(isEditingFromProfile ? "/profile" : "/setup/about")
   }
 
-  const handleQuickAge = (range: string) => {
-    setAgeError("")
-    if (range === "16–18") setAge("18")
-    else if (range === "19–21") setAge("20")
-    else if (range === "22–24") setAge("23")
-  }
-
   return (
     <ScreenShell
       step={1}
@@ -127,11 +102,11 @@ export function BasicInfoScreen() {
         )
       }
     >
-      <p className="mt-2 text-sm leading-relaxed text-[#516356]">
-        Helps tailor practical suggestions. All questions are optional.
+      <p className="mt-1.5 text-xs leading-relaxed text-[#516356]">
+        Optional details saved only on this device.
       </p>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-4 space-y-3.5">
         {/* Preferred Name */}
         <section className="rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
           <label
@@ -151,7 +126,7 @@ export function BasicInfoScreen() {
           />
         </section>
 
-        {/* Age Group with Numeric Input & Quick Chips */}
+        {/* Numeric Age Input (Simplified, no age-bracket chips) */}
         <section className="rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs">
           <label
             htmlFor="user-age"
@@ -159,7 +134,7 @@ export function BasicInfoScreen() {
           >
             Your age
           </label>
-          <div className="mt-2 flex items-center gap-3">
+          <div className="mt-2 flex flex-wrap items-center gap-3">
             <input
               id="user-age"
               type="text"
@@ -178,32 +153,17 @@ export function BasicInfoScreen() {
                   : ""
               }`}
             />
-            <span className="text-xs text-[#6F8073]">Targeted for 16–24</span>
+            <span className="text-xs text-[#55675A]">
+              Optional (13–40)
+            </span>
           </div>
 
           {ageError && (
             <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#A82828]">
-              <span>⚠️</span> {ageError}
+              <span aria-hidden="true">⚠️</span>
+              <span>{ageError}</span>
             </p>
           )}
-
-          <div className="mt-3 border-t border-[#EDF2EB] pt-2.5">
-            <span className="text-[11px] font-semibold text-[#5A6E60]">
-              Or choose age bracket:
-            </span>
-            <div className="mt-1.5 flex gap-2">
-              {ageRanges.map((range) => (
-                <button
-                  type="button"
-                  key={range}
-                  onClick={() => handleQuickAge(range)}
-                  className="rounded-xl border border-[#DDE7DC] bg-[#F7FAF7] px-3 py-1.5 text-xs font-bold text-[#2A5E3E] transition hover:bg-[#EAF2E9]"
-                >
-                  {range}
-                </button>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* Preferred Language */}
@@ -228,14 +188,6 @@ export function BasicInfoScreen() {
             ))}
           </select>
         </section>
-      </div>
-
-      {/* Reassurance pill */}
-      <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#EAF2E8] px-3.5 py-2 text-xs text-[#2F6443]">
-        <Icon name="lock" size={15} />
-        <span className="font-semibold">
-          Private & saved on this device. No account required.
-        </span>
       </div>
 
       {/* Navigation Buttons */}
