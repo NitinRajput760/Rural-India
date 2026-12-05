@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { ScreenShell } from "@/components/layout/ScreenShell"
 import { PrimaryButton } from "@/components/ui/PrimaryButton"
@@ -13,6 +13,9 @@ type SectionKey = "time" | "budget" | "devices" | "internet" | "resources"
 
 export function CircumstancesSetupScreen() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const isEditingFromProfile =
+    (location.state as { from?: string } | null)?.from === "/profile"
   const { t } = useTranslation()
   const {
     situation,
@@ -36,15 +39,29 @@ export function CircumstancesSetupScreen() {
   }
 
   const handleFinish = () => {
-    completeOnboarding()
-    if (profile.hasCompletedOnboarding) {
+    if (isEditingFromProfile) {
       navigate("/profile")
-    } else {
-      navigate("/explore")
+      return
     }
+    try {
+      window.localStorage.setItem("emd-entered", "true")
+    } catch {
+      // Ignore storage errors
+    }
+    completeOnboarding()
+    navigate("/explore")
   }
 
   const handleSkipToExplore = () => {
+    if (isEditingFromProfile) {
+      navigate("/profile")
+      return
+    }
+    try {
+      window.localStorage.setItem("emd-entered", "true")
+    } catch {
+      // Ignore storage errors
+    }
     completeOnboarding()
     navigate("/explore")
   }
@@ -105,7 +122,7 @@ export function CircumstancesSetupScreen() {
       eyebrow={t("onboard.resourcesEyebrow")}
       title={t("onboard.resourcesTitle")}
       onBack={() =>
-        profile.hasCompletedOnboarding
+        isEditingFromProfile || profile.hasCompletedOnboarding
           ? navigate("/profile")
           : navigate("/setup/about")
       }
@@ -188,14 +205,16 @@ export function CircumstancesSetupScreen() {
 
       <div className="mt-6 space-y-2">
         <PrimaryButton onClick={handleFinish}>
-          {profile.hasCompletedOnboarding
+          {isEditingFromProfile || profile.hasCompletedOnboarding
             ? t("onboard.saveChanges")
             : t("onboard.finishExplore")}{" "}
           <Icon name="arrow" size={17} />
         </PrimaryButton>
-        <SecondaryButton onClick={handleSkipToExplore}>
-          {t("onboard.skipStep")}
-        </SecondaryButton>
+        {!isEditingFromProfile && (
+          <SecondaryButton onClick={handleSkipToExplore}>
+            {t("onboard.skipStep")}
+          </SecondaryButton>
+        )}
       </div>
     </ScreenShell>
   )

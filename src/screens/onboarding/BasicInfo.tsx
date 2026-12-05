@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { ScreenShell } from "@/components/layout/ScreenShell"
 import { ChoiceButton } from "@/components/ui/ChoiceButton"
@@ -26,6 +26,9 @@ export const languages = [
 
 export function BasicInfoScreen() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const isEditingFromProfile =
+    (location.state as { from?: string } | null)?.from === "/profile"
   const { profile, updateProfile, language, setLanguage } = useAppState()
 
   const [name, setName] = useState(profile.name || "")
@@ -68,36 +71,39 @@ export function BasicInfoScreen() {
   }
 
   const handleContinue = () => {
-    const check = validateAge(age)
-    if (!check.valid) {
-      setAgeError(check.error || "Invalid age")
-      return
-    }
+    const trimmedAge = age.trim()
+    let derivedRange = profile.ageRange || ""
+    let validatedAge = profile.age || ""
 
-    const num = check.numericAge!
-    let derivedRange = "19–21"
-    if (num <= 18) derivedRange = "16–18"
-    else if (num <= 21) derivedRange = "19–21"
-    else if (num <= 24) derivedRange = "22–24"
-    else derivedRange = "25+"
+    if (trimmedAge) {
+      const check = validateAge(trimmedAge)
+      if (!check.valid) {
+        setAgeError(check.error || "Invalid age")
+        return
+      }
+      const num = check.numericAge!
+      validatedAge = num.toString()
+      if (num <= 18) derivedRange = "16–18"
+      else if (num <= 21) derivedRange = "19–21"
+      else if (num <= 24) derivedRange = "22–24"
+      else derivedRange = "25+"
+    }
 
     updateProfile({
       name: name.trim(),
-      age: num.toString(),
+      age: validatedAge,
       ageRange: derivedRange,
       language: selectedLang,
-      onboardingStep: 2,
     })
     setLanguage(selectedLang)
-    navigate("/journey/1")
+    navigate(isEditingFromProfile ? "/profile" : "/setup/about")
   }
 
   const handleSkip = () => {
     updateProfile({
       name: name.trim(),
-      onboardingStep: 2,
     })
-    navigate("/journey/1")
+    navigate(isEditingFromProfile ? "/profile" : "/setup/about")
   }
 
   const handleQuickAge = (range: string) => {
@@ -110,10 +116,16 @@ export function BasicInfoScreen() {
   return (
     <ScreenShell
       step={1}
-      maxSteps={4}
-      eyebrow="Step 1 of 4"
-      title="About you"
-      onBack={() => navigate("/welcome")}
+      maxSteps={1}
+      eyebrow="Profile details"
+      title="Personal information"
+      onBack={() =>
+        navigate(
+          isEditingFromProfile || profile.hasCompletedOnboarding
+            ? "/profile"
+            : "/welcome",
+        )
+      }
     >
       <p className="mt-2 text-sm leading-relaxed text-[#516356]">
         Helps tailor practical suggestions. All questions are optional.
@@ -229,9 +241,12 @@ export function BasicInfoScreen() {
       {/* Navigation Buttons */}
       <div className="mt-6 space-y-2">
         <PrimaryButton onClick={handleContinue}>
-          Continue <Icon name="arrow" size={17} />
+          {isEditingFromProfile ? "Save & return to Profile" : "Continue"}{" "}
+          <Icon name="arrow" size={17} />
         </PrimaryButton>
-        <SecondaryButton onClick={handleSkip}>Skip for now</SecondaryButton>
+        {!isEditingFromProfile && (
+          <SecondaryButton onClick={handleSkip}>Skip for now</SecondaryButton>
+        )}
       </div>
     </ScreenShell>
   )

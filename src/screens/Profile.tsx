@@ -65,10 +65,12 @@ export function ProfileScreen() {
 
           <button
             type="button"
-            onClick={() => navigate("/onboarding/basics")}
-            className="rounded-xl border border-[#D5E1D3] bg-[#F7FAF6] px-3 py-1.5 text-xs font-bold text-[#246B49] transition hover:bg-[#EBF2EA]"
+            onClick={() =>
+              navigate("/onboarding/basics", { state: { from: "/profile" } })
+            }
+            className="rounded-xl border border-[#D5E1D3] bg-[#F7FAF6] px-3 py-1.5 text-xs font-bold text-[#246B49] transition hover:bg-[#EBF2EA] cursor-pointer"
           >
-            Edit
+            {t("profile.edit")}
           </button>
         </div>
 
@@ -87,10 +89,12 @@ export function ProfileScreen() {
           </div>
           <button
             type="button"
-            onClick={() => navigate("/setup/about")}
+            onClick={() =>
+              navigate("/setup/about", { state: { from: "/profile" } })
+            }
             className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
           >
-            Edit all
+            {t("profile.editAll")}
           </button>
         </div>
 
@@ -111,6 +115,35 @@ export function ProfileScreen() {
             )
           })}
         </div>
+
+        {selectedInterests.filter(
+          (i) => !broadInterestCategories.slice(0, 6).includes(i),
+        ).length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#EDF2EB] pt-3">
+            {selectedInterests
+              .filter((i) => !broadInterestCategories.slice(0, 6).includes(i))
+              .map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedInterests((cur) =>
+                        cur.filter((x) => x !== item),
+                      )
+                    }
+                    aria-label={`Remove ${item}`}
+                    className="flex size-4.5 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+          </div>
+        )}
       </section>
 
       {/* Abilities Section (Strictly separate from interests) */}
@@ -126,10 +159,12 @@ export function ProfileScreen() {
           </div>
           <button
             type="button"
-            onClick={() => navigate("/setup/about")}
+            onClick={() =>
+              navigate("/setup/about", { state: { from: "/profile" } })
+            }
             className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
           >
-            Edit all
+            {t("profile.editAll")}
           </button>
         </div>
 
@@ -150,6 +185,35 @@ export function ProfileScreen() {
             )
           })}
         </div>
+
+        {selectedAbilities.filter(
+          (a) => !everydayAbilityExamples.slice(0, 6).includes(a),
+        ).length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#EDF2EB] pt-3">
+            {selectedAbilities
+              .filter((a) => !everydayAbilityExamples.slice(0, 6).includes(a))
+              .map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedAbilities((cur) =>
+                        cur.filter((x) => x !== item),
+                      )
+                    }
+                    aria-label={`Remove ${item}`}
+                    className="flex size-4.5 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+          </div>
+        )}
       </section>
 
       {/* Personal Circumstances */}
@@ -160,10 +224,12 @@ export function ProfileScreen() {
           </h3>
           <button
             type="button"
-            onClick={() => navigate("/setup/circumstances")}
+            onClick={() =>
+              navigate("/setup/circumstances", { state: { from: "/profile" } })
+            }
             className="text-xs font-bold text-[#246B49] hover:underline cursor-pointer"
           >
-            Edit all
+            {t("profile.editAll")}
           </button>
         </div>
         <OptionGroup

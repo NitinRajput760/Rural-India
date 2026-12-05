@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { Icon } from "@/components/ui/Icon"
@@ -9,8 +8,14 @@ import { useTranslation } from "@/services/i18n"
 
 export function WelcomeScreen() {
   const navigate = useNavigate()
-  const { profile } = useAppState()
+  const { profile, selectedInterests, selectedAbilities } = useAppState()
   const { t } = useTranslation()
+
+  const hasPartialSetup =
+    !profile.hasCompletedOnboarding &&
+    (profile.onboardingStep > 1 ||
+      selectedInterests.length > 0 ||
+      selectedAbilities.length > 0)
 
   const enterApp = () => {
     window.localStorage.setItem("emd-entered", "true")
@@ -18,8 +23,8 @@ export function WelcomeScreen() {
   }
 
   const handleStartOrResume = () => {
-    window.localStorage.setItem("emd-entered", "true")
     if (profile.hasCompletedOnboarding) {
+      window.localStorage.setItem("emd-entered", "true")
       navigate("/home")
     } else if (profile.onboardingStep === 2) {
       navigate("/setup/circumstances")
@@ -55,7 +60,7 @@ export function WelcomeScreen() {
         {/* Action Buttons */}
         <div className="space-y-3">
           <PrimaryButton onClick={handleStartOrResume}>
-            {profile.hasCompletedOnboarding
+            {profile.hasCompletedOnboarding || hasPartialSetup
               ? t("welcome.continue")
               : t("welcome.cta")}{" "}
             <Icon name="arrow" size={18} />

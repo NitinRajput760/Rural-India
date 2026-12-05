@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { ScreenShell } from "@/components/layout/ScreenShell"
 import { ChoiceButton } from "@/components/ui/ChoiceButton"
@@ -15,6 +15,9 @@ import { useTranslation } from "@/services/i18n"
 
 export function AboutYouSetupScreen() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const isEditingFromProfile =
+    (location.state as { from?: string } | null)?.from === "/profile"
   const { t } = useTranslation()
   const {
     selectedInterests,
@@ -53,17 +56,29 @@ export function AboutYouSetupScreen() {
   }
 
   const handleContinue = () => {
+    if (isEditingFromProfile) {
+      navigate("/profile")
+      return
+    }
     updateProfile({ onboardingStep: Math.max(profile.onboardingStep || 1, 2) })
     navigate("/setup/circumstances")
   }
 
   const handleSkipToExplore = () => {
-    completeOnboarding()
+    if (isEditingFromProfile) {
+      navigate("/profile")
+      return
+    }
+    try {
+      window.localStorage.setItem("emd-entered", "true")
+    } catch {
+      // Ignore storage errors
+    }
     navigate("/explore")
   }
 
   const handleBack = () => {
-    if (profile.hasCompletedOnboarding) {
+    if (isEditingFromProfile || profile.hasCompletedOnboarding) {
       navigate("/profile")
     } else {
       navigate("/welcome")
@@ -295,11 +310,16 @@ export function AboutYouSetupScreen() {
 
       <div className="mt-5 space-y-2">
         <PrimaryButton onClick={handleContinue}>
-          {t("onboard.nextResources")} <Icon name="arrow" size={17} />
+          {isEditingFromProfile
+            ? t("onboard.saveChanges")
+            : t("onboard.nextResources")}{" "}
+          <Icon name="arrow" size={17} />
         </PrimaryButton>
-        <SecondaryButton onClick={handleSkipToExplore}>
-          {t("onboard.skipToExplore")}
-        </SecondaryButton>
+        {!isEditingFromProfile && (
+          <SecondaryButton onClick={handleSkipToExplore}>
+            {t("onboard.skipToExplore")}
+          </SecondaryButton>
+        )}
       </div>
     </ScreenShell>
   )
