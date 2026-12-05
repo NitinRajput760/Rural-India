@@ -17,19 +17,19 @@ export function ChoiceButton({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`group relative flex min-h-[52px] w-full min-w-0 items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 text-left text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-[.985] cursor-pointer ${
+      className={`group relative flex min-h-[50px] w-full min-w-0 items-center justify-between gap-1.5 rounded-2xl border px-2.5 py-2.5 text-left text-xs sm:text-[13px] font-semibold transition-all duration-150 active:scale-[.985] cursor-pointer ${
         selected
           ? "border-[#246B49] bg-[#E9F3EB] text-[#16432A] shadow-[0_3px_12px_rgba(36,107,73,0.1)]"
           : "border-[#DFE4DD] bg-white text-[#2C3B30] shadow-[0_2px_6px_rgba(0,0,0,0.015)] hover:border-[#CAD4CA] hover:bg-[#FAFCFA]"
       }`}
     >
-      <span className="flex min-w-0 flex-1 items-center gap-2">
+      <span className="flex min-w-0 flex-1 items-center gap-1.5">
         {icon}
-        <span className="min-w-0 break-words leading-snug">{children}</span>
+        <span className="min-w-0 leading-snug">{children}</span>
       </span>
 
       <span
-        className={`flex size-5 shrink-0 items-center justify-center rounded-full transition-all ${
+        className={`flex size-4.5 shrink-0 items-center justify-center rounded-full transition-all ${
           selected
             ? "bg-[#246B49] text-white"
             : "border border-[#D4DCD2] bg-[#F8FAF7] text-transparent group-hover:border-[#B7C5B5]"
