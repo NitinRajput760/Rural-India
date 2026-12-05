@@ -217,8 +217,8 @@ export function ProfileScreen() {
 
       {/* Personal Circumstances */}
       <section className="mt-5 space-y-3.5">
-        <div className="flex items-center justify-between px-1">
-          <h3 className="text-base font-bold text-[#18261D]">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <h3 className="min-w-0 break-words text-base font-bold text-[#18261D]">
             {t("profile.circumstances")}
           </h3>
           <button
@@ -226,7 +226,7 @@ export function ProfileScreen() {
             onClick={() =>
               navigate("/setup/circumstances", { state: { from: "/profile" } })
             }
-            className="text-xs font-bold text-[#246B49] hover:underline cursor-pointer"
+            className="shrink-0 text-xs font-bold text-[#246B49] hover:underline cursor-pointer"
           >
             {t("profile.editAll")}
           </button>
