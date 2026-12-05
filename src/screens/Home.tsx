@@ -4,13 +4,14 @@ import { useAppState } from "@/context/AppContext"
 import { MainShell } from "@/components/layout/MainShell"
 import { Icon } from "@/components/ui/Icon"
 import { RecommendationCard } from "@/components/ui/RecommendationCard"
+import { VisualCard } from "@/components/ui/VisualCard"
 import { getCategorizedRecommendations } from "@/services/recommendations"
 import { ideas } from "@/data/ideas"
 import { useTranslation } from "@/services/i18n"
 
 export function HomeScreen() {
   const navigate = useNavigate()
-  const { t, localizeIdea } = useTranslation()
+  const { t, lang, localizeIdea } = useTranslation()
   const {
     profile,
     selectedInterests,
@@ -21,8 +22,21 @@ export function HomeScreen() {
     selectedIdea,
     hasStartedProject,
     activeProject,
+    setSelectedIdea,
     getRecommendationProfile,
   } = useAppState()
+
+  const curatedDiscovery = useMemo(() => {
+    const featuredIds = [
+      "sports-drill",
+      "guitar-audio-recording",
+      "robotics-coding-arm",
+      "photo-storytelling-essay",
+    ]
+    return featuredIds
+      .map((id) => ideas.find((i) => i.id === id))
+      .filter((i): i is NonNullable<typeof i> => Boolean(i))
+  }, [])
 
   const recoProfile = useMemo(
     () => getRecommendationProfile(),
@@ -210,7 +224,51 @@ export function HomeScreen() {
         </div>
       </section>
 
-      {/* 4. Small Selection of Relevant Suggestions */}
+      {/* 4. Visual Discovery Grid ("Explore & Create") */}
+      {curatedDiscovery.length > 0 && (
+        <section className="mt-5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="min-w-0 break-words text-base font-bold text-[#18261D]">
+              {t("home.exploreCreate")}
+            </h3>
+            <button
+              type="button"
+              onClick={() => navigate("/explore")}
+              className="shrink-0 text-xs font-bold text-[#246B49] hover:underline cursor-pointer"
+            >
+              {t("home.seeAll")}
+            </button>
+          </div>
+          <div className="mt-2.5 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+            {curatedDiscovery.map((rawIdea) => {
+              const idea = localizeIdea(rawIdea)
+              return (
+                <VisualCard
+                  key={idea.id}
+                  idea={rawIdea}
+                  lang={lang}
+                  variant="discovery"
+                  eyebrow={idea.eyebrow}
+                  title={idea.title}
+                  description={idea.description}
+                  metaSlot={
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#55685B]">
+                      <Icon name="clock" size={12} />
+                      {idea.time}
+                    </span>
+                  }
+                  onClick={() => {
+                    setSelectedIdea(idea)
+                    navigate(`/journey/4/${idea.id}`)
+                  }}
+                />
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 5. Small Selection of Relevant Suggestions */}
       {homeSuggestions.length > 0 && (
         <section className="mt-5">
           <div className="flex items-center justify-between">

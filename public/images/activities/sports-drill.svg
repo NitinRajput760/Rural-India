@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7F3EA"/>
+      <stop offset="100%" stop-color="#F7EFE1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="530" cy="85" r="44" fill="#F2B84B" opacity="0.35"/>
+  <!-- Court surface & chalk lines -->
+  <polygon points="110,275 530,275 585,365 55,365" fill="#E8DCC8"/>
+  <polygon points="125,282 515,282 560,355 80,355" fill="none" stroke="#FAF7F0" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="320" y1="282" x2="320" y2="355" stroke="#FAF7F0" stroke-width="4" stroke-dasharray="10 8"/>
+  <!-- Net & posts -->
+  <line x1="150" y1="155" x2="150" y2="290" stroke="#246B49" stroke-width="7" stroke-linecap="round"/>
+  <line x1="490" y1="155" x2="490" y2="290" stroke="#246B49" stroke-width="7" stroke-linecap="round"/>
+  <rect x="154" y="162" width="332" height="72" rx="4" fill="#FAF7F0" fill-opacity="0.45" stroke="#246B49" stroke-width="3"/>
+  <line x1="154" y1="186" x2="486" y2="186" stroke="#246B49" stroke-width="2" opacity="0.35"/>
+  <line x1="154" y1="210" x2="486" y2="210" stroke="#246B49" stroke-width="2" opacity="0.35"/>
+  <line x1="220" y1="162" x2="220" y2="234" stroke="#246B49" stroke-width="2" opacity="0.35"/>
+  <line x1="286" y1="162" x2="286" y2="234" stroke="#246B49" stroke-width="2" opacity="0.35"/>
+  <line x1="352" y1="162" x2="352" y2="234" stroke="#246B49" stroke-width="2" opacity="0.35"/>
+  <line x1="418" y1="162" x2="418" y2="234" stroke="#246B49" stroke-width="2" opacity="0.35"/>
+  <!-- Centered volleyball above net -->
+  <circle cx="320" cy="148" r="44" fill="#FAF7F0" stroke="#246B49" stroke-width="4"/>
+  <path d="M280 134 Q320 158 360 134 M284 166 Q320 140 356 166 M320 104 Q300 148 320 192" fill="none" stroke="#C86D44" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

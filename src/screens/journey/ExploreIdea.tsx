@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { ScreenShell } from "@/components/layout/ScreenShell"
+import { ActivityThumbnail } from "@/components/ui/VisualCard"
 import { FieldLabel } from "@/components/ui/FieldLabel"
 import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
@@ -94,7 +95,13 @@ export function ExploreIdeaScreen() {
       title={currentIdea.title}
       onBack={() => navigate(-1)}
     >
-      <div className="mt-4 rounded-2xl bg-[#EAF2E8] p-4 text-[#29563B]">
+      <ActivityThumbnail
+        idea={rawIdea}
+        lang={lang}
+        aspectClass="aspect-[16/9]"
+        className="mt-3 rounded-2xl border border-[#DCE8DD] shadow-xs"
+      />
+      <div className="mt-3.5 rounded-2xl bg-[#EAF2E8] p-4 text-[#29563B]">
         <p className="text-sm leading-relaxed font-medium">
           {currentIdea.description}
         </p>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF2E4"/>
+      <stop offset="100%" stop-color="#E7F2EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <!-- Warm village morning landscape inside camera viewfinder -->
+  <rect x="105" y="65" width="430" height="270" rx="22" fill="#FFFDF8" stroke="#1D2F24" stroke-width="4"/>
+  <rect x="125" y="85" width="390" height="190" rx="12" fill="#F8E7CA"/>
+  <!-- Sun & soft hills -->
+  <circle cx="430" cy="130" r="28" fill="#F2B84B"/>
+  <path d="M125 230 Q220 175 320 220 Q420 175 515 225 L515 275 L125 275 Z" fill="#8DB997"/>
+  <!-- Rural cottage & tree -->
+  <rect x="210" y="185" width="95" height="65" rx="4" fill="#FAF7F0" stroke="#7A4F2B" stroke-width="3"/>
+  <polygon points="198,188 257,145 316,188" fill="#C86D44"/>
+  <rect x="245" y="214" width="24" height="36" rx="3" fill="#7A4F2B"/>
+  <circle cx="375" cy="195" r="34" fill="#246B49"/>
+  <rect x="370" y="220" width="10" height="34" fill="#7A4F2B"/>
+  <!-- Viewfinder corners -->
+  <path d="M145 115 V98 H162 M478 98 H495 V115 M145 245 V262 H162 M478 262 H495 V245" fill="none" stroke="#1D2F24" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- 5-photo story strip dots at bottom -->
+  <rect x="145" y="290" width="58" height="32" rx="6" fill="#246B49"/>
+  <rect x="216" y="290" width="58" height="32" rx="6" fill="#C86D44"/>
+  <rect x="287" y="290" width="58" height="32" rx="6" fill="#E39B38"/>
+  <rect x="358" y="290" width="58" height="32" rx="6" fill="#4C9A6A"/>
+  <rect x="429" y="290" width="58" height="32" rx="6" fill="#89B399"/>
+</svg>

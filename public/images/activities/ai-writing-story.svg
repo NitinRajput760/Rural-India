@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF3E4"/>
+      <stop offset="100%" stop-color="#EAF2EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="95" cy="70" r="90" fill="#C86D44" opacity="0.08"/>
+  <circle cx="560" cy="340" r="110" fill="#C86D44" opacity="0.08"/>
+  
+      <path d="M135 280 Q230 250 320 280 Q410 250 505 280 L505 110 Q410 85 320 115 Q230 85 135 110 Z" fill="#FAF7F0" stroke="#246B49" stroke-width="3.5"/>
+      <line x1="320" y1="115" x2="320" y2="280" stroke="#246B49" stroke-width="2.5" opacity="0.4"/>
+      <circle cx="215" cy="170" r="18" fill="#246B49"/>
+      <path d="M233 170 L285 145 M233 170 L285 205" stroke="#C86D44" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="290" cy="145" r="12" fill="#C86D44"/>
+      <circle cx="290" cy="205" r="12" fill="#4C9A6A"/>
+      <line x1="355" y1="150" x2="465" y2="150" stroke="#8FA897" stroke-width="4" stroke-linecap="round"/>
+      <line x1="355" y1="180" x2="450" y2="180" stroke="#8FA897" stroke-width="4" stroke-linecap="round"/>
+      <line x1="355" y1="210" x2="460" y2="210" stroke="#8FA897" stroke-width="4" stroke-linecap="round"/>
+    
+</svg>

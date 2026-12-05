@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useMemo } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { Icon } from "@/components/ui/Icon"
+import { ActivityThumbnail } from "@/components/ui/VisualCard"
 import { ideas } from "@/data/ideas"
 import { getContextualPrompts } from "@/services/assistant"
 import { getIdeaCircumstanceFit } from "@/services/adaptability"
@@ -776,8 +777,31 @@ export function CompanionDrawer({
                           lang,
                         )
                         return (
-                          <div className="mt-3 rounded-2xl border border-[#DCE8DD] bg-[#F6FAF6] p-3 text-xs">
-                            <div className="flex items-start justify-between gap-2">
+                          <div className="mt-3 overflow-hidden rounded-2xl border border-[#DCE8DD] bg-[#F6FAF6] text-xs">
+                            <ActivityThumbnail
+                              idea={rawMatched}
+                              lang={lang}
+                              aspectClass="aspect-[16/9]"
+                              topRightSlot={
+                                <button
+                                  type="button"
+                                  onClick={() => toggleSavedIdea(matchedIdea.id)}
+                                  aria-label={
+                                    isSaved
+                                      ? `Remove ${matchedIdea.title} from saved`
+                                      : `Save ${matchedIdea.title} for later`
+                                  }
+                                  className={`rounded-lg px-2 py-1 text-[10px] font-bold shadow-xs backdrop-blur-xs cursor-pointer ${
+                                    isSaved
+                                      ? "bg-[#246B49] text-white"
+                                      : "bg-white/95 text-[#526658]"
+                                  }`}
+                                >
+                                  {isSaved ? "Saved ✓" : "Save"}
+                                </button>
+                              }
+                            />
+                            <div className="p-3">
                               <div className="min-w-0">
                                 <span className="text-[10px] font-bold tracking-wider text-[#2F6443] uppercase">
                                   {matchedIdea.eyebrow}
@@ -786,47 +810,31 @@ export function CompanionDrawer({
                                   {matchedIdea.title}
                                 </p>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => toggleSavedIdea(matchedIdea.id)}
-                                aria-label={
-                                  isSaved
-                                    ? `Remove ${matchedIdea.title} from saved`
-                                    : `Save ${matchedIdea.title} for later`
-                                }
-                                className={`rounded-lg px-2 py-1 text-[10px] font-bold cursor-pointer ${
-                                  isSaved
-                                    ? "bg-[#E0EFE3] text-[#1E5638]"
-                                    : "bg-white text-[#526658] border border-[#DCE4DA]"
-                                }`}
-                              >
-                                {isSaved ? "Saved ✓" : "Save"}
-                              </button>
-                            </div>
-                            <p className="mt-1 text-[11px] text-[#516356]">
-                              ⏱ {matchedIdea.time} • {fit.costLabel}
-                            </p>
-                            <div className="mt-2.5 flex flex-wrap gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleOpenActivity(matchedIdea.id)
-                                }
-                                className="flex-1 rounded-xl bg-[#246B49] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#1B5338] cursor-pointer"
-                              >
-                                Explore this idea
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleAddOrContinueProject(matchedIdea.id)
-                                }
-                                className="rounded-xl border border-[#C6DEC9] bg-white px-2.5 py-2 text-[11px] font-bold text-[#205739] hover:bg-[#EBF4ED] cursor-pointer"
-                              >
-                                {existingProj
-                                  ? "Continue project"
-                                  : "Add to project"}
-                              </button>
+                              <p className="mt-1 text-[11px] text-[#516356]">
+                                ⏱ {matchedIdea.time} • {fit.costLabel}
+                              </p>
+                              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleOpenActivity(matchedIdea.id)
+                                  }
+                                  className="flex-1 rounded-xl bg-[#246B49] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#1B5338] cursor-pointer"
+                                >
+                                  Explore this idea
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleAddOrContinueProject(matchedIdea.id)
+                                  }
+                                  className="rounded-xl border border-[#C6DEC9] bg-white px-2.5 py-2 text-[11px] font-bold text-[#205739] hover:bg-[#EBF4ED] cursor-pointer"
+                                >
+                                  {existingProj
+                                    ? "Continue project"
+                                    : "Add to project"}
+                                </button>
+                              </div>
                             </div>
                           </div>
                         )

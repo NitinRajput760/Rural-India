@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { useAppState } from "@/context/AppContext"
 import { MainShell } from "@/components/layout/MainShell"
 import { Icon } from "@/components/ui/Icon"
+import { VisualCard } from "@/components/ui/VisualCard"
 import { ideas } from "@/data/ideas"
 import { useTranslation } from "@/services/i18n"
 import type { Idea, UserProject } from "@/types"
@@ -15,7 +16,7 @@ export function MyProjectsScreen({
   defaultTab?: UnifiedTab
 }) {
   const navigate = useNavigate()
-  const { t, localizeIdea } = useTranslation()
+  const { t, lang, localizeIdea } = useTranslation()
   const {
     projects,
     savedIdeaIds,
@@ -116,59 +117,53 @@ export function MyProjectsScreen({
               const existingProject = projects[idea.id]
 
               return (
-                <article
+                <VisualCard
                   key={idea.id}
-                  className="rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="rounded-full bg-[#EBF2EA] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#2F6443] uppercase">
-                        {idea.eyebrow}
-                      </span>
-                      <h2 className="mt-1.5 text-base font-bold text-[#142318]">
-                        {idea.title}
-                      </h2>
-                    </div>
+                  idea={rawIdea}
+                  lang={lang}
+                  variant="project"
+                  eyebrow={idea.eyebrow}
+                  title={idea.title}
+                  description={idea.description}
+                  onClick={() => handleOpenSavedDetails(idea)}
+                  topRightSlot={
                     <button
                       type="button"
                       onClick={() => toggleSavedIdea(idea.id)}
                       aria-label={`Remove ${idea.title} from saved`}
-                      className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F1E9] text-[#246B49] hover:bg-[#D9EBDD] cursor-pointer"
+                      className="flex size-8 items-center justify-center rounded-xl bg-[#246B49] text-white shadow-xs hover:bg-[#1C5439] cursor-pointer"
                     >
-                      <Icon name="bookmark" size={16} />
+                      <Icon name="bookmark" size={15} />
                     </button>
-                  </div>
-
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#516356]">
-                    {idea.description}
-                  </p>
-
-                  <div className="mt-3.5 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        existingProject
-                          ? handleResume(existingProject)
-                          : handleStartFromSaved(idea)
-                      }
-                      className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#246B49] text-xs font-bold text-white shadow-2xs transition hover:bg-[#1C5439] cursor-pointer"
-                    >
-                      <span>
-                        {existingProject
-                          ? t("projects.continueProject")
-                          : t("projects.startProject")}
-                      </span>
-                      <Icon name="arrow" size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSavedDetails(idea)}
-                      className="min-h-10 rounded-xl border border-[#DCE4DA] bg-white px-3 text-xs font-semibold text-[#415547] hover:bg-[#F4F8F4] cursor-pointer"
-                    >
-                      {t("projects.details")}
-                    </button>
-                  </div>
-                </article>
+                  }
+                  footerSlot={
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          existingProject
+                            ? handleResume(existingProject)
+                            : handleStartFromSaved(idea)
+                        }
+                        className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#246B49] px-3 text-xs font-bold text-white shadow-2xs transition hover:bg-[#1C5439] cursor-pointer"
+                      >
+                        <span>
+                          {existingProject
+                            ? t("projects.continueProject")
+                            : t("projects.startProject")}
+                        </span>
+                        <Icon name="arrow" size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenSavedDetails(idea)}
+                        className="min-h-10 shrink-0 rounded-xl border border-[#DCE4DA] bg-white px-3 text-xs font-semibold text-[#415547] hover:bg-[#F4F8F4] cursor-pointer"
+                      >
+                        {t("projects.details")}
+                      </button>
+                    </div>
+                  }
+                />
               )
             })
           ) : (
@@ -215,72 +210,83 @@ export function MyProjectsScreen({
                 ? localizeIdea(matchedCat).title
                 : project.title
 
+              const fallbackVisualIdea = matchedCat || {
+                id: project.ideaId,
+                title: displayTitle,
+                eyebrow: project.eyebrow || "Project",
+              }
+
               return (
-                <article
+                <VisualCard
                   key={project.ideaId}
-                  className="rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs"
-                >
-                  <div className="flex items-center justify-between">
+                  idea={fallbackVisualIdea}
+                  lang={lang}
+                  variant="project"
+                  title={displayTitle}
+                  onClick={() => handleResume(project)}
+                  topLeftSlot={
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-xs backdrop-blur-xs ${
                         project.status === "paused"
-                          ? "bg-[#F7EFE1] text-[#7A643E]"
-                          : "bg-[#EDF5ED] text-[#246B49]"
+                          ? "bg-[#F7EFE1]/95 text-[#7A643E]"
+                          : "bg-white/95 text-[#246B49]"
                       }`}
                     >
                       {project.status === "paused" ? "Paused" : "In progress"}
                     </span>
-                    <span className="text-xs font-semibold text-[#667068]">
+                  }
+                  topRightSlot={
+                    <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#3C4F42] shadow-xs backdrop-blur-xs">
                       Step {Math.min(project.currentStep + 1, totalSteps)} of{" "}
                       {totalSteps}
                     </span>
-                  </div>
-
-                  <h2 className="mt-1.5 text-base font-bold text-[#142318]">
-                    {displayTitle}
-                  </h2>
-                  <p className="mt-1 text-xs text-[#5D6F62]">
-                    Next:{" "}
-                    <span className="font-semibold text-[#1E2D22]">
-                      {currentStepTitle}
-                    </span>
-                  </p>
-
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#EAEFE8]">
-                    <div
-                      className="h-full rounded-full bg-[#246B49] transition-all duration-300"
-                      style={{ width: `${percent}%` }}
-                    />
-                  </div>
-
-                  <div className="mt-3.5 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleResume(project)}
-                      className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#246B49] text-xs font-bold text-white shadow-2xs transition hover:bg-[#1C5439] cursor-pointer"
-                    >
-                      <span>{t("projects.resumeStep")}</span>
-                      <Icon name="arrow" size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleTogglePause(project)}
-                      className="min-h-10 rounded-xl border border-[#DCE4DA] bg-white px-3 text-xs font-semibold text-[#415547] hover:bg-[#F4F8F4] cursor-pointer"
-                    >
-                      {project.status === "paused"
-                        ? t("projects.resume")
-                        : t("projects.pause")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setProjectToDelete(project)}
-                      aria-label={`Delete project ${project.title}`}
-                      className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E8D4D4] bg-[#FFFBFB] text-[#8C3434] hover:bg-[#FCEEEE] cursor-pointer"
-                    >
-                      <Icon name="trash" size={15} />
-                    </button>
-                  </div>
-                </article>
+                  }
+                  bodySlot={
+                    <>
+                      <p className="text-xs text-[#5D6F62]">
+                        Next:{" "}
+                        <span className="font-semibold text-[#1E2D22]">
+                          {currentStepTitle}
+                        </span>
+                      </p>
+                      <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[#EAEFE8]">
+                        <div
+                          className="h-full rounded-full bg-[#246B49] transition-all duration-300"
+                          style={{ width: `${percent}%` }}
+                        />
+                      </div>
+                    </>
+                  }
+                  footerSlot={
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleResume(project)}
+                        className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#246B49] px-3 text-xs font-bold text-white shadow-2xs transition hover:bg-[#1C5439] cursor-pointer"
+                      >
+                        <span>{t("projects.resumeStep")}</span>
+                        <Icon name="arrow" size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePause(project)}
+                        className="min-h-10 shrink-0 rounded-xl border border-[#DCE4DA] bg-white px-3 text-xs font-semibold text-[#415547] hover:bg-[#F4F8F4] cursor-pointer"
+                      >
+                        {project.status === "paused"
+                          ? t("projects.resume")
+                          : t("projects.pause")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setProjectToDelete(project)}
+                        aria-label={`Delete project ${project.title}`}
+                        className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E8D4D4] bg-[#FFFBFB] text-[#8C3434] hover:bg-[#FCEEEE] cursor-pointer"
+                      >
+                        <Icon name="trash" size={15} />
+                      </button>
+                    </div>
+                  }
+                />
               )
             })
           ) : (
@@ -319,50 +325,60 @@ export function MyProjectsScreen({
                 ? localizeIdea(matchedCat).title
                 : project.title
 
+              const fallbackVisualIdea = matchedCat || {
+                id: project.ideaId,
+                title: displayTitle,
+                eyebrow: project.eyebrow || "Completed",
+              }
+
               return (
-              <article
+              <VisualCard
                 key={project.ideaId}
-                className="rounded-2xl border border-[#E3ECE1] bg-white p-4 shadow-xs"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#DDEBDD] px-2.5 py-0.5 text-[11px] font-bold text-[#246B49]">
+                idea={fallbackVisualIdea}
+                lang={lang}
+                variant="project"
+                title={displayTitle}
+                onClick={() => handleResume(project)}
+                topLeftSlot={
+                  <span className="rounded-full bg-[#DDEBDD]/95 px-2.5 py-0.5 text-[11px] font-bold text-[#246B49] shadow-xs backdrop-blur-xs">
                     {t("projects.triedFinished")}
                   </span>
-                  <span className="text-[11px] font-medium text-[#667068]">
-                    {project.completedAt
-                      ? new Date(project.completedAt).toLocaleDateString()
-                      : ""}
-                  </span>
-                </div>
-
-                <h2 className="mt-1.5 text-base font-bold text-[#142318]">
-                  {displayTitle}
-                </h2>
-                {project.reflections.learned && (
-                  <p className="mt-1 text-xs italic text-[#4E6355]">
-                    &ldquo;{project.reflections.learned}&rdquo;
-                  </p>
-                )}
-
-                <div className="mt-3.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleResume(project)}
-                    className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#CFE0D3] bg-[#F4F9F5] text-xs font-bold text-[#20593A] hover:bg-[#E7F3EA] cursor-pointer"
-                  >
-                    <span>{t("projects.revisitReflection")}</span>
-                    <Icon name="arrow" size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setProjectToDelete(project)}
-                    aria-label={`Delete project ${project.title}`}
-                    className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E8D4D4] bg-[#FFFBFB] text-[#8C3434] hover:bg-[#FCEEEE] cursor-pointer"
-                  >
-                    <Icon name="trash" size={15} />
-                  </button>
-                </div>
-              </article>
+                }
+                topRightSlot={
+                  project.completedAt ? (
+                    <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-[#4A5A4E] shadow-xs backdrop-blur-xs">
+                      {new Date(project.completedAt).toLocaleDateString()}
+                    </span>
+                  ) : undefined
+                }
+                bodySlot={
+                  project.reflections.learned ? (
+                    <p className="text-xs italic text-[#4E6355]">
+                      &ldquo;{project.reflections.learned}&rdquo;
+                    </p>
+                  ) : undefined
+                }
+                footerSlot={
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleResume(project)}
+                      className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#CFE0D3] bg-[#F4F9F5] px-3 text-xs font-bold text-[#20593A] hover:bg-[#E7F3EA] cursor-pointer"
+                    >
+                      <span>{t("projects.revisitReflection")}</span>
+                      <Icon name="arrow" size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setProjectToDelete(project)}
+                      aria-label={`Delete project ${project.title}`}
+                      className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E8D4D4] bg-[#FFFBFB] text-[#8C3434] hover:bg-[#FCEEEE] cursor-pointer"
+                    >
+                      <Icon name="trash" size={15} />
+                    </button>
+                  </div>
+                }
+              />
               )
             })
           ) : (

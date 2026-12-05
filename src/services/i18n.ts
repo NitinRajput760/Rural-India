@@ -91,6 +91,8 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "आज़माने के लिए आसान आइडिया",
   },
   "home.seeMore": { en: "See more", hi: "और देखें" },
+  "home.exploreCreate": { en: "Explore & Create", hi: "खोजें और बनाएं" },
+  "home.seeAll": { en: "See all", hi: "सभी देखें" },
   "home.companionPromptTitle": {
     en: "Need a spark or stuck on a step?",
     hi: "नया आइडिया चाहिए या कहीं अटक गए हैं?",
