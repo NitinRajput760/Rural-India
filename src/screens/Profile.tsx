@@ -72,14 +72,6 @@ export function ProfileScreen() {
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate("/onboarding/review")}
-          className="mt-4 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#EDF5ED] px-3 text-xs font-bold text-[#205C3D] transition hover:bg-[#E1EFE1]"
-        >
-          <span>View onboarding summary</span>
-          <Icon name="arrow" size={14} />
-        </button>
       </section>
 
       {/* Interests Section */}
@@ -95,7 +87,7 @@ export function ProfileScreen() {
           </div>
           <button
             type="button"
-            onClick={() => navigate("/setup/interests")}
+            onClick={() => navigate("/setup/about")}
             className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
           >
             Edit all
@@ -134,7 +126,7 @@ export function ProfileScreen() {
           </div>
           <button
             type="button"
-            onClick={() => navigate("/setup/abilities")}
+            onClick={() => navigate("/setup/about")}
             className="rounded-xl bg-[#EDF5EE] px-3 py-1.5 text-xs font-bold text-[#246B49] hover:bg-[#E0EFE2] cursor-pointer"
           >
             Edit all

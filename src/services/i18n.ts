@@ -414,6 +414,87 @@ const translations: Record<string, { en: string; hi: string }> = {
     en: "Explore more ideas",
     hi: "और आइडिया खोजें",
   },
+
+  // Simplified 2-Screen Onboarding
+  "onboard.aboutEyebrow": { en: "About you", hi: "आपके बारे में" },
+  "onboard.aboutTitle": {
+    en: "Interests & abilities",
+    hi: "आपकी रुचियाँ और क्षमताएँ",
+  },
+  "onboard.aboutSub": {
+    en: "Optional. Pick anything that fits — you can change this anytime.",
+    hi: "वैकल्पिक। जो सही लगे चुनें — आप इसे कभी भी बदल सकते हैं।",
+  },
+  "onboard.interestsTitle": {
+    en: "What do you enjoy?",
+    hi: "आपको क्या पसंद है?",
+  },
+  "onboard.interestsSub": {
+    en: "Things you feel curious about — no skill needed.",
+    hi: "जिन चीज़ों में आपकी दिलचस्पी है — पहले से अनुभव ज़रूरी नहीं।",
+  },
+  "onboard.abilitiesTitle": {
+    en: "What can you already do?",
+    hi: "आप पहले से क्या कर सकते हैं?",
+  },
+  "onboard.abilitiesSub": {
+    en: "Everyday things count — no formal training needed.",
+    hi: "रोज़मर्रा की छोटी-बड़ी क्षमताएँ भी गिनी जाती हैं।",
+  },
+  "onboard.addCustomInterest": {
+    en: "Add your own interest",
+    hi: "अपनी कोई और रुचि जोड़ें",
+  },
+  "onboard.addCustomAbility": {
+    en: "Add your own ability",
+    hi: "अपनी कोई और क्षमता जोड़ें",
+  },
+  "onboard.addBtn": { en: "+ Add", hi: "+ जोड़ें" },
+  "onboard.selectedCount": {
+    en: "{count} selected",
+    hi: "{count} चुने",
+  },
+  "onboard.nextResources": {
+    en: "Next: Your resources",
+    hi: "आगे: आपके संसाधन",
+  },
+  "onboard.skipToExplore": {
+    en: "Skip & explore",
+    hi: "छोड़ें और खोजें",
+  },
+  "onboard.resourcesEyebrow": {
+    en: "Optional setup",
+    hi: "वैकल्पिक जानकारी",
+  },
+  "onboard.resourcesTitle": {
+    en: "Your available resources",
+    hi: "आपके पास क्या उपलब्ध है?",
+  },
+  "onboard.resourcesSub": {
+    en: "Helps recommend realistic activities for your time, budget, and tools.",
+    hi: "इससे आपके समय, बजट और सामान के अनुसार सही आइडिया दिखाने में मदद मिलती है।",
+  },
+  "onboard.optionalTag": { en: "Optional", hi: "वैकल्पिक" },
+  "onboard.finishExplore": {
+    en: "Start exploring",
+    hi: "खोजना शुरू करें",
+  },
+  "onboard.saveChanges": {
+    en: "Save changes",
+    hi: "बदलाव सेव करें",
+  },
+  "onboard.skipStep": {
+    en: "Skip this step",
+    hi: "यह चरण छोड़ें",
+  },
+  "onboard.resTime": { en: "Available time", hi: "उपलब्ध समय" },
+  "onboard.resBudget": { en: "Budget", hi: "बजट" },
+  "onboard.resDevices": { en: "Devices", hi: "डिवाइस" },
+  "onboard.resInternet": { en: "Internet access", hi: "इंटरनेट" },
+  "onboard.resTools": {
+    en: "Tools & materials",
+    hi: "सामान और औज़ार",
+  },
 }
 
 export function resolveUILang(language?: string): UILang {

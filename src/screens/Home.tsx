@@ -111,7 +111,7 @@ export function HomeScreen() {
           {!hasProfileInfo && (
             <button
               type="button"
-              onClick={() => navigate("/setup/interests")}
+              onClick={() => navigate("/setup/about")}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border border-[#C9DBC9] bg-white/80 px-3.5 text-xs font-bold text-[#255C3D] transition hover:bg-white cursor-pointer"
             >
               <span>{t("home.personalize")}</span>

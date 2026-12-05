@@ -6,22 +6,23 @@ import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
 import { Icon } from "@/components/ui/Icon"
 import { circumstanceOptions } from "@/data/ideas"
+import { useTranslation } from "@/services/i18n"
 import type { IconName } from "@/types"
 
 type SectionKey = "time" | "budget" | "devices" | "internet" | "resources"
 
 export function CircumstancesSetupScreen() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const {
     situation,
     updateSituation,
     toggleSituationResource,
-    updateProfile,
     completeOnboarding,
     profile,
   } = useAppState()
 
-  // Progressive disclosure: start with Time & Budget open, others expand on tap
+  // Compact progressive disclosure: Time & Budget open by default, others expand on tap
   const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
     time: true,
     budget: true,
@@ -35,12 +36,11 @@ export function CircumstancesSetupScreen() {
   }
 
   const handleFinish = () => {
-    updateProfile({ onboardingStep: 4 })
+    completeOnboarding()
     if (profile.hasCompletedOnboarding) {
       navigate("/profile")
     } else {
-      completeOnboarding()
-      navigate("/onboarding/review")
+      navigate("/explore")
     }
   }
 
@@ -59,40 +59,40 @@ export function CircumstancesSetupScreen() {
   }> = [
     {
       key: "time",
-      title: "Time",
+      title: t("onboard.resTime"),
       icon: "clock",
-      summary: situation.time || "Optional",
+      summary: situation.time || t("onboard.optionalTag"),
       options: circumstanceOptions.time,
     },
     {
       key: "budget",
-      title: "Budget",
+      title: t("onboard.resBudget"),
       icon: "wallet",
-      summary: situation.budget || "Optional",
+      summary: situation.budget || t("onboard.optionalTag"),
       options: circumstanceOptions.budget,
     },
     {
       key: "devices",
-      title: "Devices",
+      title: t("onboard.resDevices"),
       icon: "sliders",
-      summary: situation.devices || "Optional",
+      summary: situation.devices || t("onboard.optionalTag"),
       options: circumstanceOptions.devices,
     },
     {
       key: "internet",
-      title: "Internet",
+      title: t("onboard.resInternet"),
       icon: "globe",
-      summary: situation.internet || "Optional",
+      summary: situation.internet || t("onboard.optionalTag"),
       options: circumstanceOptions.internet,
     },
     {
       key: "resources",
-      title: "Resources",
+      title: t("onboard.resTools"),
       icon: "folder",
       summary:
         situation.resources && situation.resources.length > 0
-          ? `${situation.resources.length} selected`
-          : "Optional",
+          ? t("onboard.selectedCount", { count: situation.resources.length })
+          : t("onboard.optionalTag"),
       multi: true,
       options: circumstanceOptions.resources,
     },
@@ -100,15 +100,18 @@ export function CircumstancesSetupScreen() {
 
   return (
     <ScreenShell
-      step={3}
-      maxSteps={3}
-      eyebrow="3 of 3 • Circumstances"
-      title="What do you have available?"
-      onBack={() => navigate("/setup/abilities")}
+      step={2}
+      maxSteps={2}
+      eyebrow={t("onboard.resourcesEyebrow")}
+      title={t("onboard.resourcesTitle")}
+      onBack={() =>
+        profile.hasCompletedOnboarding
+          ? navigate("/profile")
+          : navigate("/setup/about")
+      }
     >
-      <p className="mt-2 text-xs leading-relaxed text-[#516356]">
-        Optional. Helps match realistic, low-cost ideas to your day. Change
-        anytime in Profile.
+      <p className="mt-1.5 text-xs leading-relaxed text-[#516356]">
+        {t("onboard.resourcesSub")}
       </p>
 
       <div className="mt-4 space-y-2.5">
@@ -123,7 +126,7 @@ export function CircumstancesSetupScreen() {
                 type="button"
                 onClick={() => toggleSection(sec.key)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F7FAF6] cursor-pointer"
+                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7FAF6] cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 items-center justify-center rounded-xl bg-[#EBF3EB] text-[#246B49]">
@@ -134,7 +137,7 @@ export function CircumstancesSetupScreen() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="max-w-[140px] truncate rounded-full bg-[#F1F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#425E4B]">
+                  <span className="max-w-[130px] truncate rounded-full bg-[#F1F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#425E4B]">
                     {sec.summary}
                   </span>
                   <span className="text-xs font-bold text-[#617567]">
@@ -144,7 +147,7 @@ export function CircumstancesSetupScreen() {
               </button>
 
               {isOpen && (
-                <div className="border-t border-[#EEF3EC] px-4 pb-4 pt-3">
+                <div className="border-t border-[#EEF3EC] px-4 pb-3.5 pt-3">
                   <div className="flex flex-wrap gap-2">
                     {sec.options.map((option) => {
                       const selected = sec.multi
@@ -185,11 +188,13 @@ export function CircumstancesSetupScreen() {
 
       <div className="mt-6 space-y-2">
         <PrimaryButton onClick={handleFinish}>
-          {profile.hasCompletedOnboarding ? "Save changes" : "Review & finish"}{" "}
+          {profile.hasCompletedOnboarding
+            ? t("onboard.saveChanges")
+            : t("onboard.finishExplore")}{" "}
           <Icon name="arrow" size={17} />
         </PrimaryButton>
         <SecondaryButton onClick={handleSkipToExplore}>
-          Skip setup & explore
+          {t("onboard.skipStep")}
         </SecondaryButton>
       </div>
     </ScreenShell>

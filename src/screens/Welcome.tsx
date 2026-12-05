@@ -22,13 +22,9 @@ export function WelcomeScreen() {
     if (profile.hasCompletedOnboarding) {
       navigate("/home")
     } else if (profile.onboardingStep === 2) {
-      navigate("/setup/interests")
-    } else if (profile.onboardingStep === 3) {
       navigate("/setup/circumstances")
-    } else if (profile.onboardingStep >= 4) {
-      navigate("/onboarding/review")
     } else {
-      navigate("/onboarding/basics")
+      navigate("/setup/about")
     }
   }
 
