@@ -87,6 +87,15 @@ export const abilities = [
 ]
 
 export const interestDisplayNames: Record<string, string> = {
+  "Music and performing arts": "Music",
+  "Sports and physical activities": "Sports",
+  "Art, drawing and design": "Art",
+  "Technology and coding": "Tech",
+  "Gaming and digital creativity": "Gaming",
+  "Making, building and repairing": "Making",
+  "Nature and outdoor activities": "Nature",
+  "Communication and storytelling": "Speaking",
+  "Business and entrepreneurship": "Business",
   "Singing & music": "Music",
   "Repairing things": "Repair",
   "Farming & gardening": "Gardening",
@@ -109,20 +118,69 @@ export const interestDisplayNames: Record<string, string> = {
   AI: "AI",
 }
 
+export const interestHindiDisplayNames: Record<string, string> = {
+  "Music and performing arts": "संगीत",
+  "Sports and physical activities": "खेल",
+  "Art, drawing and design": "कला",
+  "Technology and coding": "तकनीक",
+  "Gaming and digital creativity": "गेमिंग",
+  "Making, building and repairing": "निर्माण",
+  "Nature and outdoor activities": "प्रकृति",
+  "Communication and storytelling": "संवाद",
+  "Business and entrepreneurship": "व्यापार",
+}
+
 export const abilityDisplayNames: Record<string, string> = {
+  "Playing an instrument": "Instrument",
+  "Singing or dancing": "Performing",
+  "Video editing": "Video",
+  Drawing: "Drawing",
+  "Explaining things to others": "Explaining",
+  "Problem-solving": "Logic",
+  "Organising activities": "Organising",
+  "Using digital tools": "Digital",
+  "Working with hands": "Hands-on",
+  "Sports and physical coordination": "Sports",
+  "Writing and communication": "Writing",
   "Working with my hands": "Hands-on",
   "Explaining clearly": "Speaking",
-  "Finding solutions": "Problem-solving",
+  "Finding solutions": "Logic",
   "Being patient": "Patience",
-  "Organising things": "Organizing",
+  "Organising things": "Organising",
   "Learning by watching": "Observing",
 }
 
-export function getDisplayInterestName(interest: string): string {
+export const abilityHindiDisplayNames: Record<string, string> = {
+  "Playing an instrument": "वाद्य",
+  "Singing or dancing": "गायन-नृत्य",
+  "Video editing": "वीडियो",
+  Drawing: "चित्रकारी",
+  "Explaining things to others": "समझाना",
+  "Problem-solving": "तर्क",
+  "Organising activities": "आयोजन",
+  "Using digital tools": "डिजिटल",
+  "Working with hands": "हस्तकला",
+  "Sports and physical coordination": "खेल",
+  "Writing and communication": "लेखन",
+}
+
+export function getDisplayInterestName(
+  interest: string,
+  lang: "en" | "hi" = "en",
+): string {
+  if (lang === "hi" && interestHindiDisplayNames[interest]) {
+    return interestHindiDisplayNames[interest]
+  }
   return interestDisplayNames[interest] || interest
 }
 
-export function getDisplayAbilityName(ability: string): string {
+export function getDisplayAbilityName(
+  ability: string,
+  lang: "en" | "hi" = "en",
+): string {
+  if (lang === "hi" && abilityHindiDisplayNames[ability]) {
+    return abilityHindiDisplayNames[ability]
+  }
   return abilityDisplayNames[ability] || ability
 }
 

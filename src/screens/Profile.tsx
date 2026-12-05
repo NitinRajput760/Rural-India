@@ -16,7 +16,7 @@ import { useTranslation } from "@/services/i18n"
 
 export function ProfileScreen() {
   const navigate = useNavigate()
-  const { t, isHindi } = useTranslation()
+  const { t, lang, isHindi } = useTranslation()
   const {
     profile,
     updateProfile,
@@ -83,7 +83,7 @@ export function ProfileScreen() {
               {t("profile.whatEnjoy")}
             </h3>
             <p className="text-xs text-[#6F8073]">
-              Interests & curiosities ({selectedInterests.length} selected)
+              {t("onboard.selectedCount", { count: selectedInterests.length })}
             </p>
           </div>
           <button
@@ -109,7 +109,7 @@ export function ProfileScreen() {
                   toggleItem(interest, selectedInterests, setSelectedInterests)
                 }
               >
-                {getDisplayInterestName(interest)}
+                {getDisplayInterestName(interest, lang)}
               </ChoiceButton>
             )
           })}
@@ -124,9 +124,9 @@ export function ProfileScreen() {
               .map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
+                  className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
                 >
-                  {item}
+                  <span className="min-w-0 break-words">{item}</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -135,7 +135,7 @@ export function ProfileScreen() {
                       )
                     }
                     aria-label={`Remove ${item}`}
-                    className="flex size-4.5 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
+                    className="flex size-4.5 shrink-0 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
                   >
                     ×
                   </button>
@@ -153,7 +153,7 @@ export function ProfileScreen() {
               {t("profile.whatCanDo")}
             </h3>
             <p className="text-xs text-[#6F8073]">
-              Existing abilities ({selectedAbilities.length} selected)
+              {t("onboard.selectedCount", { count: selectedAbilities.length })}
             </p>
           </div>
           <button
@@ -179,7 +179,7 @@ export function ProfileScreen() {
                   toggleItem(ability, selectedAbilities, setSelectedAbilities)
                 }
               >
-                {getDisplayAbilityName(ability)}
+                {getDisplayAbilityName(ability, lang)}
               </ChoiceButton>
             )
           })}
@@ -265,22 +265,17 @@ export function ProfileScreen() {
             <Icon name="folder" size={17} />
             <span>Resources available</span>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+          <div className="mt-2.5 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
             {circumstanceOptions.resources.map((res) => {
               const selected = Boolean(situation.resources?.includes(res))
               return (
-                <button
+                <ChoiceButton
                   key={res}
-                  type="button"
+                  selected={selected}
                   onClick={() => toggleSituationResource(res)}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                    selected
-                      ? "border-[#246B49] bg-[#E6F2E9] text-[#1D5739]"
-                      : "border-[#DCE4DA] bg-[#FAFCF9] text-[#435548] hover:bg-[#EFF5EE]"
-                  }`}
                 >
                   {res}
-                </button>
+                </ChoiceButton>
               )
             })}
           </div>
@@ -293,7 +288,7 @@ export function ProfileScreen() {
           <Icon name="globe" size={17} />
           <span>{t("profile.languageLabel")}</span>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {[
             { value: "English", label: "English" },
             { value: "Hindi", label: "हिन्दी (Hindi)" },

@@ -38,8 +38,30 @@ export function InterestVisual({
     }
 
     if (
-      key.includes("music") ||
       key.includes("sing") ||
+      key.includes("danc") ||
+      key.includes("perform")
+    ) {
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+        >
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          <line x1="12" y1="19" x2="12" y2="22" />
+        </svg>
+      )
+    }
+
+    if (
+      key.includes("music") ||
+      key.includes("instrument") ||
       key.includes("guitar") ||
       key.includes("song") ||
       key.includes("audio")
@@ -61,7 +83,37 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("repair") || key.includes("tool") || key.includes("fix")) {
+    if (
+      key.includes("tech") ||
+      key.includes("digital") ||
+      key.includes("code") ||
+      key.includes("coding") ||
+      key.includes("robot") ||
+      key.includes("ai") ||
+      key.includes("web")
+    ) {
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+        >
+          <rect x="4" y="4" width="16" height="12" rx="2" />
+          <path d="M2 18h20M12 16v4" />
+        </svg>
+      )
+    }
+
+    if (
+      key.includes("repair") ||
+      key.includes("tool") ||
+      key.includes("fix") ||
+      key.includes("hand")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -104,7 +156,11 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("cook") || key.includes("food") || key.includes("tea")) {
+    if (
+      key.includes("cook") ||
+      key.includes("food") ||
+      key.includes("tea")
+    ) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -288,6 +344,26 @@ export function InterestVisual({
     }
 
     if (
+      key.includes("writ") ||
+      key.includes("book") ||
+      key.includes("story")
+    ) {
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+        >
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+      )
+    }
+
+    if (
       key.includes("communication") ||
       key.includes("explain") ||
       key.includes("speak")
@@ -324,7 +400,25 @@ export function InterestVisual({
       )
     }
 
-    if (key.includes("organis") || key.includes("organiz") || key.includes("problem")) {
+    if (key.includes("problem") || key.includes("logic") || key.includes("solv")) {
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+        >
+          <path d="M9 18h6" />
+          <path d="M10 22h4" />
+          <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+        </svg>
+      )
+    }
+
+    if (key.includes("organis") || key.includes("organiz")) {
       return (
         <svg
           viewBox="0 0 24 24"
@@ -337,26 +431,6 @@ export function InterestVisual({
         >
           <path d="M9 11l3 3L22 4" />
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-        </svg>
-      )
-    }
-
-    if (
-      key.includes("write") ||
-      key.includes("book") ||
-      key.includes("story")
-    ) {
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-5"
-        >
-          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
         </svg>
       )
     }

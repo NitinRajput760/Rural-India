@@ -7,7 +7,10 @@ import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
 import { Icon } from "@/components/ui/Icon"
 import { InterestVisual } from "@/components/ui/InterestVisual"
-import { everydayAbilityExamples } from "@/data/ideas"
+import {
+  everydayAbilityExamples,
+  getDisplayAbilityName,
+} from "@/data/ideas"
 
 export function AbilitiesSetupScreen() {
   const navigate = useNavigate()
@@ -78,7 +81,7 @@ export function AbilitiesSetupScreen() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {everydayAbilityExamples.map((ability) => {
             const isSelected = selectedAbilities.includes(ability)
             return (
@@ -90,7 +93,7 @@ export function AbilitiesSetupScreen() {
                   toggleItem(ability, selectedAbilities, setSelectedAbilities)
                 }
               >
-                {ability}
+                {getDisplayAbilityName(ability)}
               </ChoiceButton>
             )
           })}

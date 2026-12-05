@@ -226,7 +226,7 @@ export function ExploreIdeaScreen() {
         >
           {t("idea.seeSteps")} <Icon name="arrow" />
         </PrimaryButton>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           <SecondaryButton onClick={() => toggleSavedIdea(currentIdea.id)}>
             {isSaved ? t("card.saved") : t("card.save")}
           </SecondaryButton>

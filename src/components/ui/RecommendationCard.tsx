@@ -94,7 +94,7 @@ export function RecommendationCard({
       </div>
 
       {/* Short Description */}
-      <p className="mt-2 text-xs leading-relaxed text-[#516356]">
+      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#516356]">
         {idea.description}
       </p>
 

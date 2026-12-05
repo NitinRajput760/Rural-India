@@ -4,6 +4,7 @@ import { useAppState } from "@/context/AppContext"
 import { ScreenShell } from "@/components/layout/ScreenShell"
 import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
+import { ChoiceButton } from "@/components/ui/ChoiceButton"
 import { Icon } from "@/components/ui/Icon"
 import { circumstanceOptions } from "@/data/ideas"
 import { useTranslation } from "@/services/i18n"
@@ -137,24 +138,24 @@ export function CircumstancesSetupScreen() {
           return (
             <section
               key={sec.key}
-              className="overflow-hidden rounded-2xl border border-[#E3ECE1] bg-white shadow-2xs"
+              className="w-full min-w-0 rounded-2xl border border-[#E3ECE1] bg-white shadow-2xs"
             >
               <button
                 type="button"
                 onClick={() => toggleSection(sec.key)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7FAF6] cursor-pointer"
+                className="flex w-full min-w-0 items-center justify-between gap-2 px-4 py-3 text-left transition-colors hover:bg-[#F7FAF6] cursor-pointer"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-xl bg-[#EBF3EB] text-[#246B49]">
+                <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#EBF3EB] text-[#246B49]">
                     <Icon name={sec.icon} size={16} />
                   </span>
-                  <span className="text-sm font-bold text-[#18261D]">
+                  <span className="min-w-0 break-words text-sm font-bold text-[#18261D]">
                     {sec.title}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="max-w-[130px] truncate rounded-full bg-[#F1F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#425E4B]">
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className="max-w-[120px] truncate rounded-full bg-[#F1F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#425E4B]">
                     {sec.summary}
                   </span>
                   <span className="text-xs font-bold text-[#617567]">
@@ -165,16 +166,16 @@ export function CircumstancesSetupScreen() {
 
               {isOpen && (
                 <div className="border-t border-[#EEF3EC] px-4 pb-3.5 pt-3">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                     {sec.options.map((option) => {
                       const selected = sec.multi
                         ? Boolean(situation.resources?.includes(option))
                         : situation[sec.key] === option
 
                       return (
-                        <button
+                        <ChoiceButton
                           key={option}
-                          type="button"
+                          selected={selected}
                           onClick={() => {
                             if (sec.multi) {
                               toggleSituationResource(option)
@@ -185,14 +186,9 @@ export function CircumstancesSetupScreen() {
                               )
                             }
                           }}
-                          className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                            selected
-                              ? "border-[#246B49] bg-[#E6F2E9] text-[#1D5739] shadow-2xs"
-                              : "border-[#DCE4DA] bg-[#FAFCF9] text-[#435548] hover:bg-[#EFF5EE]"
-                          }`}
                         >
                           {option}
-                        </button>
+                        </ChoiceButton>
                       )
                     })}
                   </div>

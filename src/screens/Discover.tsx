@@ -4,7 +4,11 @@ import { useAppState } from "@/context/AppContext"
 import { MainShell } from "@/components/layout/MainShell"
 import { Icon } from "@/components/ui/Icon"
 import { RecommendationCard } from "@/components/ui/RecommendationCard"
-import { ideas, broadInterestCategories } from "@/data/ideas"
+import {
+  ideas,
+  broadInterestCategories,
+  getDisplayInterestName,
+} from "@/data/ideas"
 import { useTranslation } from "@/services/i18n"
 import {
   getCategorizedRecommendations,
@@ -40,7 +44,7 @@ const inspirationExamples = [
 
 export function DiscoverScreen() {
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const {
     getRecommendationProfile,
@@ -375,11 +379,13 @@ export function DiscoverScreen() {
                   className="field bg-white text-xs font-semibold"
                 >
                   <option value="">First interest...</option>
-                  {broadInterestCategories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
+                  {broadInterestCategories
+                    .filter((cat) => cat !== "Other interests")
+                    .map((cat) => (
+                      <option key={cat} value={cat}>
+                        {getDisplayInterestName(cat, lang)}
+                      </option>
+                    ))}
                 </select>
                 <select
                   aria-label="Second interest to combine"
@@ -388,11 +394,13 @@ export function DiscoverScreen() {
                   className="field bg-white text-xs font-semibold"
                 >
                   <option value="">Second interest...</option>
-                  {broadInterestCategories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
+                  {broadInterestCategories
+                    .filter((cat) => cat !== "Other interests")
+                    .map((cat) => (
+                      <option key={cat} value={cat}>
+                        {getDisplayInterestName(cat, lang)}
+                      </option>
+                    ))}
                 </select>
               </div>
 

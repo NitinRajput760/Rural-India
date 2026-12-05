@@ -235,11 +235,11 @@ export function TryItScreen() {
           {isLastStep ? t("try.triedStep") : t("try.markComplete")}
         </PrimaryButton>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
         <button
           type="button"
           onClick={() => setIsCameraModalOpen(true)}
-          className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#246B49] bg-[#F1F7F3] px-4 py-3 text-sm font-bold text-[#1C593C] shadow-xs transition hover:bg-[#E3EFE6] active:scale-[0.99] cursor-pointer"
+          className="min-[360px]:col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#246B49] bg-[#F1F7F3] px-4 py-3 text-sm font-bold text-[#1C593C] shadow-xs transition hover:bg-[#E3EFE6] active:scale-[0.99] cursor-pointer"
         >
           <Icon name="camera" size={18} />
           <span>{t("try.askPhoto")}</span>

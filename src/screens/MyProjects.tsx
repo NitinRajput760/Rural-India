@@ -139,7 +139,7 @@ export function MyProjectsScreen({
                     </button>
                   </div>
 
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#516356]">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#516356]">
                     {idea.description}
                   </p>
 

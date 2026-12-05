@@ -7,7 +7,10 @@ import { PrimaryButton } from "@/components/ui/PrimaryButton"
 import { SecondaryButton } from "@/components/ui/SecondaryButton"
 import { Icon } from "@/components/ui/Icon"
 import { InterestVisual } from "@/components/ui/InterestVisual"
-import { broadInterestCategories } from "@/data/ideas"
+import {
+  broadInterestCategories,
+  getDisplayInterestName,
+} from "@/data/ideas"
 
 export function InterestsSetupScreen() {
   const navigate = useNavigate()
@@ -81,22 +84,24 @@ export function InterestsSetupScreen() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          {broadInterestCategories.map((interest) => {
-            const isSelected = selectedInterests.includes(interest)
-            return (
-              <ChoiceButton
-                key={interest}
-                selected={isSelected}
-                icon={<InterestVisual name={interest} selected={isSelected} />}
-                onClick={() =>
-                  toggleItem(interest, selectedInterests, setSelectedInterests)
-                }
-              >
-                {interest}
-              </ChoiceButton>
-            )
-          })}
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
+          {broadInterestCategories
+            .filter((interest) => interest !== "Other interests")
+            .map((interest) => {
+              const isSelected = selectedInterests.includes(interest)
+              return (
+                <ChoiceButton
+                  key={interest}
+                  selected={isSelected}
+                  icon={<InterestVisual name={interest} selected={isSelected} />}
+                  onClick={() =>
+                    toggleItem(interest, selectedInterests, setSelectedInterests)
+                  }
+                >
+                  {getDisplayInterestName(interest)}
+                </ChoiceButton>
+              )
+            })}
         </div>
 
         {selectedInterests.includes("Other interests") && (

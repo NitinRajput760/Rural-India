@@ -20,7 +20,7 @@ export function OptionGroup({
         {icon}
         <span>{label}</span>
       </legend>
-      <div className="mt-2.5 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
+      <div className="mt-2.5 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
         {options.map((option) => (
           <ChoiceButton
             key={option}

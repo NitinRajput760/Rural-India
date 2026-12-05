@@ -10,6 +10,8 @@ import { InterestVisual } from "@/components/ui/InterestVisual"
 import {
   broadInterestCategories,
   everydayAbilityExamples,
+  getDisplayInterestName,
+  getDisplayAbilityName,
 } from "@/data/ideas"
 import { useTranslation } from "@/services/i18n"
 
@@ -18,19 +20,16 @@ export function AboutYouSetupScreen() {
   const location = useLocation()
   const isEditingFromProfile =
     (location.state as { from?: string } | null)?.from === "/profile"
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
   const {
     selectedInterests,
     setSelectedInterests,
-    otherInterest,
-    setOtherInterest,
     selectedAbilities,
     setSelectedAbilities,
     abilityNote,
     setAbilityNote,
     toggleItem,
     updateProfile,
-    completeOnboarding,
     profile,
   } = useAppState()
 
@@ -121,32 +120,24 @@ export function AboutYouSetupScreen() {
         </div>
 
         <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
-          {broadInterestCategories.map((interest) => {
-            const isSelected = selectedInterests.includes(interest)
-            return (
-              <ChoiceButton
-                key={interest}
-                selected={isSelected}
-                icon={<InterestVisual name={interest} selected={isSelected} />}
-                onClick={() =>
-                  toggleItem(interest, selectedInterests, setSelectedInterests)
-                }
-              >
-                {interest}
-              </ChoiceButton>
-            )
-          })}
+          {broadInterestCategories
+            .filter((interest) => interest !== "Other interests")
+            .map((interest) => {
+              const isSelected = selectedInterests.includes(interest)
+              return (
+                <ChoiceButton
+                  key={interest}
+                  selected={isSelected}
+                  icon={<InterestVisual name={interest} selected={isSelected} />}
+                  onClick={() =>
+                    toggleItem(interest, selectedInterests, setSelectedInterests)
+                  }
+                >
+                  {getDisplayInterestName(interest, lang)}
+                </ChoiceButton>
+              )
+            })}
         </div>
-
-        {selectedInterests.includes("Other interests") && (
-          <input
-            value={otherInterest}
-            onChange={(e) => setOtherInterest(e.target.value)}
-            placeholder="Describe what else you enjoy..."
-            aria-label="Other interest details"
-            className="field mt-3 text-xs"
-          />
-        )}
 
         <div className="mt-3.5 border-t border-[#EDF2EB] pt-3">
           <label
@@ -184,9 +175,9 @@ export function AboutYouSetupScreen() {
               {customInterests.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
+                  className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
                 >
-                  {item}
+                  <span className="min-w-0 break-words">{item}</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -195,7 +186,7 @@ export function AboutYouSetupScreen() {
                       )
                     }
                     aria-label={`Remove ${item}`}
-                    className="flex size-4.5 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
+                    className="flex size-4.5 shrink-0 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
                   >
                     ×
                   </button>
@@ -213,9 +204,6 @@ export function AboutYouSetupScreen() {
             <h2 className="text-sm font-bold text-[#142318]">
               {t("onboard.abilitiesTitle")}
             </h2>
-            <p className="mt-0.5 text-[11px] text-[#55675A]">
-              {t("onboard.abilitiesSub")}
-            </p>
           </div>
           <span className="shrink-0 rounded-full bg-[#EBF3EB] px-2.5 py-0.5 text-[11px] font-bold text-[#246B49]">
             {t("onboard.selectedCount", { count: selectedAbilities.length })}
@@ -234,7 +222,7 @@ export function AboutYouSetupScreen() {
                   toggleItem(ability, selectedAbilities, setSelectedAbilities)
                 }
               >
-                {ability}
+                {getDisplayAbilityName(ability, lang)}
               </ChoiceButton>
             )
           })}
@@ -276,9 +264,9 @@ export function AboutYouSetupScreen() {
               {customAbilities.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
+                  className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#E5F1E5] py-1 pl-3 pr-1.5 text-xs font-semibold text-[#205739]"
                 >
-                  {item}
+                  <span className="min-w-0 break-words">{item}</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -287,7 +275,7 @@ export function AboutYouSetupScreen() {
                       )
                     }
                     aria-label={`Remove ${item}`}
-                    className="flex size-4.5 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
+                    className="flex size-4.5 shrink-0 items-center justify-center rounded-full bg-white/70 text-[#205739] hover:bg-white cursor-pointer"
                   >
                     ×
                   </button>

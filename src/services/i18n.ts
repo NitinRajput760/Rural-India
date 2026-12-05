@@ -63,24 +63,24 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "जानें आप क्या कर सकते हैं",
   },
   "home.pathCapableSub": {
-    en: "Spot hidden strengths through hands-on experiments",
-    hi: "खुद करके अपनी छिपी क्षमताएँ पहचानें",
+    en: "Find strengths by trying.",
+    hi: "करके अपनी ताकत पहचानें।",
   },
   "home.pathNewTitle": {
     en: "Explore something new",
     hi: "कुछ नया आज़माएँ",
   },
   "home.pathNewSub": {
-    en: "Beginner-friendly ideas with no experience needed",
-    hi: "बिना किसी अनुभव के आसान शुरुआती आइडिया",
+    en: "Beginner-friendly ideas.",
+    hi: "आसान शुरुआती आइडिया।",
   },
   "home.pathCombineTitle": {
     en: "Combine your interests",
     hi: "अपनी रुचियों को जोड़ें",
   },
   "home.pathCombineSub": {
-    en: "Connect what you enjoy with what you can already do",
-    hi: "जो पसंद है और जो आता है, उन्हें मिलाकर नया बनाएं",
+    en: "Mix what you enjoy.",
+    hi: "अपनी रुचियों को जोड़ें।",
   },
   "home.picksForYou": {
     en: "Ideas picked for you",
@@ -96,8 +96,8 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "नया आइडिया चाहिए या कहीं अटक गए हैं?",
   },
   "home.companionPromptSub": {
-    en: "Ask Companion to adapt ideas or brainstorm",
-    hi: "अपने साथी (AI) से सलाह या आसान तरीका पूछें",
+    en: "Brainstorm or adapt ideas.",
+    hi: "नए आइडिया या आसान तरीका पूछें।",
   },
 
   // Explore
@@ -123,24 +123,24 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "जानें आप क्या कर सकते हैं",
   },
   "explore.capableSub": {
-    en: "Experiments that help you notice strengths through doing — no prior expertise assumed.",
-    hi: "ऐसे प्रयोग जो खुद करके अपनी ताकत पहचानने में मदद करें — किसी पुराने अनुभव की ज़रूरत नहीं।",
+    en: "Hands-on experiments — no experience needed.",
+    hi: "खुद करके सीखें — अनुभव ज़रूरी नहीं।",
   },
   "explore.newHeading": {
     en: "Explore something new",
     hi: "कुछ नया आज़माएँ",
   },
   "explore.newSub": {
-    en: "Beginner-friendly starting points in areas you haven't tried yet.",
-    hi: "नए क्षेत्रों में शुरू करने के लिए आसान शुरुआती आइडिया।",
+    en: "Easy starting points to try.",
+    hi: "शुरू करने के लिए आसान आइडिया।",
   },
   "explore.combineHeading": {
     en: "Combine your interests",
     hi: "अपनी रुचियों को जोड़ें",
   },
   "explore.combineSub": {
-    en: "Pick any two interests to see how they can connect into a playful experiment.",
-    hi: "कोई भी दो रुचियाँ चुनें और देखें कि उनसे क्या नया प्रयोग बन सकता है।",
+    en: "Pick two interests to combine.",
+    hi: "दो रुचियाँ चुनकर जोड़ें।",
   },
   "explore.badgeCapable": { en: "Capability spark", hi: "क्षमता खोज" },
   "explore.badgeNew": { en: "Beginner friendly", hi: "शुरुआती आसान" },
@@ -232,24 +232,24 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "अभी कोई आइडिया सेव नहीं है",
   },
   "projects.emptySavedSub": {
-    en: "Tap the bookmark icon on any idea in Explore to keep it here for later.",
-    hi: "खोजें पेज पर किसी भी आइडिया के बुकमार्क पर टैप करके उसे यहाँ सेव करें।",
+    en: "Bookmark any idea in Explore to save it here.",
+    hi: "खोजें में किसी भी आइडिया को बुकमार्क करें।",
   },
   "projects.emptyProgressTitle": {
     en: "No projects in progress",
     hi: "अभी कोई प्रोजेक्ट जारी नहीं है",
   },
   "projects.emptyProgressSub": {
-    en: "Start an idea from Explore or from your Saved tab when you're ready to try it.",
-    hi: "जब आप तैयार हों, तब खोजें या सेव किए टैब से कोई आइडिया शुरू करें।",
+    en: "Start an idea from Explore or Saved.",
+    hi: "खोजें या सेव किए से कोई आइडिया शुरू करें।",
   },
   "projects.emptyCompletedTitle": {
     en: "No finished experiments yet",
     hi: "अभी कोई पूरा किया हुआ प्रयोग नहीं है",
   },
   "projects.emptyCompletedSub": {
-    en: "Experiments you try and finish will appear here along with your reflections.",
-    hi: "जो प्रयोग आप आज़माकर पूरा करेंगे, वे आपके अनुभव के साथ यहाँ दिखेंगे।",
+    en: "Finished projects appear here.",
+    hi: "पूरे किए गए प्रोजेक्ट यहाँ दिखेंगे।",
   },
 
   // Profile, Privacy & Settings
@@ -306,8 +306,8 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "खोजें, मिलाएं और प्रयोग करें",
   },
   "companion.heroSub": {
-    en: "Pick a spark below or ask with your own words or photo.",
-    hi: "नीचे से कोई शुरुआत चुनें या अपने शब्दों या फ़ोटो से पूछें।",
+    en: "Pick a spark or ask your own question.",
+    hi: "कोई शुरुआत चुनें या अपना सवाल पूछें।",
   },
   "companion.inputPlaceholder": {
     en: "Ask companion anything...",
@@ -331,8 +331,8 @@ const translations: Record<string, { en: string; hi: string }> = {
   "plan.eyebrow": { en: "Small steps", hi: "आसान चरण" },
   "plan.title": { en: "See the steps", hi: "चरण देखें" },
   "plan.subtitle": {
-    en: "Change any step to make this work with what you have.",
-    hi: "अपने सामान के अनुसार किसी भी चरण को बदलें।",
+    en: "Adjust any step to fit what you have.",
+    hi: "अपने सामान के अनुसार चरण बदलें।",
   },
   "plan.materials": { en: "Materials", hi: "सामान" },
   "plan.time": { en: "Time", hi: "समय" },
@@ -379,8 +379,8 @@ const translations: Record<string, { en: string; hi: string }> = {
   "reflect.eyebrow": { en: "Notice what happened", hi: "देखें क्या सीखा" },
   "reflect.title": { en: "Reflect & what's next", hi: "अनुभव और अगला कदम" },
   "reflect.subtitle": {
-    en: "There is no score here. Your own observations can help shape what you try next.",
-    hi: "यहाँ कोई नंबर या परीक्षा नहीं है। आपका अनुभव तय करेगा कि आगे क्या आज़माना है।",
+    en: "No score here — note what you noticed to guide what's next.",
+    hi: "यहाँ कोई परीक्षा नहीं — आगे के लिए अपना अनुभव लिखें।",
   },
   "reflect.impressions": { en: "Quick impressions", hi: "त्वरित अनुभव" },
   "reflect.impressionsSub": {
@@ -422,24 +422,24 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "आपकी रुचियाँ और क्षमताएँ",
   },
   "onboard.aboutSub": {
-    en: "Optional. Pick anything that fits — you can change this anytime.",
-    hi: "वैकल्पिक। जो सही लगे चुनें — आप इसे कभी भी बदल सकते हैं।",
+    en: "Pick what fits — change anytime.",
+    hi: "जो सही लगे चुनें — कभी भी बदलें।",
   },
   "onboard.interestsTitle": {
     en: "What do you enjoy?",
     hi: "आपको क्या पसंद है?",
   },
   "onboard.interestsSub": {
-    en: "Things you feel curious about — no skill needed.",
-    hi: "जिन चीज़ों में आपकी दिलचस्पी है — पहले से अनुभव ज़रूरी नहीं।",
+    en: "Things you're curious about.",
+    hi: "जिन चीज़ों में आपकी रुचि है।",
   },
   "onboard.abilitiesTitle": {
     en: "What can you already do?",
     hi: "आप पहले से क्या कर सकते हैं?",
   },
   "onboard.abilitiesSub": {
-    en: "Everyday things count — no formal training needed.",
-    hi: "रोज़मर्रा की छोटी-बड़ी क्षमताएँ भी गिनी जाती हैं।",
+    en: "Things you can already do.",
+    hi: "जो आप पहले से कर सकते हैं।",
   },
   "onboard.addCustomInterest": {
     en: "Add your own interest",
@@ -471,8 +471,8 @@ const translations: Record<string, { en: string; hi: string }> = {
     hi: "आपके पास क्या उपलब्ध है?",
   },
   "onboard.resourcesSub": {
-    en: "Helps recommend realistic activities for your time, budget, and tools.",
-    hi: "इससे आपके समय, बजट और सामान के अनुसार सही आइडिया दिखाने में मदद मिलती है।",
+    en: "Matches ideas to your time and tools.",
+    hi: "आपके समय और सामान के अनुसार आइडिया दिखाने के लिए।",
   },
   "onboard.optionalTag": { en: "Optional", hi: "वैकल्पिक" },
   "onboard.finishExplore": {
