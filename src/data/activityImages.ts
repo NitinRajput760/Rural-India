@@ -56,11 +56,11 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "धूप में फल सुखाने की घरेलू सोलर ट्रे",
     fallbackCategory: "Cooking",
   },
-  "coding-guitar-tracker": {
-    src: "/images/activities/coding-guitar-tracker.svg",
-    altEn: "Acoustic guitar beside a chord practice tracker on laptop",
-    altHi: "गिटार और लैपटॉप पर कॉर्ड अभ्यास चार्ट",
-    fallbackCategory: "Coding",
+  "business-local-product-idea": {
+    src: "/images/activities/business-local-product-idea.svg",
+    altEn: "Hand-sketched local product packaging and label design",
+    altHi: "स्थानीय उत्पाद के लिए हाथ से बना पैकेजिंग और लेबल डिज़ाइन",
+    fallbackCategory: "Business",
   },
   "music-ai-lyrics": {
     src: "/images/activities/music-ai-lyrics.svg",
@@ -70,8 +70,8 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
   },
   "guitar-audio-recording": {
     src: "/images/activities/guitar-audio-recording.jpg",
-    altEn: "Acoustic guitar with a simple home recording setup",
-    altHi: "घर पर गिटार रिकॉर्डिंग की सरल व्यवस्था",
+    altEn: "Home acoustic music recording setup with phone and instrument",
+    altHi: "घर पर फ़ोन और वाद्य के साथ संगीत रिकॉर्डिंग की व्यवस्था",
     fallbackCategory: "Music",
   },
   "coding-music-sequencer": {
@@ -122,11 +122,11 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "हाथ से बना एनीमेशन फ़्लिपबुक",
     fallbackCategory: "Drawing",
   },
-  "guitar-coding-ai-companion": {
-    src: "/images/activities/guitar-coding-ai-companion.svg",
-    altEn: "Acoustic guitar and smartphone showing chord diagrams",
-    altHi: "गिटार और फ़ोन पर कॉर्ड चार्ट",
-    fallbackCategory: "Music",
+  "business-pricing-budget": {
+    src: "/images/activities/business-pricing-budget.svg",
+    altEn: "Cost and pricing breakdown sheet on notebook with calculator",
+    altHi: "कॉपी और कैलकुलेटर पर लागत व कीमत का हिसाब",
+    fallbackCategory: "Business",
   },
   "music-video-editing": {
     src: "/images/activities/music-video-editing.jpg",
@@ -158,11 +158,11 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "एलईडी रोशनी से चमकती कागज़ की लालटेन",
     fallbackCategory: "Craft",
   },
-  "story-audio-foley": {
-    src: "/images/activities/story-audio-foley.svg",
-    altEn: "Everyday household items arranged by a mic for sound effects",
-    altHi: "आवाज़ के प्रभाव बनाने के लिए घरेलू सामान और माइक",
-    fallbackCategory: "Storytelling",
+  "business-customer-discovery": {
+    src: "/images/activities/business-customer-discovery.svg",
+    altEn: "Notebook with local interview notes and solution sketch",
+    altHi: "स्थानीय बातचीत के नोट्स और समाधान का स्केच",
+    fallbackCategory: "Business",
   },
   "cooking-video-reel": {
     src: "/images/activities/cooking-video-reel.svg",
@@ -176,17 +176,17 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "गमले की मिट्टी में नमी जांचने का सरल सेंसर",
     fallbackCategory: "Gardening",
   },
-  "design-3d-lamp": {
-    src: "/images/activities/design-3d-lamp.svg",
-    altEn: "Geometric folded cardboard lamp shade casting warm light",
-    altHi: "कार्डबोर्ड से बना ज्यामितीय लैंप शेड",
-    fallbackCategory: "Design",
+  "sports-agility-circuit": {
+    src: "/images/activities/sports-agility-circuit.svg",
+    altEn: "Marked outdoor agility zig-zag circuit with cones",
+    altHi: "मैदान में कोन और रेखाओं से बना फुर्ती अभ्यास सर्किट",
+    fallbackCategory: "Sports",
   },
-  "singing-guitar-harmony": {
-    src: "/images/activities/singing-guitar-harmony.svg",
-    altEn: "Two friends singing together with an acoustic guitar",
-    altHi: "गिटार के साथ मिलकर गाते दो दोस्त",
-    fallbackCategory: "Singing",
+  "business-shop-poster": {
+    src: "/images/activities/business-shop-poster.svg",
+    altEn: "Clean promotional flyer layout for a local service",
+    altHi: "स्थानीय सेवा के लिए साफ़ प्रचार पोस्टर डिज़ाइन",
+    fallbackCategory: "Business",
   },
   "teaching-video-tutorial": {
     src: "/images/activities/teaching-video-tutorial.jpg",
@@ -194,11 +194,11 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "वीडियो पाठ के लिए व्हाइटबोर्ड पर चित्र बनाना",
     fallbackCategory: "Teaching",
   },
-  "coding-automation-scripts": {
-    src: "/images/activities/coding-automation-scripts.svg",
-    altEn: "Laptop showing organized folders and automation script",
-    altHi: "लैपटॉप पर फ़ाइलें व्यवस्थित करने की स्क्रिप्ट",
-    fallbackCategory: "Coding",
+  "sports-highlight-reel": {
+    src: "/images/activities/sports-highlight-reel.svg",
+    altEn: "Smartphone filming and trimming an outdoor sports drill clip",
+    altHi: "फ़ोन पर खेल अभ्यास की हाइलाइट क्लिप की एडिटिंग",
+    fallbackCategory: "Sports",
   },
   "electronics-craft-wearable": {
     src: "/images/activities/electronics-craft-wearable.svg",
@@ -218,11 +218,11 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "घर पर पॉडकास्ट रिकॉर्डिंग और स्क्रिप्ट कॉपी",
     fallbackCategory: "Writing",
   },
-  "music-craft-kalimba": {
-    src: "/images/activities/music-craft-kalimba.svg",
-    altEn: "Handmade wooden thumb piano (kalimba) with metal tines",
-    altHi: "लकड़ी और धातु की पत्तियों से बना कलिम्बा वाद्य",
-    fallbackCategory: "Music",
+  "sports-coaching-card": {
+    src: "/images/activities/sports-coaching-card.svg",
+    altEn: "Three-step illustrated sports drill coaching card",
+    altHi: "तीन चरणों वाला चित्रित खेल अभ्यास कार्ड",
+    fallbackCategory: "Sports",
   },
   "coding-data-habits": {
     src: "/images/activities/coding-data-habits.svg",
@@ -254,17 +254,17 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "ताल और ताली के साथ समूह में लयबद्ध अभ्यास",
     fallbackCategory: "Dance",
   },
-  "web-writing-blog": {
-    src: "/images/activities/web-writing-blog.svg",
-    altEn: "Minimalist blog article on a laptop beside a notebook",
-    altHi: "लैपटॉप पर सरल ब्लॉग लेख और कॉपी",
-    fallbackCategory: "Writing",
+  "tech-mobile-budget-sheet": {
+    src: "/images/activities/tech-mobile-budget-sheet.svg",
+    altEn: "Personal monthly expense tracker on phone and notebook",
+    altHi: "फ़ोन और कॉपी पर मासिक खर्च ट्रैकर",
+    fallbackCategory: "Tech",
   },
-  "electronics-coding-sos": {
-    src: "/images/activities/electronics-coding-sos.jpg",
-    altEn: "Breadboard with a blinking LED Morse code circuit",
-    altHi: "ब्रेडबोर्ड पर चमकता एलईडी मोर्स कोड सर्किट",
-    fallbackCategory: "Electronics",
+  "tech-ai-study-helper": {
+    src: "/images/activities/tech-ai-study-helper.svg",
+    altEn: "Using AI prompts with a notebook to learn a tricky topic",
+    altHi: "कठिन विषय समझने के लिए AI प्रॉम्प्ट और कॉपी",
+    fallbackCategory: "Tech",
   },
   "cooking-science-ferment": {
     src: "/images/activities/cooking-science-ferment.svg",
@@ -284,23 +284,23 @@ export const ACTIVITY_IMAGE_MAP: Record<string, ActivityVisualMeta> = {
     altHi: "चार भागों वाला हाथ से बना जानकारी चार्ट",
     fallbackCategory: "Teaching",
   },
-  "craft-gardening-macrame": {
-    src: "/images/activities/craft-gardening-macrame.svg",
-    altEn: "Handmade cotton macrame plant hanger with terracotta pot",
-    altHi: "हाथ से बुने डोरी स्टैंड में टंगा पौधे का गमला",
-    fallbackCategory: "Gardening",
+  "community-skill-map": {
+    src: "/images/activities/community-skill-map.svg",
+    altEn: "Community skill map connecting local artisans and mentors",
+    altHi: "स्थानीय कारीगरों और मार्गदर्शकों को जोड़ने वाला कौशल मानचित्र",
+    fallbackCategory: "Speaking",
   },
-  "gaming-coding-rpg": {
-    src: "/images/activities/gaming-coding-rpg.svg",
-    altEn: "Retro text adventure map sketched on graph paper by keyboard",
-    altHi: "ग्राफ़ पेपर पर बना गेम का नक्शा और कीबोर्ड",
-    fallbackCategory: "Gaming",
+  "tech-interactive-story-game": {
+    src: "/images/activities/tech-interactive-story-game.svg",
+    altEn: "Mobile browser showing an interactive branching choice story",
+    altHi: "फ़ोन ब्राउज़र पर विकल्पों वाली इंटरैक्टिव कहानी",
+    fallbackCategory: "Coding",
   },
-  "music-physics-glass-harp": {
-    src: "/images/activities/music-physics-glass-harp.svg",
-    altEn: "Row of water-filled glass tumblers catching warm sunlight",
-    altHi: "संगीत की धुन के लिए अलग-अलग पानी से भरे कांच के गिलास",
-    fallbackCategory: "Music",
+  "repair-bicycle-safety-check": {
+    src: "/images/activities/repair-bicycle-safety-check.svg",
+    altEn: "Bicycle safety check with tire, brake, and chain inspection",
+    altHi: "साइकिल के टायर, ब्रेक और चेन की सुरक्षा जांच",
+    fallbackCategory: "Repair",
   },
   "drawing-ai-digital-art": {
     src: "/images/activities/drawing-ai-digital-art.svg",

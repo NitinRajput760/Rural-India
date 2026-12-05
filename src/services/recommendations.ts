@@ -665,6 +665,23 @@ function matchesDomain(userInterest: string, idea: Idea): boolean {
     }
   }
 
+  // Business and entrepreneurship: business, product, pricing, budget, flyer, customer, local market
+  if (u.includes("business") || u.includes("entrepreneur")) {
+    if (
+      hasWord("business") ||
+      hasWord("entrepreneurship") ||
+      hasWord("product") ||
+      hasWord("pricing") ||
+      hasWord("budget") ||
+      hasWord("flyer") ||
+      hasWord("packaging") ||
+      hasWord("customer") ||
+      hasSubstring("business")
+    ) {
+      return true
+    }
+  }
+
   return false
 }
 
